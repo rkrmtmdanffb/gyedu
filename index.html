@@ -448,7 +448,7 @@ footer .ph{color:#5A3B00}
 <header><div class="wrap">
   <a class="logo" href="#home"><img src="img/logo.png" alt="광양교육사랑"></a>
   <nav class="main" aria-label="주 메뉴">
-    <a href="#about">소개</a><a href="#programs">주요 사업</a><a href="#gallery">갤러리</a><a href="#library">자료실</a>
+    <a href="#about">소개</a><a href="#programs">주요 사업</a><a href="#news">소식</a><a href="#gallery">갤러리</a><a href="#library">자료실</a>
   </nav>
 </div></header>
 <div class="xmas-lights" id="xmas-lights" aria-hidden="true"></div>
@@ -588,7 +588,7 @@ footer .ph{color:#5A3B00}
     <h2 class="t" style="margin-top:56px">자문위원</h2>
     <p id="c-advisers" style="font-size:18px"></p>
     <h2 class="t" style="margin-top:56px">더 보기</h2>
-    <div class="row"><a class="btn tint" href="#presidents">역대 회장단</a><a class="btn tint" href="#news">소식</a><a class="btn tint" href="#schedule">행사 일정</a><a class="btn tint" href="#members">회원 명부</a><a class="btn tint" href="#join">참여·후원</a><a class="btn tint" href="#forms">행사 서류</a></div>
+    <div class="row"><a class="btn tint" href="#presidents">역대 회장단</a><a class="btn tint" href="#programs">주요 사업</a><a class="btn tint" href="#schedule">행사 일정</a><a class="btn tint" href="#members">회원 명부</a><a class="btn tint" href="#join">참여·후원</a><a class="btn tint" href="#forms">행사 서류</a></div>
   </div></section>
 </div>
 
@@ -820,7 +820,7 @@ footer .ph{color:#5A3B00}
 <nav class="tabbar" aria-label="하단 메뉴">
   <a href="#home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9z"/></svg>홈</a>
   <a href="#about"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>소개</a>
-  <a href="#programs"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>주요 사업</a>
+  <a href="#news"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>소식</a>
   <a href="#gallery"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>갤러리</a>
   <a href="#library"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/></svg>자료실</a>
 </nav>
@@ -840,7 +840,7 @@ footer .ph{color:#5A3B00}
     if(VIEWS.indexOf(h)<0) h='home';
     if(h==='post'&&window.GyeduPost) window.GyeduPost(postId);
     VIEWS.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h);});
-    var top={'presidents':'about','join':'about','members':'about','manage':'about','news':'about','news-ceremony':'about','post':'about','schedule':'programs','forms':'library'}[h]||h;
+    var top={'presidents':'about','join':'about','members':'about','manage':'about','news-ceremony':'news','post':'news','schedule':'programs','forms':'library'}[h]||h;
     document.querySelectorAll('nav.main a, .tabbar a').forEach(function(a){
       if(a.getAttribute('href')==='#'+top) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
