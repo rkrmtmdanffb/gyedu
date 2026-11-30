@@ -186,6 +186,9 @@ footer strong{display:block;color:#fff;font-size:18px;margin-bottom:4px}
 .bg6{background:#07062E;--ink:#FFFFFF;--sub:#D5DBF0;--green:#9FE3B4;--deep:#D8F5E0;--line:rgba(255,255,255,.22)}
 .bg6::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(5,5,40,.35),rgba(5,5,40,.35)),url(img/bg-tree.jpg) right center/cover no-repeat;pointer-events:none}
 .bg6 header,.bg6 .xmas-lights,.bg6 .card,.bg6 .panel,.bg6 .pagehead,.bg6 .past article,.bg6 .file,.bg6 .cal,.bg6 .ftpl,.bg6 .lock,.bg6 .tblwrap,.bg6 .fdrop,.bg6 .bn,.bg6 .chip,.bg6 .tabbar,.bg6 .xmas-toggle,.bg6 .tint-box,.bg6 .player,.bg6 .trust,.bg6 .nrows a,.bg6 .nrows .none,.bg6 .sky-toggle{--ink:#1C2B20;--sub:#4C5B50;--green:#0E7A35;--deep:#0B4F26;--line:#E4ECDD;color:var(--ink)}
+.bg6.nbg::before{background:linear-gradient(rgba(5,5,40,.35),rgba(5,5,40,.35)),var(--nightbg) center/cover no-repeat}
+.daybg:not(.bg6)::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),var(--daybg) center/cover no-repeat;pointer-events:none}
+body:not(.xmas) #xmas-snow,body:not(.xmas) .xmas-lights{display:none!important}
 .bg6 .band{background:rgba(255,255,255,.07)}
 .bg6 .hero{background:rgba(6,10,50,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .bg6 .xmas-drift{display:none}
@@ -1178,6 +1181,7 @@ footer .ph{color:#5A3B00}
      아래 C는 기본값이다. data/content.json 이 있으면 그 내용으로 덮어쓴다. */
   var C={
     progs:{},
+    design:{dayBg:'',nightBg:'',xmas:'auto',slides:[]},
     info:{videoUrl:'',joinRegular:'',joinGeneral:'',greeting:'',address:'',phone:'',email:'',manager:'',kakaoUrl:'',fee:'',officePhone:'',sponsorUse:'',sponsorAccount:'',joinFormUrl:'',sheetUrl:''},
     current:{gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',
       officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]},
@@ -1522,6 +1526,7 @@ footer .ph{color:#5A3B00}
     if(!look2) return;
     var box=byId('hero2'), dots=byId('h2-dots'); Array.prototype.forEach.call(box.querySelectorAll('.sl'),function(n){n.remove();}); dots.textContent='';
     var S=[{img:'img/kids.png',art:1,small:'광양의 학부모와 시민이 함께',big:'아이들의 내일을\n함께 키우는 광양',href:'#about',go:'모임 소개 보기',alt:'물웅덩이에서 뛰노는 어린이들'}];
+    ((C.design&&C.design.slides)||[]).forEach(function(s){ if(okImg(s.img)) S.push({img:s.img,small:s.small||'광양교육사랑',big:s.cap||'',href:(/^(https?:\/\/|#)/.test(s.link||'')?s.link:'#news'),go:'자세히 보기',alt:(s.cap||'첫 화면 그림')}); });
     sortedNews().filter(function(n){return n.img;}).slice(0,3).forEach(function(n){S.push({img:n.img,small:(n.cat||'소식')+' · '+dot(n.date),big:n.title,href:postHref(n),go:'자세히 보기',alt:n.title+' 사진'});});
     if(document.body.classList.contains('xmas')) S.push({img:'img/xmas-hero.jpg',small:'메리 크리스마스',big:'광양의 모든 아이들에게\n따뜻한 겨울을',href:'#news',go:'소식 보기',alt:'크리스마스 장식',c1:'#5A1118',c2:'rgba(90,17,24,.7)'});
     S.push({img:'img/bench.jpg',small:'작은 관심이 모여',big:'큰 나무가 됩니다',href:'#join',go:'참여 방법 보기',alt:'우산을 들고 벤치에 앉은 두 어린이'});
@@ -1550,7 +1555,13 @@ footer .ph{color:#5A3B00}
     ['mouseenter','focusin'].forEach(function(e){h.addEventListener(e,function(){h2Hold=true;});}); ['mouseleave','focusout'].forEach(function(e){h.addEventListener(e,function(){h2Hold=false;});});
   })();
 
-  function drawAll(){drawProgs(); drawExtra(); drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs(); if(byId('v-gallery').classList.contains('on')) window.GyeduAlbum();}
+  /* 임원이 관리 페이지에서 고른 디자인: 낮·밤 바탕 그림, 겨울 꾸밈 끄기 */
+  function okImg(p){return typeof p==='string'&&/^(uploads|img)\/[\w\-\/.]+\.(jpg|jpeg|png|webp)$/i.test(p);}
+  function applyDesign(){ var d=C.design||{}, b=document.body;
+    b.classList.toggle('daybg',okImg(d.dayBg)); if(okImg(d.dayBg)) b.style.setProperty('--daybg','url("'+d.dayBg+'")');
+    b.classList.toggle('nbg',okImg(d.nightBg)); if(okImg(d.nightBg)) b.style.setProperty('--nightbg','url("'+d.nightBg+'")');
+    if(d.xmas==='off') b.classList.remove('xmas'); }
+  function drawAll(){applyDesign(); drawProgs(); drawExtra(); drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs(); if(byId('v-gallery').classList.contains('on')) window.GyeduAlbum();}
   drawAll();
   /* 스크롤 효과: 각 구역의 덩어리가 화면에 들어오면 한 번 떠오른다. */
   (function(){
@@ -1719,7 +1730,7 @@ footer .ph{color:#5A3B00}
     var gn=function(x){return parseInt(String((x&&x.gen)||'').replace(/[^0-9]/g,''),10)||0;};
     ['info','current','banners'].forEach(function(k){if(k==='current'&&gn(d[k])<gn(C.current)) return;   /* 예전 회장단이 저장돼 있으면 새 회장단을 그대로 둔다 */
       if(d[k]&&typeof d[k]==='object'){for(var p in d[k]) C[k][p]=d[k][p];}});
-    ['past','news','events','files','albums','photos','minutes','laws'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];}); if(d.progs&&typeof d.progs==='object') C.progs=d.progs;
+    ['past','news','events','files','albums','photos','minutes','laws'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];}); if(d.progs&&typeof d.progs==='object') C.progs=d.progs; if(d.design&&typeof d.design==='object'){for(var dk in d.design) C.design[dk]=d.design[dk];}
     if(d.monthly&&Array.isArray(d.monthly.months)&&d.monthly.months.length===12) C.monthly=d.monthly;
     drawAll();
   }).catch(function(){});
