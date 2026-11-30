@@ -515,8 +515,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     </div>
 
     <div class="pane card" id="t-roster">
-      <h2>회원 명부 · 임원 자료 · 비밀번호</h2><p class="d">명부와 임원 전용 자료를 새로 잠가서 올립니다. 여기서 정한 비밀번호가 새 정회원·임원 비밀번호가 됩니다. 전에 올린 명부와 임원 자료는 새것으로 바뀝니다.</p>
+      <h2>회원 명부 · 임원 자료 · 비밀번호</h2><p class="d">비밀번호만 바꿀 수도 있고, 명부와 임원 전용 자료를 새로 잠가서 올릴 수도 있습니다. 여기서 정한 비밀번호가 새 정회원·임원 비밀번호가 됩니다.</p>
       <details class="how" open><summary>올리는 방법</summary><ol><li><b>회원 명부 엑셀</b>을 고릅니다. 첫 줄은 "이름, 직책, 업체, 연락처" 같은 제목이어야 합니다.</li><li><b>임원 전용 자료</b>를 고릅니다. 시나리오, 회의록처럼 임원만 볼 것입니다. 없으면 안 골라도 됩니다.</li><li><b>새 정회원 비밀번호</b>와 <b>새 임원 비밀번호</b>를 정합니다. 서로 다르게, 길게 정합니다.</li><li><b>잠가서 올리기</b>를 누릅니다.</li><li>새 비밀번호를 회원과 임원에게 따로 알려 줍니다.</li></ol><p>명부는 잠겨서 올라가므로 비밀번호를 아는 회원만 봅니다. 회원이 탈퇴하면 비밀번호를 바꿔 주세요. 생년월일과 집 주소는 명부에서 빼 주세요.</p></details>
+      <form id="f-cp" style="margin-bottom:34px;padding-bottom:26px;border-bottom:1px solid #D9E3D6">
+        <h3 style="margin-top:6px">비밀번호만 바꾸기</h3>
+        <p class="hint">명부와 임원 자료는 그대로 두고 비밀번호만 바꿉니다. 바꾸면 글·사진 올리기, 회원 명부, 임원 전용 자료가 모두 새 비밀번호로 열립니다.</p>
+        <label for="cp-old">지금 "임원 전용 자료"를 여는 비밀번호</label><input type="password" id="cp-old" autocomplete="off" required>
+        <p class="hint">홈페이지 자료실의 "임원 전용 자료"가 열리던 비밀번호입니다. 모르면 아래 "명부 다시 올리기"를 쓰세요.</p>
+        <div class="row2">
+          <div><label for="cp-m">새 정회원 비밀번호 (8자 이상)</label><input type="text" id="cp-m" autocomplete="off" required minlength="8"></div>
+          <div><label for="cp-o">새 임원 비밀번호 (8자 이상)</label><input type="text" id="cp-o" autocomplete="off" required minlength="8"></div>
+        </div>
+        <button class="btn" type="submit">비밀번호 바꾸기</button><p class="msg" role="status"></p>
+      </form>
+      <h3>명부 다시 올리기</h3>
       <form id="f-roster">
         <label for="ro-roster">회원 명부 엑셀 (.xlsx)</label><input type="file" id="ro-roster" accept=".xlsx" required>
         <p class="hint">첫 줄은 "이름, 직책, 업체, 연락처" 같은 제목으로 둡니다. 생년월일과 집 주소는 빼 주세요.</p>
@@ -793,6 +805,23 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       ['gen','year','president','since','advisers'].forEach(function(k){c.current[k]=$('pr-'+k).value.trim();});
       c.current.officers=officers; c.past=past; if(u) c.current.photo=u.path; return (u&&mine(old))?[{path:old,del:true}]:[];},'회장단 바꿈',u?[u]:[]);}).then(function(){$('pr-photo').value='';});
   },'저장했습니다. 1~2분 뒤 홈페이지에 나옵니다.');});
+  /* 비밀번호만 바꾸기: 자물쇠 속 열쇠를 예전 비밀번호로 꺼내 새 비밀번호로 다시 잠근다. 명부와 자료 파일은 건드리지 않는다. */
+  $('f-cp').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
+    var old=$('cp-old').value, mpw=$('cp-m').value, opw=$('cp-o').value;
+    if(mpw.length<8||opw.length<8) throw userErr('비밀번호는 각각 8자 이상으로 정해 주세요.');
+    if(mpw===opw) throw userErr('정회원 비밀번호와 임원 비밀번호는 서로 다르게 정해 주세요.');
+    function sealWith(pw,bytes){var salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+      return kdf(pw,salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,bytes);}).then(function(ct){return {salt:b64(salt),box:{iv:b64(iv),ct:b64(ct)}};});}
+    return readJson('secure/vault.json').then(function(v){ if(!v||v.v!==1||v.iter!==ITER) throw userErr('잠긴 자료를 찾지 못했습니다. 아래 "명부 다시 올리기"를 써 주세요.');
+      return kdf(old,unb64(v.saltO)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.o.iv)},k,unb64(v.o.ct));})
+        .then(function(pt){var raw=new Uint8Array(pt), o=JSON.parse(td.decode(raw));
+          return Promise.all([sealWith(mpw,unb64(o.dataKey)),sealWith(opw,raw),makeKeyFile(token,mpw,opw)]).then(function(r){
+            v.saltM=r[0].salt; v.m=r[0].box; v.saltO=r[1].salt; v.o=r[1].box;
+            return commit([{path:'secure/vault.json',b64:textB64(JSON.stringify(v))},{path:'data/key.json',b64:textB64(r[2])}],'비밀번호 바꿈');});
+        },function(){throw userErr('"임원 전용 자료"를 여는 비밀번호가 맞지 않습니다. 모르면 아래 "명부 다시 올리기"로 새로 잠가 주세요.');});
+    },function(e){ if(e&&e.user) throw e; throw userErr('잠긴 자료를 찾지 못했습니다. 아래 "명부 다시 올리기"를 써 주세요.');}).then(function(){f.reset();});
+  },'바꿨습니다. 1~2분 뒤부터 새 비밀번호를 씁니다. 회원들에게 새 비밀번호를 알려 주세요.');});
+
   $('f-roster').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
     var rf=$('ro-roster').files[0], fs=Array.prototype.slice.call($('ro-files').files), mpw=$('ro-m').value, opw=$('ro-o').value;
     if(mpw.length<8||opw.length<8) throw userErr('비밀번호는 각각 8자 이상으로 정해 주세요.');
