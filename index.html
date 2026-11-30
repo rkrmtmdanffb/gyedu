@@ -441,6 +441,39 @@ footer .ph{color:#5A3B00}
 .done li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:18px}
 .done li::before{content:"✓";position:absolute;left:4px;top:11px;font-weight:800;color:var(--green)}
 .bg6 .hist li::before{box-shadow:0 0 0 4px #07062E}
+
+/* 화면 안의 작은 차례 */
+.subs{display:flex;gap:8px;overflow-x:auto;max-width:1160px;margin:22px auto 0;padding:0 24px 4px;scrollbar-width:thin}
+.subs button{flex:none;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #B9CDB0;background:#fff;color:#1C2B20;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.subs button[aria-selected=true]{background:#0E7A35;border-color:#0E7A35;color:#fff}
+/* 조직도 */
+.org{display:grid;gap:18px;justify-items:center;max-width:820px}
+.org-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%}
+.org-row.three{border-top:3px solid var(--green);padding-top:18px}
+.org-box{min-width:170px;flex:0 1 220px;background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(28,43,32,.1);padding:14px 18px;text-align:center;--ink:#1C2B20;--sub:#4C5B50;color:#1C2B20}
+.org-box b{display:block;color:#0B4F26;font-size:17px}
+.org-box span{display:block;font-size:19px;font-weight:800;margin-top:2px}
+.org-box small{display:block;color:#4C5B50;font-size:13px;margin-top:2px}
+.org-box.top{background:#0B4F26;color:#fff}.org-box.top b{color:#E9CF8B}
+.org-box.leaf{background:#EEF6E6}
+.fn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.fn div{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px rgba(28,43,32,.07);--ink:#1C2B20;--sub:#4C5B50;color:#1C2B20}
+.fn b{color:#0B4F26;font-size:18px}.fn p{margin:6px 0 0;color:#4C5B50}
+/* 월별 행사 */
+.mo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mo-grid div{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(28,43,32,.07);--ink:#1C2B20;color:#1C2B20;border-left:5px solid #0E7A35}
+.mo-grid div.now{border-left-color:#F39A1E;box-shadow:0 0 0 2px #F39A1E}
+.mo-grid b{display:block;font-size:22px;color:#0B4F26}
+.mo-grid ul{margin:8px 0 0;padding-left:18px}.mo-grid li{margin:4px 0}
+/* 회의록 */
+.mn-paper{background:#fff;color:#1C2B20;--ink:#1C2B20;--sub:#4C5B50;border-radius:14px;box-shadow:0 6px 24px rgba(28,43,32,.1);padding:32px 30px}
+.mn-paper h3{font-size:18px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid #0E7A35;color:#0B4F26}
+.mn-paper h3:first-child{margin-top:0}
+.mn-paper p,.mn-paper li{font-size:17px;white-space:pre-line}
+.mn-paper dl{display:grid;grid-template-columns:5em 1fr;gap:6px 14px;margin:0}
+.mn-paper dt{font-weight:800;color:#0B4F26}.mn-paper dd{margin:0}
+.mn-paper ol{margin:0;padding-left:22px}
+@media print{header,.topbar,.tabbar,.pagehead a,footer,.chat-fab,.chat,.sky-toggle,.xmas-toggle,#xmas-snow,.xmas-lights,.adstrip,.rel,#mn-print,#mn-back2,.subs{display:none!important}body{background:#fff!important}.view:not(#v-minute){display:none!important}.mn-paper{box-shadow:none;padding:0}.pagehead{background:none!important}}
 </style>
 </head>
 <body>
@@ -466,7 +499,7 @@ footer .ph{color:#5A3B00}
       <a class="go" href="#join">함께 참여하기 <span aria-hidden="true">›</span></a>
       <div class="qs">
         <a href="#join"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>회원가입</a>
-        <a href="#schedule"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>행사 일정</a>
+        <a href="#news-cal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>행사 일정</a>
         <a href="#library"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>자료실</a>
         <a href="admin.html"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>글·사진 올리기</a>
       </div>
@@ -499,7 +532,7 @@ footer .ph{color:#5A3B00}
   <section class="block l2"><div class="wrap">
     <h2 class="h2k">함께 걸어온 <em>광양교육사랑</em></h2>
     <p style="margin:14px 0 0;font-size:18px;color:var(--sub)">광양의 학부모와 시민이 모여, 아이들의 배움과 성장을 응원해 왔습니다.</p>
-    <div class="trust-btns"><a href="#about">광양교육사랑 이야기</a><a href="#programs">어떤 일을 하나요?</a><a href="#presidents">역대 회장단</a></div>
+    <div class="trust-btns"><a href="#about">광양교육사랑 이야기</a><a href="#programs">어떤 일을 하나요?</a><a href="#about-past">역대 회장단</a></div>
     <div class="trust">
       <div><b id="tr-gen">8<small>대</small></b><span>회장단이 이어 온 모임</span></div>
       <div><b>13<small>회</small></b><span>나눔장터 ‘광양보물섬’</span></div>
@@ -515,9 +548,9 @@ footer .ph{color:#5A3B00}
 
   <section class="block l1"><div class="wrap"><div class="grid">
     <a class="card" href="#news"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E7A35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><strong>소식</strong><span class="d">모임 소식과 행사 이야기를 전합니다.</span></a>
-    <a class="card" href="#schedule"><span class="ic g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6B4E0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><strong>행사 일정</strong><span class="d">모임과 행사를 달력으로 봅니다.</span></a>
+    <a class="card" href="#news-cal"><span class="ic g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6B4E0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><strong>행사 일정</strong><span class="d">모임과 행사를 달력으로 봅니다.</span></a>
     <a class="card" href="#library"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E7A35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/></svg></span><strong>자료실</strong><span class="d">행사 자료와 영상, 서식을 모았습니다.</span></a>
-    <a class="card" href="#presidents"><span class="ic g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6B4E0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><strong>역대 회장단</strong><span class="d">모임을 이끌어 오신 분들입니다.</span></a>
+    <a class="card" href="#about-past"><span class="ic g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6B4E0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><strong>역대 회장단</strong><span class="d">모임을 이끌어 오신 분들입니다.</span></a>
   </div>
   <div class="row" style="margin-top:20px"><a class="btn tint" href="#about">소개</a><a class="btn tint" href="#programs">주요 사업</a><a class="btn tint" href="#members">회원 명부</a><a class="btn tint" href="#forms">행사 서류</a><a class="btn tint" href="#join">참여·후원</a><a class="btn" href="admin.html">글·사진 올리기</a></div>
   </div></section>
@@ -530,7 +563,7 @@ footer .ph{color:#5A3B00}
     <div class="side dark">
       <h2 style="font-size:22px;font-weight:800">행사 일정</h2>
       <p class="sm">다가오는 행사는 달력에서 확인하세요.</p>
-      <a class="btn gold" href="#schedule" style="text-align:center;margin-top:auto">달력 보기</a>
+      <a class="btn gold" href="#news-cal" style="text-align:center;margin-top:auto">달력 보기</a>
     </div>
   </div></section>
 
@@ -551,12 +584,15 @@ footer .ph{color:#5A3B00}
 <!-- 소개 -->
 <div class="view" id="v-about">
   <div class="pagehead"><div><h1>광양교육사랑 소개</h1><p>광양의 교육을 사랑하는 학부모와 시민의 모임입니다.</p></div></div>
+  <div class="subs" data-subs="about" role="tablist" aria-label="소개 안의 차례">
+    <button type="button" data-go="intro">개요</button><button type="button" data-go="pres">회장 소개</button><button type="button" data-go="past">역대 회장 소개</button><button type="button" data-go="org">조직 및 기능</button><button type="button" data-go="law">법규</button>
+  </div>
+
+  <div data-sub="intro">
   <section class="block"><div class="wrap cols">
     <div class="main-col">
       <h2 class="t">설립 목적</h2>
       <p style="font-size:19px;max-width:36em">광양의 혁신교육을 실행하기 위하여 현장의 노력을 공감하는 모든 학생, 학부모, 시민의 의견을 모으고, 이를 교육 환경에 적용하는 것을 목적으로 합니다.</p>
-      <h2 class="t" style="margin-top:44px">인사말</h2>
-      <p id="c-greeting" style="font-size:18px;max-width:38em;white-space:pre-line"></p>
     </div>
     <div class="side" style="display:flex;flex-direction:column;align-items:center;gap:20px"><img src="img/emblem.png" alt="광양교육사랑 엠블럼" style="width:200px;height:auto">
       <dl class="facts"><div><dt>창립</dt><dd>2010년 10월 26일</dd></div><div><dt>회원</dt><dd>50명 <small>(2024년 기준)</small></dd></div><div><dt>등록</dt><dd>광양시 비영리 민간단체</dd></div></dl>
@@ -575,37 +611,112 @@ footer .ph{color:#5A3B00}
   <section class="block"><div class="wrap">
     <h2 class="t">해 온 일</h2>
     <ul class="done">
-      <li>재활용 나눔장터 ‘보물섬’ 운영</li>
-      <li>청소년 재능기부 페스티벌 운영</li>
-      <li>환경 동요 부르기 대회 주관</li>
-      <li>4주 4색 자원봉사 프로그램(화단 꾸미기)</li>
-      <li>광양시 초·중 학부모 간담회 개최</li>
-      <li>학교폭력 예방 캠페인, 등굣길 캠페인</li>
-      <li>건전한 졸업 문화 정착을 위한 캠페인</li>
-      <li>소외계층 청소년 체험활동 지원</li>
+      <li>재활용 나눔장터 ‘보물섬’ 운영</li><li>청소년 재능기부 페스티벌 운영</li><li>환경 동요 부르기 대회 주관</li><li>4주 4색 자원봉사 프로그램(화단 꾸미기)</li>
+      <li>광양시 초·중 학부모 간담회 개최</li><li>학교폭력 예방 캠페인, 등굣길 캠페인</li><li>건전한 졸업 문화 정착을 위한 캠페인</li><li>소외계층 청소년 체험활동 지원</li>
     </ul>
-    <div class="row" style="margin-top:28px"><a class="btn" href="#programs">주요 사업 자세히 보기</a></div>
-    <h2 class="t" style="margin-top:56px">자문위원</h2>
-    <p id="c-advisers" style="font-size:18px"></p>
-    <h2 class="t" style="margin-top:56px">더 보기</h2>
-    <div class="row"><a class="btn tint" href="#presidents">역대 회장단</a><a class="btn tint" href="#programs">주요 사업</a><a class="btn tint" href="#schedule">행사 일정</a><a class="btn tint" href="#members">회원 명부</a><a class="btn tint" href="#join">참여·후원</a><a class="btn tint" href="#forms">행사 서류</a></div>
+    <div class="row" style="margin-top:28px"><a class="btn" href="#programs">주요 사업 자세히 보기</a><a class="btn tint" href="#join">참여·후원</a><a class="btn tint" href="#members">회원 명부</a></div>
   </div></section>
-</div>
+  </div>
 
-<!-- 역대 회장단 -->
-<div class="view" id="v-presidents">
-  <div class="pagehead"><div><h1>역대 회장단</h1><p>광양교육사랑을 이끌어 오신 분들을 소개합니다.</p></div></div>
+  <div data-sub="pres">
   <section class="block"><div class="wrap">
+    <h2 class="t">회장 소개</h2>
     <div class="pres" id="c-pres"></div>
-    <h2 class="t" style="margin-top:48px">역대 회장</h2>
+    <h2 class="t" style="margin-top:48px">인사말</h2>
+    <p id="c-greeting" style="font-size:18px;max-width:38em;white-space:pre-line"></p>
+    <h2 class="t" style="margin-top:48px">자문위원</h2>
+    <p id="c-advisers" style="font-size:18px"></p>
+  </div></section>
+  </div>
+
+  <div data-sub="past">
+  <section class="block"><div class="wrap">
+    <h2 class="t">역대 회장</h2>
+    <p style="color:var(--sub);margin:-6px 0 22px">광양교육사랑을 이끌어 오신 분들입니다.</p>
     <div class="past" id="c-past"></div>
   </div></section>
+  </div>
+
+  <div data-sub="org">
+  <section class="block"><div class="wrap">
+    <h2 class="t">조직도</h2>
+    <div class="org">
+      <div class="org-row"><div class="org-box top"><b>회장</b><span id="og-president"></span></div><div class="org-box side-r"><b>감사</b><span id="og-audit"></span></div></div>
+      <div class="org-row"><div class="org-box"><b>상임부회장</b><span id="og-vice1"></span></div><div class="org-box"><b>부회장</b><span id="og-vice2"></span></div><div class="org-box"><b>이사</b></div></div>
+      <div class="org-row"><div class="org-box"><b>사무국</b><span id="og-office"></span><small>사무국장 · 사무차장</small></div><div class="org-box"><b>재무국</b><span id="og-money"></span><small>재무국장 · 재무차장</small></div></div>
+      <div class="org-row three"><div class="org-box leaf"><b>교육 분과</b></div><div class="org-box leaf"><b>봉사 분과</b></div><div class="org-box leaf"><b>홍보 분과</b></div></div>
+    </div>
+    <h2 class="t" style="margin-top:56px">하는 일</h2>
+    <div class="fn">
+      <div><b>회장단</b><p>모임을 대표하고, 한 해의 활동과 사업을 이끕니다.</p></div>
+      <div><b>감사</b><p>모임의 살림과 활동이 바르게 이루어지는지 살핍니다.</p></div>
+      <div><b>사무국</b><p>회의 준비와 기록, 회원 연락, 행사 진행을 맡습니다.</p></div>
+      <div><b>재무국</b><p>회비와 예산, 결산을 맡습니다.</p></div>
+      <div><b>교육 분과</b><p>학부모 간담회, 입시 강의 등 교육에 관한 활동을 맡습니다.</p></div>
+      <div><b>봉사 분과</b><p>나눔장터, 체험활동 지원 등 나눔과 봉사 활동을 맡습니다.</p></div>
+      <div><b>홍보 분과</b><p>캠페인과 모임 소식을 알리는 일을 맡습니다.</p></div>
+    </div>
+  </div></section>
+  </div>
+
+  <div data-sub="law">
+  <section class="block"><div class="wrap">
+    <h2 class="t">법규</h2>
+    <p style="color:var(--sub);margin:-6px 0 22px">모임을 꾸려 가는 약속입니다. 문서를 눌러 볼 수 있습니다.</p>
+    <div class="files" id="c-laws"></div>
+  </div></section>
+  </div>
 </div>
+
+<!-- 역대 회장단: 소개 > 역대 회장 소개로 옮겼다. 예전 주소(#presidents)는 그리로 보낸다. -->
+<div class="view" id="v-presidents"></div>
 
 <!-- 소식 목록 -->
 <div class="view" id="v-news">
-  <div class="pagehead"><div><h1>소식</h1><p>광양교육사랑의 공지와 행사, 활동 소식입니다.</p></div></div>
-  <section class="block"><div class="wrap"><div class="panel" style="box-shadow:0 8px 28px rgba(28,43,32,.08)"><div class="list" id="c-news-list"></div></div></div></section>
+  <div class="pagehead"><div><h1>소식</h1><p>공지와 행사 일정, 회의록을 한곳에서 봅니다.</p></div></div>
+  <div class="subs" data-subs="news" role="tablist" aria-label="소식 안의 차례">
+    <button type="button" data-go="notice">공지사항</button><button type="button" data-go="monthly">월별 행사</button><button type="button" data-go="cal">행사 일정</button><button type="button" data-go="min-m">월례 회의록</button><button type="button" data-go="min-b">이사회 회의록</button>
+  </div>
+  <div data-sub="notice">
+    <section class="block"><div class="wrap"><div class="panel" style="box-shadow:0 8px 28px rgba(28,43,32,.08)"><div class="list" id="c-news-list"></div></div></div></section>
+  </div>
+  <div data-sub="monthly">
+    <section class="block"><div class="wrap">
+      <h2 class="t" id="mo-title">월별 행사</h2>
+      <div class="mo-grid" id="mo-grid"></div>
+    </div></section>
+  </div>
+  <div data-sub="cal">
+    <section class="block"><div class="wrap cols">
+    <div class="side" style="flex:1 1 360px"><div class="cal">
+      <div class="cal-h"><button type="button" id="cal-prev" aria-label="이전 달">‹</button><strong id="cal-title" style="font-size:19px"></strong><button type="button" id="cal-next" aria-label="다음 달">›</button></div>
+      <div class="cal-g" id="cal-grid"></div>
+    </div></div>
+    <div class="main-col">
+      <h2 class="t" id="day-title" style="font-size:24px"></h2>
+      <div id="day-list" class="files"></div>
+      <h2 class="t" style="font-size:24px;margin-top:40px">다가오는 행사</h2>
+      <div class="files" id="c-up-events"></div>
+      <h2 class="t" style="font-size:24px;margin-top:40px">지난 행사</h2>
+      <div class="files" id="c-past-events"></div>
+    </div>
+  </div></section>
+
+  </div>
+  <div data-sub="min-m">
+    <section class="block"><div class="wrap"><h2 class="t">월례 회의록</h2><p style="color:var(--sub);margin:-6px 0 22px">월례회의에서 나눈 이야기와 정한 일을 기록합니다. 보기만 할 수 있습니다.</p><div class="files" id="min-m-list"></div></div></section>
+  </div>
+  <div data-sub="min-b">
+    <section class="block"><div class="wrap"><h2 class="t">이사회 회의록</h2><p style="color:var(--sub);margin:-6px 0 22px">이사회에서 나눈 이야기와 정한 일을 기록합니다. 보기만 할 수 있습니다.</p><div class="files" id="min-b-list"></div></div></section>
+  </div>
+</div>
+<div class="view" id="v-schedule"></div>
+
+<!-- 회의록 보기 -->
+<div class="view" id="v-minute">
+  <div class="pagehead"><div><a href="#news" id="mn-back" style="font-weight:700">‹ 회의록 목록</a><h1 id="mn-title" style="margin-top:10px"></h1><p id="mn-meta"></p></div></div>
+  <section class="block"><div class="wrap" style="max-width:880px"><div class="mn-paper" id="mn-doc"></div>
+    <div class="row" style="margin-top:28px"><button type="button" class="btn" id="mn-print">인쇄하기</button><a class="btn tint" href="#news" id="mn-back2">목록으로</a></div></div></section>
 </div>
 
 <!-- 소식 상세 -->
@@ -626,7 +737,7 @@ footer .ph{color:#5A3B00}
   <section class="block" style="padding-top:0"><div class="wrap">
     <h2 class="t">행사 영상</h2>
     <video src="files/title.mp4" poster="img/poster.jpg" controls preload="none" style="width:100%;aspect-ratio:16/9;border-radius:28px;background:var(--ink);display:block"></video>
-    <div class="row" style="margin-top:24px"><a class="btn" href="files/leaflet.pdf" target="_blank" rel="noopener">리플릿 열기 (PDF)</a><a class="btn tint" href="#presidents">제8대 회장단 보기</a></div>
+    <div class="row" style="margin-top:24px"><a class="btn" href="files/leaflet.pdf" target="_blank" rel="noopener">리플릿 열기 (PDF)</a><a class="btn tint" href="#about-past">제8대 회장단 보기</a></div>
   </div></section>
 </div>
 
@@ -675,24 +786,6 @@ footer .ph{color:#5A3B00}
 </div>
 
 <!-- 행사 일정 -->
-<div class="view" id="v-schedule">
-  <div class="pagehead"><div><h1>행사 일정</h1><p>날짜를 누르면 그날 일정을 볼 수 있습니다.</p></div></div>
-  <section class="block"><div class="wrap cols">
-    <div class="side" style="flex:1 1 360px"><div class="cal">
-      <div class="cal-h"><button type="button" id="cal-prev" aria-label="이전 달">‹</button><strong id="cal-title" style="font-size:19px"></strong><button type="button" id="cal-next" aria-label="다음 달">›</button></div>
-      <div class="cal-g" id="cal-grid"></div>
-    </div></div>
-    <div class="main-col">
-      <h2 class="t" id="day-title" style="font-size:24px"></h2>
-      <div id="day-list" class="files"></div>
-      <h2 class="t" style="font-size:24px;margin-top:40px">다가오는 행사</h2>
-      <div class="files" id="c-up-events"></div>
-      <h2 class="t" style="font-size:24px;margin-top:40px">지난 행사</h2>
-      <div class="files" id="c-past-events"></div>
-    </div>
-  </div></section>
-</div>
-
 <!-- 자료실 -->
 <div class="view" id="v-library">
   <div class="pagehead"><div><h1>자료실</h1><p>행사 자료, 영상·음원, 사진, 서식을 모았습니다.</p></div></div>
@@ -830,17 +923,31 @@ footer .ph{color:#5A3B00}
 <script src="secure.js"></script>
 <script>
 (function(){
-  var VIEWS=['home','about','presidents','news','news-ceremony','post','gallery','programs','schedule','library','forms','members','manage','join'];
+  var VIEWS=['home','about','presidents','news','news-ceremony','post','minute','gallery','programs','schedule','library','forms','members','manage','join'];
   var albumPick='';
+  /* 화면 안의 작은 차례(소개: 개요·회장 소개…, 소식: 공지사항·월별 행사…) */
+  function subShow(group,sub){
+    var bar=document.querySelector('.subs[data-subs="'+group+'"]'), btns=bar.querySelectorAll('button'), names=[].map.call(btns,function(b){return b.getAttribute('data-go');});
+    if(names.indexOf(sub)<0) sub=names[0];
+    [].forEach.call(btns,function(b){b.setAttribute('aria-selected',b.getAttribute('data-go')===sub?'true':'false');});
+    [].forEach.call(document.querySelectorAll('#v-'+group+' > [data-sub]'),function(p){p.style.display=p.getAttribute('data-sub')===sub?'':'none';});
+  }
+  [].forEach.call(document.querySelectorAll('.subs'),function(bar){var g=bar.getAttribute('data-subs'); bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(b) location.hash='#'+g+'-'+b.getAttribute('data-go');});});
   function show(){
     var h=(location.hash||'#home').slice(1), postId='';
     if(/^post-/.test(h)){postId=h.slice(5); h='post';}
+    var sub='';
+    if(/^(about|news)-/.test(h)){sub=h.slice(h.indexOf('-')+1); h=h.slice(0,h.indexOf('-')); if(h==='news'&&sub==='ceremony'){h='news-ceremony'; sub='';}}
+    if(h==='presidents'){h='about'; sub='past';}
+    if(h==='schedule'){h='news'; sub='cal';}
+    if(/^minute-/.test(h)){window.GyeduMinute(h.slice(7)); h='minute';}
+    if(h==='about'||h==='news') subShow(h,sub);
     if(/^gallery-/.test(h)){albumPick=decodeURIComponent(h.slice(8)); h='gallery';} else if(h==='gallery') albumPick='';
     if(h==='gallery'&&window.GyeduAlbum) window.GyeduAlbum();
     if(VIEWS.indexOf(h)<0) h='home';
     if(h==='post'&&window.GyeduPost) window.GyeduPost(postId);
     VIEWS.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h);});
-    var top={'presidents':'about','join':'about','members':'about','manage':'about','news-ceremony':'news','post':'news','schedule':'programs','forms':'library'}[h]||h;
+    var top={'presidents':'about','join':'about','members':'about','manage':'about','news-ceremony':'news','post':'news','minute':'news','forms':'library'}[h]||h;
     document.querySelectorAll('nav.main a, .tabbar a').forEach(function(a){
       if(a.getAttribute('href')==='#'+top) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
@@ -954,6 +1061,9 @@ footer .ph{color:#5A3B00}
     ],
     albums:[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}],
     photos:[],
+    minutes:[],
+    monthly:{year:2027,months:['정기총회','월례회의\n신입회원 간담회(임원진 포함)','월례회의\n28학년도 입시강의(광양시 관내)','월례회의\n학교폭력예방캠페인/광교사바자회','광양교육사랑 워크샵','월례회의\n제 16회 [환경의 날] 보물섬 나눔장터','월례회의\n소외계층자녀 체험활동 진행','휴회\n청소년재능페스티벌 추진위원회 구성','월례회의','월례회의\n제9회 청소년 재능페스티벌 및 환경정화활동','월례회의\n수능응원캠페인\n환경동요제','장학금전달식\n감사 및 회장단 이.취임식 및 송년의 밤']},
+    laws:[{id:'gyedu',name:'광양교육사랑 정관',path:''},{id:'election',name:'선거관리위원회 규정',path:''},{id:'mutual',name:'상조회 정관',path:''},{id:'corp',name:'주식회사 교육사랑 정관',path:''}],
     banners:{members:[{img:'',name:'',link:''},{img:'',name:'',link:''},{img:'',name:'',link:''},{img:'',name:'',link:''}],ad:{img:'',name:'',link:''}}
   };
   function el(tag,cls,txt){var n=document.createElement(tag); if(cls) n.className=cls; if(txt!=null) n.textContent=txt; return n;}
@@ -1160,6 +1270,37 @@ footer .ph{color:#5A3B00}
 
 
 
+
+  /* ----- 소개·소식의 새 갈래: 조직도 이름, 법규 문서, 월별 행사, 회의록 ----- */
+  var KNOWN_PAST={'제2대':'서옥란','제3대':'김수미','제5대':'오수진'};   /* 2024 조직도에 적힌 이름. 관리자가 직접 넣은 이름이 있으면 그것을 쓴다. */
+  function drawExtra(){
+    var c=C.current, who=function(role){var n=''; (c.officers||[]).forEach(function(o){if(o.role===role) n=o.name;}); return n;};
+    byId('og-president').textContent=c.president||''; byId('og-audit').textContent=who('감사'); byId('og-vice1').textContent=who('상임부회장'); byId('og-vice2').textContent=who('부회장'); byId('og-office').textContent=who('사무국장'); byId('og-money').textContent=who('재무국장');
+    var lw=byId('c-laws'); lw.textContent='';
+    C.laws.forEach(function(l){var row=el('div','file'); row.appendChild(el('span','pill','법규')); var m=el('span','meta'); m.appendChild(el('b',null,l.name)); if(l.date) m.appendChild(el('small',null,dot(l.date)+' 올림')); row.appendChild(m);
+      if(l.path){var a=el('a','act','열기'); a.href=l.path; a.target='_blank'; a.rel='noopener'; row.appendChild(a);} else row.appendChild(el('span','none','문서 준비 중')); lw.appendChild(row);});
+    var mg=byId('mo-grid'), now=new Date(); mg.textContent=''; byId('mo-title').textContent=C.monthly.year+'년 월별 행사';
+    C.monthly.months.forEach(function(t,i){var d=el('div',(now.getFullYear()===C.monthly.year&&now.getMonth()===i)?'now':''); d.appendChild(el('b',null,(i+1)+'월')); var ul=el('ul'); String(t||'').split('\n').forEach(function(x){x=x.trim(); if(x) ul.appendChild(el('li',null,x));}); if(!ul.childNodes.length) ul.appendChild(el('li',null,'—')); d.appendChild(ul); mg.appendChild(d);});
+    [['monthly','min-m-list','월례'],['board','min-b-list','이사회']].forEach(function(k){var box=byId(k[1]); box.textContent='';
+      var list=C.minutes.filter(function(m){return m.type===k[0];}).sort(function(a,b){return a.date<b.date?1:-1;});
+      if(!list.length){var n=el('div','file'); n.appendChild(el('span','meta','아직 올라온 회의록이 없습니다.')); box.appendChild(n);}
+      list.forEach(function(m){var a=el('a','file'); a.href='#minute-'+m.id; a.style.color='var(--ink)'; a.appendChild(el('span','pill gold',k[2])); var t=el('span','meta'); t.appendChild(el('b',null,m.title)); t.appendChild(el('small',null,[dot(m.date),m.place].filter(Boolean).join(' · '))); a.appendChild(t); a.appendChild(el('span','act','보기')); box.appendChild(a);});});
+    C.past.forEach(function(p){if(!p.name&&KNOWN_PAST[p.gen]) p.name=KNOWN_PAST[p.gen];});
+    var h=(location.hash||'').slice(1); if(/^minute-/.test(h)) window.GyeduMinute(h.slice(7));
+  }
+  window.GyeduMinute=function(id){
+    var m=null; C.minutes.forEach(function(x){if(String(x.id)===id) m=x;}); var doc=byId('mn-doc'); doc.textContent='';
+    var back='#news-'+((m&&m.type==='board')?'min-b':'min-m'); byId('mn-back').href=back; byId('mn-back2').href=back;
+    if(!m){byId('mn-title').textContent='회의록을 찾을 수 없습니다'; byId('mn-meta').textContent=''; doc.appendChild(el('p',null,'지워졌거나 주소가 바뀐 회의록입니다.')); return;}
+    byId('mn-title').textContent=m.title; byId('mn-meta').textContent=(m.type==='board'?'이사회':'월례회의')+' · '+dot(m.date);
+    doc.appendChild(el('h3',null,'회의 개요')); var dl=el('dl'); [['일시',[dot(m.date),m.time].filter(Boolean).join(' ')],['장소',m.place],['참석',m.attend],['기록',m.writer]].forEach(function(r){if(r[1]){dl.appendChild(el('dt',null,r[0])); dl.appendChild(el('dd',null,r[1]));}}); doc.appendChild(dl);
+    function lines(title,text,ordered){var a=String(text||'').split('\n').map(function(x){return x.trim();}).filter(Boolean); if(!a.length) return; doc.appendChild(el('h3',null,title)); var l=el(ordered?'ol':'ul'); a.forEach(function(x){l.appendChild(el('li',null,x));}); doc.appendChild(l);}
+    lines('안건',m.agenda,true);
+    if(m.body){doc.appendChild(el('h3',null,'회의 내용')); doc.appendChild(el('p',null,m.body));}
+    lines('결정한 일',m.decisions,true); lines('다음 회의',m.next,false);
+  };
+  byId('mn-print').addEventListener('click',function(){window.print();});
+
   /* ----- 사진첩: 행사(챕터)별 사진 ----- */
   var lbList=[], lbPos=0;
   function lbShow(i){lbPos=(i+lbList.length)%lbList.length; var p=lbList[lbPos]; byId('lb-img').src=p.img; byId('lb-img').alt=(p.cap||albumName(p.album)||'행사')+' 사진'; byId('lb-cap').textContent=[albumName(p.album),p.cap,dot(p.date)].filter(Boolean).join(' · ');}
@@ -1256,7 +1397,7 @@ footer .ph{color:#5A3B00}
     ['mouseenter','focusin'].forEach(function(e){h.addEventListener(e,function(){h2Hold=true;});}); ['mouseleave','focusout'].forEach(function(e){h.addEventListener(e,function(){h2Hold=false;});});
   })();
 
-  function drawAll(){drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs(); if(byId('v-gallery').classList.contains('on')) window.GyeduAlbum();}
+  function drawAll(){drawExtra(); drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs(); if(byId('v-gallery').classList.contains('on')) window.GyeduAlbum();}
   drawAll();
   /* 스크롤 효과: 각 구역의 덩어리가 화면에 들어오면 한 번 떠오른다. */
   (function(){
@@ -1269,7 +1410,8 @@ footer .ph{color:#5A3B00}
   fetch('data/content.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||typeof d!=='object') return;
     ['info','current','banners'].forEach(function(k){if(d[k]&&typeof d[k]==='object'){for(var p in d[k]) C[k][p]=d[k][p];}});
-    ['past','news','events','files','albums','photos'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];});
+    ['past','news','events','files','albums','photos','minutes','laws'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];});
+    if(d.monthly&&Array.isArray(d.monthly.months)&&d.monthly.months.length===12) C.monthly=d.monthly;
     drawAll();
   }).catch(function(){});
 })();

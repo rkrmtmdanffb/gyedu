@@ -323,6 +323,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       <h3 style="margin-top:10px">소식</h3><div id="l-news"></div>
       <h3 style="margin-top:22px">자료실</h3><div id="l-files"></div>
       <h3 style="margin-top:22px">행사 일정</h3><div id="l-events"></div>
+      <h3 style="margin-top:22px">회의록</h3><div id="l-minutes"></div>
       <h3 style="margin-top:22px">사진첩 사진</h3><div id="l-photos"></div>
       <h3 style="margin-top:22px">행사 이름 (비어 있는 행사만 지울 수 있습니다)</h3><div id="l-albums"></div>
       <p class="msg" id="m-list" role="status"></p>
@@ -354,6 +355,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
         <label for="in-sheetUrl">가입 신청 명단 주소 (구글 시트)</label><input type="url" id="in-sheetUrl">
         <button class="btn" type="submit">저장하기</button><p class="msg" role="status"></p>
       </form>
+      <h3 style="margin-top:36px">법규 문서 (소개 → 법규에 나옵니다)</h3>
+      <p class="hint">정관과 규정 파일을 올립니다. 누구나 열어 볼 수 있게 <b>PDF</b>로 올리는 것이 좋습니다. 한글 파일은 한글 프로그램이 있는 사람만 볼 수 있습니다.</p>
+      <div id="law-slots"></div><p class="msg" id="m-law" role="status"></p>
     </div>
 
     <div class="pane card" id="t-pres">
@@ -375,6 +379,33 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     </div>
 
 
+
+    <div class="pane card" id="t-minutes">
+      <h2>회의록 만들기</h2><p class="d">월례회의와 이사회 회의록을 씁니다. 올리면 홈페이지 "소식"의 회의록에 나오고, 거기서는 보기만 할 수 있습니다.</p>
+      <details class="how" open><summary>만드는 방법</summary><ol><li><b>종류</b>(월례회의 / 이사회)와 <b>날짜</b>를 고릅니다. 제목은 저절로 만들어집니다.</li><li><b>안건 자동으로 넣기</b>를 누르면 그 달의 월별 행사가 안건 칸에 들어갑니다. 고쳐 써도 됩니다.</li><li><b>장소, 참석, 회의 내용, 결정한 일</b>을 씁니다. 안건과 결정한 일은 한 줄에 한 가지씩 씁니다.</li><li>아래 <b>미리 보기</b>로 확인합니다.</li><li>초록색 <b>홈페이지에 올리기</b>를 누릅니다.</li></ol><p>회의록은 누구나 볼 수 있습니다. 회원의 전화번호, 계좌번호, 개인 사정 같은 내용은 쓰지 말아 주세요. 참석은 "회원 24명"처럼 인원으로 쓰는 것을 권합니다.</p></details>
+      <form id="f-min">
+        <div class="row2">
+          <div><label for="mi-type">종류</label><select id="mi-type"><option value="monthly">월례회의</option><option value="board">이사회</option></select></div>
+          <div><label for="mi-date">날짜</label><input type="date" id="mi-date" required></div>
+          <div><label for="mi-time">시간</label><input type="text" id="mi-time" placeholder="예: 오후 7시"></div>
+          <div><label for="mi-place">장소</label><input type="text" id="mi-place" maxlength="60"></div>
+        </div>
+        <label for="mi-title">제목 (저절로 만들어집니다. 고쳐도 됩니다)</label><input type="text" id="mi-title" required maxlength="80">
+        <div class="row2">
+          <div><label for="mi-attend">참석</label><input type="text" id="mi-attend" placeholder="예: 회원 24명" maxlength="80"></div>
+          <div><label for="mi-writer">기록한 사람</label><input type="text" id="mi-writer" placeholder="예: 사무국장" maxlength="40"></div>
+        </div>
+        <label for="mi-agenda">안건 (한 줄에 한 가지)</label><textarea id="mi-agenda" style="min-height:100px"></textarea>
+        <button class="btn sub" type="button" id="mi-auto" style="margin-top:8px">안건 자동으로 넣기</button>
+        <label for="mi-body">회의 내용</label><textarea id="mi-body" style="min-height:160px"></textarea>
+        <label for="mi-dec">결정한 일 (한 줄에 한 가지)</label><textarea id="mi-dec" style="min-height:100px"></textarea>
+        <label for="mi-next">다음 회의</label><input type="text" id="mi-next" placeholder="예: 12월 15일(화) 오후 7시" maxlength="80">
+        <h3 style="margin-top:26px">미리 보기</h3>
+        <div class="pl-paper"><div id="mi-doc" style="font-size:16px;line-height:1.6"></div></div>
+        <button class="btn" type="submit">홈페이지에 올리기</button><p class="msg" role="status"></p>
+      </form>
+    </div>
+
     <div class="pane card" id="t-plan">
       <h2>사업계획서 만들기</h2><p class="d">연도, 회원 수, 회비만 바꾸면 "활동계획 및 사업계획예산(안)"이 저절로 만들어집니다. 금액과 합계, 예비비는 자동으로 계산합니다.</p>
       <details class="how" open><summary>만드는 방법</summary><ol><li>내년 것을 만들려면 <b>다음 해 계획서로 바꾸기</b>를 누릅니다. 연도와 "제○회", "○○학년도" 숫자가 하나씩 올라갑니다.</li><li><b>회원 수</b>와 <b>1인 연회비</b>를 맞게 고칩니다. 수입과 식대가 저절로 다시 계산됩니다.</li><li><b>월별 계획</b>에서 바뀐 행사를 고칩니다.</li><li><b>지출</b>에서 단가와 횟수를 고칩니다. 줄을 더하거나 지울 수 있습니다.</li><li>아래 <b>완성된 계획서</b>를 확인합니다. 예비비가 빨간색이면 지출이 수입보다 많은 것입니다.</li><li><b>인쇄·PDF로 저장</b>을 누르거나, <b>표 복사</b>를 눌러 한글 문서에 붙여 넣습니다.</li></ol><p>고친 내용은 이 컴퓨터에 저장되어 다음에 열어도 그대로 있습니다. 총회에 내기 전에 숫자를 한 번 더 살펴 주세요.</p></details>
@@ -392,7 +423,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       <h3 style="margin-top:30px">완성된 계획서</h3>
       <p class="msg" id="pl-msg" role="status"></p>
       <div class="pl-paper"><div id="plan-doc"></div></div>
-      <p><button class="btn" type="button" id="pl-print">인쇄·PDF로 저장</button> <button class="btn sub" type="button" id="pl-copy">표 복사 (한글에 붙여넣기)</button></p>
+      <p><button class="btn" type="button" id="pl-print">인쇄·PDF로 저장</button> <button class="btn sub" type="button" id="pl-copy">표 복사 (한글에 붙여넣기)</button> <button class="btn sub" type="button" id="pl-pub">월별 계획을 홈페이지 "월별 행사"에 올리기</button></p>
+      <p class="msg" id="pl-pubmsg" role="status"></p>
     </div>
 
     <div class="pane card" id="t-roster">
@@ -471,7 +503,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   function textB64(s){return b64(te.encode(s));}
   /* 최신 내용을 다시 읽어 와서 고친 뒤 저장한다(다른 사람이 방금 올린 것을 덮어쓰지 않도록). */
   /* 예전에 저장된 내용에는 행사(챕터)와 사진첩이 없으므로 채워 준다. */
-  function norm(c){ if(!Array.isArray(c.albums)||!c.albums.length) c.albums=[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}]; if(!Array.isArray(c.photos)) c.photos=[]; return c; }
+  function norm(c){ if(!Array.isArray(c.albums)||!c.albums.length) c.albums=[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}]; if(!Array.isArray(c.photos)) c.photos=[]; if(!Array.isArray(c.minutes)) c.minutes=[]; if(!Array.isArray(c.laws)||!c.laws.length) c.laws=[{id:'gyedu',name:'광양교육사랑 정관',path:''},{id:'election',name:'선거관리위원회 규정',path:''},{id:'mutual',name:'상조회 정관',path:''},{id:'corp',name:'주식회사 교육사랑 정관',path:''}]; return c; }
   function save(mutate,message,extra){
     return readJson('data/content.json').then(function(latest){
       norm(latest); var more=mutate(latest)||[]; C=latest;
@@ -502,7 +534,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
 
   /* ---------- 화면 ---------- */
-  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
+  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
   function showTab(id){TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); var b=$('tab-'+t[0]); if(b) b.setAttribute('aria-selected',t[0]===id?'true':'false');});}
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
@@ -511,7 +543,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     TABS.forEach(function(t){ if(t[2]==='o'&&role!=='o') return;
       if(t[2]==='o'&&!sep){sep=true; box.appendChild(el('span','sep')); box.appendChild(el('small',null,'임원용'));}
       var b=el('button',null,t[1]); b.type='button'; b.id='tab-'+t[0]; b.setAttribute('role','tab'); b.addEventListener('click',function(){showTab(t[0]);}); box.appendChild(b);});
-    $('po-date').value=today(); $('ev-date').value=today(); $('ph-date').value=today();
+    $('po-date').value=today(); $('ev-date').value=today(); $('ph-date').value=today(); if(!$('mi-date').value){$('mi-date').value=today(); $('mi-date').dispatchEvent(new Event('change'));}
     drawAll(); showTab('post');
   }
   function busy(form,on){Array.prototype.forEach.call(form.querySelectorAll('button'),function(b){b.disabled=on;});}
@@ -542,7 +574,22 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     return {id:'a'+Date.now().toString(36),name:name,isNew:true};
   }
   function addAlbum(c,al){ if(al.isNew&&!c.albums.some(function(a){return a.id===al.id||a.name===al.name;})) c.albums.push({id:al.id,name:al.name}); }
-  function drawAll(){ if(!C) return; drawAlbumSelects(); if(role!=='o') return; drawLists(); drawBanners(); fillInfo(); fillPres(); }
+  /* 법규 문서 네 자리 */
+  function drawLaws(){
+    var box=$('law-slots'); box.textContent='';
+    C.laws.forEach(function(l,i){
+      var f=el('form','slot'); f.appendChild(el('h3',null,l.name)); f.appendChild(el('p','hint',l.path?'올라가 있습니다. 새 파일을 고르면 바뀝니다.':'아직 올리지 않았습니다.'));
+      var lab=el('label',null,'파일 (PDF 권장, 25MB 까지)'), inp=el('input'); inp.type='file'; inp.id='law-f'+i; lab.htmlFor=inp.id; inp.accept='.pdf,.hwp,.hwpx,.docx'; f.appendChild(lab); f.appendChild(inp);
+      var ok=el('button','btn','올리기'); ok.type='submit'; f.appendChild(ok);
+      if(l.path){var rm=el('button','btn del','문서 내리기'); rm.type='button'; rm.style.marginLeft='10px'; f.appendChild(rm); rm.addEventListener('click',function(){ if(!window.confirm('"'+l.name+'" 문서를 내릴까요?')) return; run(f,function(){return save(function(c){c.laws.forEach(function(x){if(x.id===l.id){x.path=''; delete x.date;}}); return mine(l.path)?[{path:l.path,del:true}]:[];},'법규 문서 내림: '+l.name);},'내렸습니다.');});}
+      f.appendChild(el('p','msg'));
+      f.addEventListener('submit',function(ev){ev.preventDefault(); run(f,function(){var file=inp.files[0]; if(!file) throw userErr('파일을 골라 주세요.'); var e=ext(file.name);
+        if(!/^(pdf|hwp|hwpx|docx)$/.test(e)) throw userErr('PDF, 한글(HWP·HWPX), 워드(DOCX) 파일만 올릴 수 있습니다.'); if(file.size>MAX_FILE) throw userErr('파일이 25MB보다 큽니다.');
+        var path=newPath(e); return fileB64(file).then(function(b){return save(function(c){var old=''; c.laws.forEach(function(x){if(x.id===l.id){old=x.path; x.path=path; x.date=today();}}); return mine(old)?[{path:old,del:true}]:[];},'법규 문서 올림: '+l.name,[{path:path,b64:b}]);});});});
+      box.appendChild(f);
+    });
+  }
+  function drawAll(){ if(!C) return; drawAlbumSelects(); if(role!=='o') return; drawLists(); drawBanners(); fillInfo(); fillPres(); drawLaws(); }
   function delBtn(label,fn){var b=el('button','btn del','지우기'); b.type='button'; b.setAttribute('aria-label',label+' 지우기');
     b.addEventListener('click',function(){ if(!window.confirm('"'+label+'"\n정말 지울까요?')) return; var m=$('m-list'); b.disabled=true; say(m,'지우는 중입니다…');
       fn().then(function(){say(m,'지웠습니다. 1~2분 뒤 홈페이지에서 사라집니다.','ok');},function(e){b.disabled=false; say(m,why(e),'bad');});}); return b;}
@@ -556,6 +603,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       return save(function(c){c.files=c.files.filter(function(y){return !(y.t===x.t&&(y.link||y.video||y.audio||y.yt||'')===p);}); return mine(p)?[{path:p,del:true}]:[];},'자료 지움: '+x.t);}));});
     C.events.forEach(function(x){row(e,'일정',x.title,[x.date,x.info].filter(Boolean).join(' · '),delBtn(x.title,function(){
       return save(function(c){c.events=c.events.filter(function(y){return !(y.date===x.date&&y.title===x.title);});},'일정 지움: '+x.title);}));});
+    var mn=$('l-minutes'); mn.textContent='';
+    C.minutes.forEach(function(x){row(mn,x.type==='board'?'이사회':'월례',x.title,x.date,delBtn(x.title,function(){return save(function(c){c.minutes=c.minutes.filter(function(y){return y.id!==x.id;});},'회의록 지움: '+x.title);}));});
     var ph=$('l-photos'), al=$('l-albums'); ph.textContent=''; al.textContent='';
     function an(id){var n='행사 없음'; C.albums.forEach(function(a){if(a.id===id) n=a.name;}); return n;}
     C.photos.forEach(function(x){var r=el('div','item'), im=el('img'); im.src=x.img; im.alt=''; im.loading='lazy'; im.style.cssText='width:64px;height:48px;object-fit:cover;border-radius:8px;flex:none'; r.appendChild(im);
@@ -564,7 +613,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     C.albums.forEach(function(a){var used=C.photos.some(function(p){return p.album===a.id;})||C.files.some(function(f){return f.album===a.id;});
       var b=delBtn(a.name,function(){return save(function(c){c.albums=c.albums.filter(function(y){return y.id!==a.id;});},'행사 이름 지움: '+a.name);}); if(used){b.disabled=true; b.title='사진이나 자료가 들어 있어 지울 수 없습니다';}
       row(al,'행사',a.name,used?'사진·자료가 들어 있습니다':'비어 있습니다',b);});
-    [n,f,e,ph,al].forEach(function(b){if(!b.childNodes.length) b.appendChild(el('p','hint','아직 없습니다.'));});
+    [n,f,e,ph,al,mn].forEach(function(b){if(!b.childNodes.length) b.appendChild(el('p','hint','아직 없습니다.'));});
   }
   function drawBanners(){
     var box=$('bn-slots'); box.textContent='';
@@ -683,6 +732,40 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   });
 
 
+
+  /* ---------- 회의록 만들기 ---------- */
+  (function(){
+    var touched=false;
+    function v(id){return $(id).value.trim();}
+    function autoTitle(){ if(touched) return; var d=$('mi-date').value; if(!d) return; var y=+d.slice(0,4), m=+d.slice(5,7);
+      if($('mi-type').value==='monthly') $('mi-title').value=y+'년 '+m+'월 월례회의록';
+      else {var n=(C?C.minutes:[]).filter(function(x){return x.type==='board'&&String(x.date).slice(0,4)===String(y);}).length+1; $('mi-title').value=y+'년 제'+n+'차 이사회 회의록';}
+      draw(); }
+    function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function list(t){var a=t.split('\n').map(function(x){return x.trim();}).filter(Boolean); return a.length?'<ol style="margin:4px 0 0;padding-left:22px">'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>':'';}
+    function draw(){
+      var h='<p style="font-size:20px;font-weight:800;text-align:center;margin:0 0 14px">'+esc(v('mi-title')||'(제목)')+'</p><table style="border-collapse:collapse;width:100%">';
+      function r(k,val){ if(val) h+='<tr><th style="border:1px solid #9AA;padding:8px 10px;background:#EEF6E6;width:6.5em;text-align:left;vertical-align:top">'+k+'</th><td style="border:1px solid #9AA;padding:8px 10px">'+val+'</td></tr>'; }
+      r('일시',esc([$('mi-date').value.replace(/-/g,'.'),v('mi-time')].filter(Boolean).join(' '))); r('장소',esc(v('mi-place'))); r('참석',esc(v('mi-attend'))); r('기록',esc(v('mi-writer')));
+      r('안건',list($('mi-agenda').value)); r('회의 내용',esc(v('mi-body')).replace(/\n/g,'<br>')); r('결정한 일',list($('mi-dec').value)); r('다음 회의',esc(v('mi-next')));
+      $('mi-doc').innerHTML=h+'</table>';
+    }
+    ['mi-type','mi-date'].forEach(function(id){$(id).addEventListener('change',autoTitle);});
+    $('mi-title').addEventListener('input',function(){touched=true;});
+    Array.prototype.forEach.call($('f-min').querySelectorAll('input,textarea,select'),function(n){n.addEventListener('input',draw);});
+    /* 그 달의 월별 행사를 안건으로 넣는다(사업계획서의 월별 계획에서 가져온다). */
+    $('mi-auto').addEventListener('click',function(){var d=$('mi-date').value; if(!d) return; var m=+d.slice(5,7), plan=(C&&C.monthly&&C.monthly.months)||(window.GyeduPlan&&window.GyeduPlan().months)||[];
+      var a=String(plan[m-1]||'').split('\n').map(function(x){return x.trim();}).filter(function(x){return x&&x!=='월례회의'&&x!=='휴회';});
+      var base=$('mi-type').value==='monthly'?['지난 회의 결과 확인','회비·재무 보고']:['지난 이사회 결과 확인'];
+      $('mi-agenda').value=base.concat(a.map(function(x){return x+' 준비';})).concat(['그 밖의 안건']).join('\n'); draw();});
+    $('f-min').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
+      var it={id:'m'+Date.now().toString(36),type:$('mi-type').value,date:$('mi-date').value,time:v('mi-time'),place:v('mi-place'),title:v('mi-title'),attend:v('mi-attend'),writer:v('mi-writer'),agenda:v('mi-agenda'),body:v('mi-body'),decisions:v('mi-dec'),next:v('mi-next')};
+      if(!it.title) throw userErr('제목을 써 주세요.'); if(!it.body&&!it.agenda&&!it.decisions) throw userErr('안건이나 회의 내용을 써 주세요.');
+      return save(function(c){c.minutes.push(it);},'회의록 올림: '+it.title).then(function(){f.reset(); touched=false; $('mi-date').value=today(); autoTitle();});
+    },'올렸습니다. 1~2분 뒤 홈페이지 "소식"의 회의록에 나옵니다.');});
+    draw();
+  })();
+
   /* ---------- 사업계획서 만들기 ---------- */
   /* 2027년 활동계획 및 사업계획예산(안)을 바탕으로 한다. 금액 = 단가 × 횟수 (× 회원 수), 예비비 = 수입 − 지출. */
   (function(){
@@ -744,13 +827,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+P.year+'년 활동계획 및 사업계획예산(안)</title><style>@page{size:A4;margin:18mm}body{margin:0}</style></head><body>'+$('plan-doc').innerHTML+'</body></html>'); w.document.close(); w.focus(); setTimeout(function(){w.print();},300);});
     $('pl-copy').addEventListener('click',function(){var r=document.createRange(); r.selectNodeContents($('plan-doc')); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ok=document.execCommand('copy');}catch(e){} sel.removeAllRanges();
       say($('pl-msg'),ok?'복사했습니다. 한글 문서를 열고 Ctrl + V 로 붙여 넣으세요.':'복사하지 못했습니다. 계획서를 마우스로 끌어 고른 뒤 Ctrl + C 를 눌러 주세요.',ok?'ok':'bad');});
+    window.GyeduPlan=function(){return P;};
+    $('pl-pub').addEventListener('click',function(){var m=$('pl-pubmsg'), b=this; if(!window.confirm(P.year+'년 월별 계획을 홈페이지 "소식 → 월별 행사"에 올릴까요?')) return; b.disabled=true; say(m,'올리는 중입니다…');
+      save(function(c){c.monthly={year:P.year,months:P.months.slice()};},'월별 행사 올림: '+P.year+'년').then(function(){say(m,'올렸습니다. 1~2분 뒤 홈페이지에 나옵니다.','ok');},function(e){say(m,why(e),'bad');}).then(function(){b.disabled=false;});});
     form();
   })();
 
   /* ---------- 사용 설명서 창 ---------- */
   /* 내용은 화면에 숨겨 둔 설명(#t-guide 의 장, 각 화면의 .how)에서 가져와 한 걸음씩 나눠 보여 준다. */
   var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['photos','사진 여러 장 올리기','m','how:t-photos'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],
-    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['plan','사업계획서 만들기','o','how:t-plan'],['roster','명부·비밀번호','o','how:t-roster']];
+    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['plan','사업계획서 만들기','o','how:t-plan'],['roster','명부·비밀번호','o','how:t-roster']];
   function stepsOf(src){
     var out=[], kind=src.slice(0,3), id=src.slice(4);
     if(kind==='how'){var box=$(id).querySelector('.how'); Array.prototype.forEach.call(box.querySelectorAll('li'),function(li){out.push(li.innerHTML);}); var p=box.querySelector('p'); if(p) out.push('<b>기억해 주세요</b><br>'+p.innerHTML); return out;}
@@ -763,7 +849,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
   /* 걸음마다 가리킬 칸(없으면 가리키지 않는다). */
   var SPOT={photos:['ph-album','ph-date','ph-files','ph-cap','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
-    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],plan:['pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print']};
+    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],plan:['pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]']};
   var gList=[], gChap=0, gStep=0, gSteps=[], gBack=null, gTalk=false, gTimer=null, gSpot=null;
   var synth=window.speechSynthesis||null;
   function koVoice(){ if(!synth) return null; var v=synth.getVoices().filter(function(x){return /^ko/i.test(x.lang);}); return v[0]||null; }
