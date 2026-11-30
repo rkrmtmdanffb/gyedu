@@ -10,35 +10,28 @@
   "sponsorUse": "",
   "sponsorAccount": "",
   "joinFormUrl": "",
-  "sheetUrl": ""
+  "sheetUrl": "",
+  "videoUrl": "https://www.dropbox.com/request/14i2z5hutasv4kcgxzym",
+  "joinRegular": "",
+  "joinGeneral": "",
+  "manager": "",
+  "kakaoUrl": ""
  },
  "current": {
-  "gen": "제8대",
-  "year": "2025년",
-  "president": "정형기",
-  "since": "2024년 12월 27일 취임",
-  "photo": "img/president.jpg",
-  "advisers": "임원재 · 김재숙 · 김종현",
+  "gen": "제10대",
+  "year": "2027년",
+  "president": "한재성",
+  "since": "2026년 12월 23일 취임",
+  "photo": "img/pres-10.jpg",
+  "advisers": "",
   "officers": [
    {
-    "role": "상임부회장",
-    "name": "문정은"
-   },
-   {
-    "role": "부회장",
-    "name": "김태우"
-   },
-   {
-    "role": "감사",
-    "name": "한재성 · 신은희"
-   },
-   {
     "role": "사무국장",
-    "name": "송수정"
+    "name": "이정미"
    },
    {
     "role": "재무국장",
-    "name": "하태곤"
+    "name": "김상미"
    }
   ]
  },
@@ -82,6 +75,11 @@
    "gen": "제8대",
    "name": "정형기",
    "year": "2025년"
+  },
+  {
+   "gen": "제9대",
+   "name": "문정은",
+   "year": "2026년"
   }
  ],
  "news": [
@@ -176,5 +174,55 @@
    "name": "",
    "link": ""
   }
- }
+ },
+ "albums": [
+  {
+   "id": "festival",
+   "name": "청소년 재능기부 페스티벌"
+  },
+  {
+   "id": "bomulseom",
+   "name": "나눔장터 광양보물섬"
+  },
+  {
+   "id": "dongyo",
+   "name": "환경 동요 부르기 대회"
+  },
+  {
+   "id": "ceremony",
+   "name": "이·취임식"
+  },
+  {
+   "id": "etc",
+   "name": "그 밖의 활동"
+  }
+ ],
+ "photos": [],
+ "progs": {},
+ "design": {
+  "slides": []
+ },
+ "minutes": [],
+ "laws": [
+  {
+   "id": "gyedu",
+   "name": "광양교육사랑 정관",
+   "path": ""
+  },
+  {
+   "id": "election",
+   "name": "선거관리위원회 규정",
+   "path": ""
+  },
+  {
+   "id": "mutual",
+   "name": "상조회 정관",
+   "path": ""
+  },
+  {
+   "id": "corp",
+   "name": "주식회사 교육사랑 정관",
+   "path": ""
+  }
+ ]
 }
