@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>광양교육사랑 글·사진 올리기</title>
+<title>광양교육사랑 관리 페이지</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
@@ -146,13 +146,13 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><strong>광양교육사랑 글·사진 올리기</strong><span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span id="who"></span><a href="./">홈페이지로 가기</a><button type="button" id="logout" hidden style="min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer">나가기</button></span></div></div>
+<div class="top"><div class="in"><strong>광양교육사랑 관리 페이지</strong><span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span id="who"></span><a href="./">홈페이지로 가기</a><button type="button" id="logout" hidden style="min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer">나가기</button></span></div></div>
 <div class="wrap">
 
   <!-- 들어가기 -->
   <div class="card" id="p-login">
     <h2>들어가기</h2>
-    <p class="d">정회원 비밀번호나 임원 비밀번호를 넣어 주세요. 정회원은 글·사진·자료·일정을 올릴 수 있고, 임원은 고치고 지우는 것까지 할 수 있습니다.</p>
+    <p class="d">임원 비밀번호를 넣어 주세요. 글·사진·자료는 임원(관리자)만 올릴 수 있습니다.</p>
     <form id="f-login">
       <label for="pw">비밀번호</label>
       <input type="password" id="pw" autocomplete="current-password" required>
@@ -171,10 +171,9 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
       <label for="su-token">GitHub 열쇠 (github_pat_ 로 시작)</label>
       <input type="password" id="su-token" autocomplete="off" required>
       <div class="row2">
-        <div><label for="su-m">정회원 비밀번호 (8자 이상)</label><input type="text" id="su-m" autocomplete="off" required minlength="8"></div>
         <div><label for="su-o">임원 비밀번호 (8자 이상)</label><input type="text" id="su-o" autocomplete="off" required minlength="8"></div>
       </div>
-      <p class="hint">두 비밀번호는 서로 다르게 정합니다. 길고 남이 짐작하기 어려운 것으로 해 주세요.</p>
+      <p class="hint">길고 남이 짐작하기 어려운 것으로 해 주세요.</p>
       <button class="btn" type="submit">열쇠 저장하기</button> <button class="btn sub" type="button" id="su-back">돌아가기</button>
       <p class="msg" id="m-setup" role="status"></p>
     </form>
@@ -197,15 +196,15 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
 
       <h3 id="m-start">1. 처음 들어오기</h3>
       <ol>
-        <li>홈페이지(<b>광양교육사랑.kr</b>)에서 <b>글·사진 올리기</b> 버튼을 누릅니다. 홈 화면 가운데와 맨 아래에 있습니다.</li>
-        <li>비밀번호를 넣고 <b>들어가기</b>를 누릅니다. 정회원은 정회원 비밀번호, 임원은 임원 비밀번호입니다.</li>
+        <li>홈페이지(<b>광양교육사랑.kr</b>)에서 <b>관리 페이지</b> 버튼을 누릅니다. 홈 화면 가운데와 맨 아래에 있습니다.</li>
+        <li>임원 비밀번호를 넣고 <b>들어가기</b>를 누릅니다. 임원(관리자)만 들어올 수 있습니다.</li>
         <li>위쪽 버튼에서 하고 싶은 일을 고릅니다.</li>
         <li>다 했으면 오른쪽 위 <b>나가기</b>를 누릅니다. 같이 쓰는 컴퓨터에서는 꼭 눌러 주세요.</li>
       </ol>
       <table>
         <tr><th>누가</th><th>할 수 있는 일</th></tr>
-        <tr><td>정회원</td><td>소식·사진 올리기, 자료 올리기, 일정 넣기</td></tr>
-        <tr><td>임원</td><td>위의 일 + 지우기, 배너, 기본 정보, 회장단, 명부·비밀번호</td></tr>
+        <tr><td>정회원</td><td>홈페이지 보기, 회원 명부 보기 (올리기는 못 합니다)</td></tr>
+        <tr><td>임원</td><td>올리기, 지우기, 배너, 기본 정보, 회장단, 서류 만들기, 명부·비밀번호</td></tr>
       </table>
       <div class="tip">올린 것은 <b>1~2분 뒤</b>에 홈페이지에 나옵니다. 바로 안 보이면 홈페이지에서 키보드 <b>Ctrl + F5</b>를 눌러 주세요. 휴대폰은 화면을 아래로 당겨 새로 고칩니다.</div>
 
@@ -255,7 +254,7 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
         <li><b>개인 정보</b>: 이름·전화번호·주소·생년월일이 적힌 명단이나 신청서는 올리지 않습니다. 임원에게 따로 전해 주세요.</li>
         <li><b>남의 사진·음악</b>: 인터넷에서 받은 사진, 가수의 노래는 올리지 않습니다. 우리가 직접 찍고 만든 것을 올립니다.</li>
         <li><b>비밀번호</b>: 회원이 아닌 분께 알려 주지 않습니다. 단체 대화방에 올릴 때는 회원만 있는 방인지 확인합니다.</li>
-        <li><b>잘못 올렸을 때</b>: 정회원은 지울 수 없습니다. 임원에게 알려 주시면 지워 드립니다.</li>
+        <li><b>잘못 올렸을 때</b>: 처음 화면의 <b>보기·지우기</b>에서 지울 수 있습니다.</li>
       </ul>
 
       <h3 id="m-help">7. 안 될 때</h3>
@@ -574,11 +573,11 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
       <details class="how" open><summary>올리는 방법</summary><ol><li><b>회원 명부 엑셀</b>을 고릅니다. 첫 줄은 "이름, 직책, 업체, 연락처" 같은 제목이어야 합니다.</li><li><b>임원 전용 자료</b>를 고릅니다. 시나리오, 회의록처럼 임원만 볼 것입니다. 없으면 안 골라도 됩니다.</li><li><b>새 정회원 비밀번호</b>와 <b>새 임원 비밀번호</b>를 정합니다. 서로 다르게, 길게 정합니다.</li><li><b>잠가서 올리기</b>를 누릅니다.</li><li>새 비밀번호를 회원과 임원에게 따로 알려 줍니다.</li></ol><p>명부는 잠겨서 올라가므로 비밀번호를 아는 회원만 봅니다. 회원이 탈퇴하면 비밀번호를 바꿔 주세요. 생년월일과 집 주소는 명부에서 빼 주세요.</p></details>
       <form id="f-cp" style="margin-bottom:34px;padding-bottom:26px;border-bottom:1px solid #D9E3D6">
         <h3 style="margin-top:6px">비밀번호만 바꾸기</h3>
-        <p class="hint">명부와 임원 자료는 그대로 두고 비밀번호만 바꿉니다. 바꾸면 글·사진 올리기, 회원 명부, 임원 전용 자료가 모두 새 비밀번호로 열립니다.</p>
+        <p class="hint">명부와 임원 자료는 그대로 두고 비밀번호만 바꿉니다. 바꾸면 관리 페이지, 회원 명부, 임원 전용 자료가 모두 새 비밀번호로 열립니다.</p>
         <label for="cp-old">지금 "임원 전용 자료"를 여는 비밀번호</label><input type="password" id="cp-old" autocomplete="off" required>
         <p class="hint">홈페이지 자료실의 "임원 전용 자료"가 열리던 비밀번호입니다. 모르면 아래 "명부 다시 올리기"를 쓰세요.</p>
         <div class="row2">
-          <div><label for="cp-m">새 정회원 비밀번호 (8자 이상)</label><input type="text" id="cp-m" autocomplete="off" required minlength="8"></div>
+          <div><label for="cp-m">새 정회원 비밀번호 (회원 명부 보는 용, 8자 이상)</label><input type="text" id="cp-m" autocomplete="off" required minlength="8"></div>
           <div><label for="cp-o">새 임원 비밀번호 (8자 이상)</label><input type="text" id="cp-o" autocomplete="off" required minlength="8"></div>
         </div>
         <button class="btn" type="submit">비밀번호 바꾸기</button><p class="msg" role="status"></p>
@@ -589,7 +588,7 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
         <p class="hint">첫 줄은 "이름, 직책, 업체, 연락처" 같은 제목으로 둡니다. 생년월일과 집 주소는 빼 주세요.</p>
         <label for="ro-files">임원 전용 자료 (여러 개 가능)</label><input type="file" id="ro-files" multiple>
         <div class="row2">
-          <div><label for="ro-m">새 정회원 비밀번호 (8자 이상)</label><input type="text" id="ro-m" autocomplete="off" required minlength="8"></div>
+          <div><label for="ro-m">새 정회원 비밀번호 (회원 명부 보는 용, 8자 이상)</label><input type="text" id="ro-m" autocomplete="off" required minlength="8"></div>
           <div><label for="ro-o">새 임원 비밀번호 (8자 이상)</label><input type="text" id="ro-o" autocomplete="off" required minlength="8"></div>
         </div>
         <button class="btn" type="submit">잠가서 올리기</button><p class="msg" role="status"></p>
@@ -633,7 +632,7 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
   function lock(pw,text){var salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
     return kdf(pw,salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,te.encode(text));}).then(function(ct){return {salt:b64(salt),iv:b64(iv),ct:b64(ct)};});}
   function unlock(pw,box){return kdf(pw,unb64(box.salt)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(box.iv)},k,unb64(box.ct));}).then(function(pt){return td.decode(pt);});}
-  function makeKeyFile(tok,mpw,opw){ if(!workKey) workKey=newWK(); return Promise.all([lock(mpw,tok),lock(opw,tok),lock(opw,workKey)]).then(function(b){return JSON.stringify({v:1,iter:ITER,m:b[0],o:b[1],w:b[2]});});}
+  function makeKeyFile(tok,mpw,opw){ if(!workKey) workKey=newWK(); return Promise.all([lock(opw,tok),lock(opw,workKey)]).then(function(b){return JSON.stringify({v:1,iter:ITER,o:b[0],w:b[1]});});}   /* 올리기는 임원만: 정회원 비밀번호로는 열쇠를 풀 수 없게 한다 */
 
   /* ---------- GitHub ---------- */
   function gh(method,path,body,tok){
@@ -688,11 +687,11 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
   }
 
   /* ---------- 화면 ---------- */
-  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','행사 서류','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
+  var TABS=[['post','소식·사진 올리기','o'],['photos','사진 여러 장','o'],['file','자료 올리기','o'],['event','일정 넣기','o'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','행사 서류','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
   function showTab(id){ if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); if(t[0]===id) $('back-where').textContent=t[1];});
     $('tabs').hidden=true; document.querySelector('#p-work .hello').hidden=true; $('backbar').hidden=false; window.scrollTo(0,0);}
   function showHome(){ drawBadges(); TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
-  var GROUPS=[['올리기','정회원·임원 모두',['post','photos','file','event']],['홈페이지 꾸미기','임원',['banner','info','pres','list']],['서류 자동으로 만들기','임원',['min-m','min-b','plan','ev-fest','ev-dongyo','ev-bomul','ev-etc','award']],['관리','임원',['roster']]];
+  var GROUPS=[['올리기','임원',['post','photos','file','event']],['홈페이지 꾸미기','임원',['banner','info','pres','list']],['서류 자동으로 만들기','임원',['min-m','min-b','plan','ev-fest','ev-dongyo','ev-bomul','ev-etc','award']],['관리','임원',['roster']]];
   var VT={'min-m':{tab:'minutes',t:'월례 회의록',i:'📒',d:'달마다 여는 월례회의 기록',pre:function(){$('mi-type').value='monthly'; $('mi-type').dispatchEvent(new Event('change'));}},
     'min-b':{tab:'minutes',t:'이사회 회의록',i:'📔',d:'이사회 회의 기록',pre:function(){$('mi-type').value='board'; $('mi-type').dispatchEvent(new Event('change'));}},
     'ev-fest':{tab:'fest',t:'청소년 페스티벌',i:'🎤',d:'계획서, 교육청 공문, 결과보고서',pre:function(){window.GyeduFest('fest');}},
@@ -702,7 +701,7 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
   var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산(안)'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
-    $('who').textContent=role==='o'?'임원으로 들어옴':'정회원으로 들어옴'; $('logout').hidden=false;
+    $('who').textContent='임원으로 들어옴'; $('logout').hidden=false;
     var box=$('tabs'); box.textContent='';
     var used={};
     GROUPS.forEach(function(g){ var ids=g[2].filter(function(id){var tab=VT[id]?VT[id].tab:id; return TABS.some(function(t){return t[0]===tab&&(t[2]!=='o'||role==='o');});}); if(!ids.length) return;
@@ -915,10 +914,10 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
   /* ---------- 들어가기 · 처음 설정 ---------- */
   $('f-login').addEventListener('submit',function(ev){ev.preventDefault(); var m=$('m-login'), pw=$('pw').value, f=this, K=null; busy(f,true); say(m,'확인하는 중입니다…');
     fetch('data/key.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) throw userErr('아직 처음 설정이 안 됐습니다. 대표 관리자가 아래 "처음 설정"을 먼저 해야 합니다.'); return r.json();})
-      .then(function(k){K=k; ITER=k.iter||ITER; return unlock(pw,k.o).then(function(t){role='o'; return t;},function(){return unlock(pw,k.m).then(function(t){role='m'; return t;},function(){throw userErr('비밀번호가 맞지 않습니다.');});});})
+      .then(function(k){K=k; ITER=k.iter||ITER; return unlock(pw,k.o).then(function(t){role='o'; return t;},function(){ if(!k.m) throw userErr('비밀번호가 맞지 않습니다.'); return unlock(pw,k.m).then(function(){throw userErr('이제 임원(관리자)만 올릴 수 있습니다. 임원 비밀번호로 들어와 주세요.');},function(e){ if(e&&e.user) throw e; throw userErr('비밀번호가 맞지 않습니다.');});});})
       .then(function(t){token=t; workKey=''; if(role!=='o') return;
-        return (K.w?unlock(pw,K.w).then(function(w){workKey=w;},function(){}):Promise.resolve()).then(function(){ if(workKey) return loadWork(); var nk=newWK();
-          return lock(pw,nk).then(function(box){K.w=box; return commit([{path:'data/key.json',b64:textB64(JSON.stringify(K))}],'작업 자료 열쇠 만듦');}).then(function(){workKey=nk;},function(){}); });})
+        return (K.w?unlock(pw,K.w).then(function(w){workKey=w;},function(){}):Promise.resolve()).then(function(){ var nk=workKey?'':newWK(), hadM=!!K.m; if(!nk&&!hadM) return loadWork();   /* 예전 열쇠 파일 손보기: 작업 자료 열쇠를 만들고, 정회원 칸을 없앤다 */
+          return (nk?lock(pw,nk).then(function(box){K.w=box;}):Promise.resolve()).then(function(){delete K.m; return commit([{path:'data/key.json',b64:textB64(JSON.stringify(K))}],'열쇠 파일 손봄(임원만 올리기)');}).then(function(){ if(nk) workKey=nk; },function(){ if(hadM&&!nk){} }).then(function(){return loadWork();}); });})
       .then(function(){return readJson('data/content.json');})
       .then(function(c){C=norm(c); $('pw').value=''; enter();},function(e){token=''; role=''; say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){busy(f,false);});
   });
@@ -1405,9 +1404,8 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
   $('logout').addEventListener('click',function(){token=''; role=''; C=null; location.reload();});
   $('go-setup').addEventListener('click',function(ev){ev.preventDefault(); $('p-login').hidden=true; $('p-setup').hidden=false;});
   $('su-back').addEventListener('click',function(){$('p-setup').hidden=true; $('p-login').hidden=false;});
-  $('f-setup').addEventListener('submit',function(ev){ev.preventDefault(); var f=this, m=$('m-setup'), tok=$('su-token').value.trim(), mpw=$('su-m').value, opw=$('su-o').value;
-    if(mpw.length<8||opw.length<8) return say(m,'비밀번호는 각각 8자 이상으로 정해 주세요.','bad');
-    if(mpw===opw) return say(m,'두 비밀번호는 서로 다르게 정해 주세요.','bad');
+  $('f-setup').addEventListener('submit',function(ev){ev.preventDefault(); var f=this, m=$('m-setup'), tok=$('su-token').value.trim(), opw=$('su-o').value, mpw='';
+    if(opw.length<8) return say(m,'비밀번호는 8자 이상으로 정해 주세요.','bad');
     busy(f,true); say(m,'열쇠를 확인하는 중입니다…');
     gh('GET','',null,tok).then(function(r){ if(!(r.permissions&&r.permissions.push)) throw userErr('이 열쇠에는 올리기 권한이 없습니다. Contents 를 "Read and write" 로 만든 열쇠인지 확인해 주세요.'); return makeKeyFile(tok,mpw,opw);})
       .then(function(key){return commit([{path:'data/key.json',b64:textB64(key)}],'관리자 열쇠 설정',tok);})
