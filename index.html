@@ -84,9 +84,10 @@ h2.t{font-size:32px;font-weight:800;margin:4px 0 26px}
 .pres dl{flex:1 1 280px;min-width:0;margin:0;background:#17663A;border-radius:24px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:16px}
 .pres dt{color:var(--leaf)}
 .pres dd{margin:0;font-weight:700;text-align:right}
-.past{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.past{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .past article{background:#fff;border-radius:22px;box-shadow:0 8px 28px rgba(28,43,32,.08);padding:22px;display:flex;flex-direction:column;gap:6px}
 .past strong{font-size:22px}
+.past article img{width:calc(100% + 44px);max-width:none;margin:-22px -22px 10px;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:22px 22px 0 0;display:block;background:#E9EEE5}
 .past small{font-size:14px;color:var(--sub)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .chip{height:44px;padding:0 20px;border-radius:999px;border:1px solid #B9CDB0;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
@@ -1107,9 +1108,17 @@ footer .ph{color:#5A3B00}
     box.appendChild(who);
     var dl=el('dl'); (c.officers||[]).forEach(function(o){if(!o.role&&!o.name) return; dl.appendChild(el('dt',null,o.role)); dl.appendChild(el('dd',null,o.name));});
     if(dl.childNodes.length) box.appendChild(dl);
+    /* 역대 회장: 사진은 대수에 맞춰 붙인다. 같은 분이 잇달아 맡은 대수는 한 장으로 묶는다(예: 초대·제2대). */
     var past=byId('c-past'); past.textContent='';
-    C.past.forEach(function(p){
-      var a=el('article'), g=el('span','pill gold',p.gen); g.style.alignSelf='flex-start'; a.appendChild(g);
+    var PHOTO={'초대':'img/pres-1.jpg','제1대':'img/pres-1.jpg','제2대':'img/pres-1.jpg','제3대':'img/pres-2.jpg','제4대':'img/pres-3.jpg','제5대':'img/pres-4.jpg','제6대':'img/pres-5.jpg','제7대':'img/pres-6.jpg','제8대':'img/pres-7.jpg','제9대':'img/pres-8.jpg'};
+    var rows=C.past.map(function(p){return {gen:p.gen,name:p.name||KNOWN_PAST[p.gen]||'',year:p.year||''};});
+    if(!rows.some(function(r){return r.gen==='제9대';})&&rows.some(function(r){return r.gen==='제8대';})) rows.push({gen:'제9대',name:KNOWN_PAST['제9대']||'',year:''});
+    var cards=[];
+    rows.forEach(function(r){var last=cards[cards.length-1]; if(last&&r.name&&last.name===r.name){last.gen+='·'+r.gen; if(r.year) last.year=[last.year,r.year].filter(Boolean).join('·');} else cards.push({gen:r.gen,name:r.name,year:r.year,img:PHOTO[r.gen]||''});});
+    cards.forEach(function(p){
+      var a=el('article');
+      if(p.img){var im=el('img'); im.src=p.img; im.alt=p.gen+' 회장'+(p.name?' '+p.name:'')+' 사진'; im.loading='lazy'; a.appendChild(im);}
+      var g=el('span','pill gold',p.gen); g.style.alignSelf='flex-start'; a.appendChild(g);
       var st=el('strong'); if(p.name) st.textContent=p.name; else st.appendChild(el('span','ph','[이름]')); a.appendChild(st);
       if(p.year) a.appendChild(el('small',null,p.year));
       past.appendChild(a);
@@ -1272,7 +1281,7 @@ footer .ph{color:#5A3B00}
 
 
   /* ----- 소개·소식의 새 갈래: 조직도 이름, 법규 문서, 월별 행사, 회의록 ----- */
-  var KNOWN_PAST={'제2대':'서옥란','제3대':'김수미','제5대':'오수진'};   /* 2024 조직도에 적힌 이름. 관리자가 직접 넣은 이름이 있으면 그것을 쓴다. */
+  var KNOWN_PAST={'제2대':'서옥란','제3대':'김수미','제5대':'오수진','제9대':'문정은'};   /* 2024 조직도에 적힌 이름. 관리자가 직접 넣은 이름이 있으면 그것을 쓴다. */
   function drawExtra(){
     var c=C.current, who=function(role){var n=''; (c.officers||[]).forEach(function(o){if(o.role===role) n=o.name;}); return n;};
     byId('og-president').textContent=c.president||''; byId('og-audit').textContent=who('감사'); byId('og-vice1').textContent=who('상임부회장'); byId('og-vice2').textContent=who('부회장'); byId('og-office').textContent=who('사무국장'); byId('og-money').textContent=who('재무국장');
@@ -1285,7 +1294,6 @@ footer .ph{color:#5A3B00}
       var list=C.minutes.filter(function(m){return m.type===k[0];}).sort(function(a,b){return a.date<b.date?1:-1;});
       if(!list.length){var n=el('div','file'); n.appendChild(el('span','meta','아직 올라온 회의록이 없습니다.')); box.appendChild(n);}
       list.forEach(function(m){var a=el('a','file'); a.href='#minute-'+m.id; a.style.color='var(--ink)'; a.appendChild(el('span','pill gold',k[2])); var t=el('span','meta'); t.appendChild(el('b',null,m.title)); t.appendChild(el('small',null,[dot(m.date),m.place].filter(Boolean).join(' · '))); a.appendChild(t); a.appendChild(el('span','act','보기')); box.appendChild(a);});});
-    C.past.forEach(function(p){if(!p.name&&KNOWN_PAST[p.gen]) p.name=KNOWN_PAST[p.gen];});
     var h=(location.hash||'').slice(1); if(/^minute-/.test(h)) window.GyeduMinute(h.slice(7));
   }
   window.GyeduMinute=function(id){
