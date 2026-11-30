@@ -457,6 +457,23 @@ footer .ph{color:#5A3B00}
 .org-box small{display:block;color:#4C5B50;font-size:13px;margin-top:2px}
 .org-box.top{background:#0B4F26;color:#fff}.org-box.top b{color:#E9CF8B}
 .org-box.leaf{background:#EEF6E6}
+.jf{max-width:720px;background:#fff;border-radius:20px;box-shadow:0 6px 20px rgba(28,43,32,.1);padding:22px 24px;color:#1C2B20;--ink:#1C2B20;--sub:#4C5B50}
+.jf label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}.jf label i{font-style:normal;font-size:12px;font-weight:800;color:#8A5A00;background:#FFF1CC;border-radius:6px;padding:1px 6px;margin-left:4px}
+.jf input[type=text],.jf input[type=tel],.jf input[type=email],.jf input[type=date],.jf textarea{width:100%;box-sizing:border-box;min-height:46px;border:1px solid #B9CDB0;border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:#1C2B20}
+.jf-seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jf-seg label{margin:0;cursor:pointer;position:relative}.jf-seg input{position:absolute;opacity:0}
+.jf-seg span{display:block;border:2px solid #C9D9C1;border-radius:14px;padding:12px 14px;height:100%;box-sizing:border-box}.jf-seg b{display:block;font-size:18px}.jf-seg small{font-weight:500;color:#4C5B50;font-size:14px}
+.jf-seg input:checked+span{border-color:#0E7A35;background:#EEF6E6}.jf-seg input:focus-visible+span{outline:3px solid #0E7A35;outline-offset:2px}
+.jf-top{display:flex;gap:16px;margin-top:8px}.jf-g{flex:1}.jf-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jf-photo{position:relative;flex:none;width:108px;height:144px;margin-top:14px;border:2px dashed #9DBF8F;border-radius:12px;background:#F6F9F3;display:flex;align-items:center;justify-content:center;text-align:center;color:#4C5B50;font-size:14px;overflow:hidden}
+.jf-photo img{width:100%;height:100%;object-fit:cover}.jf-photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.jf-prom{background:#FFF4CF;border-left:5px solid #D99A00;border-radius:10px;padding:12px 14px;margin-top:18px;color:#4A3500}.jf-prom div{white-space:pre-line;margin-top:4px}
+.jf-chk{display:flex!important;align-items:center;gap:10px;font-weight:600!important}.jf-chk input{width:24px;height:24px;flex:none;accent-color:#0E7A35}
+.jf-signbox{position:relative;border:2px dashed #9DBF8F;border-radius:14px;background:#fff;overflow:hidden}.jf-signbox canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.jf-signbox button{position:absolute;right:8px;bottom:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #B9CDB0;background:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:#1C2B20}
+.jf-msg{font-weight:700;margin:12px 0 0;min-height:1.4em}.jf-msg.bad{color:#B3261E}.jf-msg.ok{color:#0B4F26}
+.jf-done{margin-top:16px;background:#EEF6E6;border-radius:14px;padding:14px 16px}.jf-done ol{margin:8px 0 12px;padding-left:20px}.jf-done li{margin:4px 0}
+.jf-paper{margin-top:18px;border:1px solid #999;padding:22px;background:#fff;overflow-x:auto}
+@media(max-width:560px){.jf{padding:16px}.jf-2{grid-template-columns:1fr}.jf-seg{grid-template-columns:1fr}}
 .wk-card{background:#fff;border-radius:18px;box-shadow:0 6px 20px rgba(28,43,32,.08);padding:18px 22px;margin-bottom:18px;color:#1C2B20}
 .wk-card h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wk-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px dashed #D9E3D6}.wk-row b{flex:0 0 34%;font-size:15.5px}
@@ -528,6 +545,7 @@ footer .ph{color:#5A3B00}
         <a href="#join"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>회원가입</a>
         <a href="#news-cal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>행사 일정</a>
         <a href="#library"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>자료실</a>
+        <a href="#news-work"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>업무 진행</a>
         <a href="admin.html"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>관리 페이지</a>
       </div>
     </div>
@@ -905,14 +923,41 @@ footer .ph{color:#5A3B00}
   <section class="block"><div class="wrap">
     <h2 class="t">회원가입</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-      <div class="card"><span class="pill solid" style="align-self:flex-start">회비 납부 회원</span><strong>정회원</strong><span class="d">회비를 내고 모임 활동과 행사에 함께하는 회원입니다. 회원 명부를 볼 수 있는 회원 비밀번호를 알려 드립니다.</span><span class="d">회비: <span id="c-fee"></span></span></div>
-      <div class="card"><span class="pill gold" style="align-self:flex-start">회비 없음</span><strong>홈페이지 회원</strong><span class="d">회비 없이 가입해 광양교육사랑의 소식과 행사 안내를 받는 회원입니다.</span></div>
+      <div class="card"><span class="pill solid" style="align-self:flex-start">회비 납부 회원</span><strong>정회원</strong><span class="d">광양교육사랑의 모든 활동에 참여하는 회원입니다. 신청서를 내면 이사회에서 승인한 뒤 결과를 알려 드립니다. 회원 명부를 볼 수 있는 회원 비밀번호를 알려 드립니다.</span><span class="d">회비: <span id="c-fee"></span></span></div>
+      <div class="card"><span class="pill gold" style="align-self:flex-start">사무국 확인</span><strong>일반회원</strong><span class="d" id="c-joinGeneral" style="white-space:pre-line"></span></div>
     </div>
-    <div class="row" style="margin-top:24px;align-items:center">
+    <div class="row" style="margin-top:24px;align-items:center"><a class="btn" href="#jf-top" onclick="document.getElementById('jf-top').scrollIntoView({behavior:'smooth'});return false;">신청서 쓰러 가기</a></div>
+    <div class="row" style="display:none">
       <a class="btn" id="join-btn" href="#join" target="_blank" rel="noopener">회원가입 신청하기</a>
       <span id="join-note" style="color:var(--sub);font-size:15px"></span>
     </div>
-    <p style="color:var(--sub);font-size:15px;margin-top:12px">신청서에서 회원 구분을 고르고 제출하면 사무국에서 확인한 뒤 연락드립니다. 문의: <span id="c-officePhone"></span></p>
+    <p style="color:var(--sub);font-size:15px;margin-top:12px">문의: <span id="c-officePhone"></span></p>
+    <h2 class="t" style="margin-top:48px" id="jf-top">회원가입 신청서</h2>
+    <p style="color:var(--sub);margin:-6px 0 18px">아래 칸을 쓰고 서명한 뒤 <b>신청서 보내기</b>를 누르면 신청서 파일이 만들어집니다. 그 파일을 사무국에 카카오톡이나 메일로 보내 주세요.</p>
+    <form id="jf" class="jf" novalidate>
+      <div class="jf-seg" role="radiogroup" aria-label="회원 구분">
+        <label><input type="radio" name="jf-type" value="정회원" checked><span><b>정회원</b><small>모든 활동 참여 · 월 회비 2만 원 · 이사회 승인 뒤 가입</small></span></label>
+        <label><input type="radio" name="jf-type" value="일반회원"><span><b>일반회원</b><small id="jf-gen-short">사무국 확인 뒤 가입</small></span></label>
+      </div>
+      <div class="jf-top">
+        <div class="jf-photo"><img id="jf-ph-img" alt="" hidden><span id="jf-ph-none">사진<br>넣기</span><input type="file" id="jf-photo" accept="image/*" aria-label="사진 고르기"></div>
+        <div class="jf-g"><label for="jf-name">이름 <i>꼭</i></label><input type="text" id="jf-name" maxlength="20" autocomplete="name"><label for="jf-birth">생년월일 <i>꼭</i></label><input type="date" id="jf-birth"></div>
+      </div>
+      <div class="jf-2"><div><label for="jf-phone">휴대전화 <i>꼭</i></label><input type="tel" id="jf-phone" maxlength="20" autocomplete="tel" placeholder="010-0000-0000"></div><div><label for="jf-email">이메일</label><input type="email" id="jf-email" maxlength="60" autocomplete="email"></div></div>
+      <label for="jf-addr">주소 <i>꼭</i></label><input type="text" id="jf-addr" maxlength="80" autocomplete="street-address">
+      <div class="jf-2"><div><label for="jf-job">직장 · 하는 일</label><input type="text" id="jf-job" maxlength="40"></div><div><label for="jf-ref">추천인</label><input type="text" id="jf-ref" maxlength="20"></div></div>
+      <label for="jf-reason">가입하려는 까닭</label><textarea id="jf-reason" rows="3" maxlength="300"></textarea>
+      <div class="jf-prom"><b id="jf-prom-t">정회원 약속</b><div id="jf-prom-b"></div></div>
+      <label class="jf-chk"><input type="checkbox" id="jf-agree1"> 위 내용을 읽었고 지키겠습니다.</label>
+      <label class="jf-chk"><input type="checkbox" id="jf-agree2"> 이름·생년월일·연락처·주소·사진을 회원 관리에 쓰는 데 동의합니다.</label>
+      <label for="jf-sign">서명 <i>꼭</i> <small style="font-weight:500">손가락이나 마우스로 이름을 씁니다</small></label>
+      <div class="jf-signbox"><canvas id="jf-sign" width="700" height="200" tabindex="0" aria-label="서명 칸"></canvas><button type="button" id="jf-sign-x">다시 쓰기</button></div>
+      <p class="jf-msg" id="jf-msg" role="status"></p>
+      <div class="row" style="margin-top:14px"><button class="btn" type="submit">신청서 보내기</button><button class="btn tint" type="button" id="jf-prev">내 신청서 미리 보기</button></div>
+      <div id="jf-done" class="jf-done" hidden></div>
+      <div id="jf-paper" class="jf-paper" hidden></div>
+    </form>
+
   </div></section>
   <section class="block band"><div class="wrap"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
     <div class="card"><strong>배너 올리기</strong><span class="d">회원 업체 배너와 외부 광고 배너를 홈페이지에 올릴 수 있습니다. 배너 그림(가로 600×세로 200)과 연결할 주소를 사무국으로 보내 주세요.</span></div>
@@ -1087,7 +1132,7 @@ footer .ph{color:#5A3B00}
   /* ===== 관리자 페이지(admin.html)에서 바꾸는 내용 =====
      아래 C는 기본값이다. data/content.json 이 있으면 그 내용으로 덮어쓴다. */
   var C={
-    info:{greeting:'',address:'',phone:'',email:'',manager:'',kakaoUrl:'',fee:'',officePhone:'',sponsorUse:'',sponsorAccount:'',joinFormUrl:'',sheetUrl:''},
+    info:{joinRegular:'',joinGeneral:'',greeting:'',address:'',phone:'',email:'',manager:'',kakaoUrl:'',fee:'',officePhone:'',sponsorUse:'',sponsorAccount:'',joinFormUrl:'',sheetUrl:''},
     current:{gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',
       officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]},
     past:[{gen:'초대',name:'서옥란',year:''},{gen:'제2대',name:'',year:''},{gen:'제3대',name:'',year:''},{gen:'제4대',name:'조재인',year:''},{gen:'제5대',name:'',year:''},{gen:'제6대',name:'안영숙',year:'2023년'},{gen:'제7대',name:'전선미',year:'2024년'},{gen:'제8대',name:'정형기',year:'2025년'}],
@@ -1128,7 +1173,7 @@ footer .ph{color:#5A3B00}
     fill('c-address',i.address,'[주소]'); fill('c-manager',i.manager,'[담당자 이름]');
     linkOr('c-phone',i.phone,/^[0-9+][0-9\- ]{6,}$/.test(i.phone||'')?'tel:'+i.phone.replace(/[^0-9+]/g,''):'','[전화번호]');
     linkOr('c-email',i.email,/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.email||'')?'mailto:'+i.email:'','[이메일]');
-    fill('c-fee',i.fee,'[회비 금액 · 납부 방법]'); fill('c-officePhone',i.officePhone||i.phone,'[사무국 전화번호]');
+    fill('c-fee',i.fee||'월 2만 원','[회비 금액 · 납부 방법]'); byId('c-joinGeneral').textContent=(i.joinGeneral||'· 광양교육사랑의 소식과 행사 안내를 받습니다.\n· 사무국에서 확인한 뒤 가입 결과를 알려 드립니다.').replace(/^· /gm,''); if(window.GyeduJoinProm) window.GyeduJoinProm(); fill('c-officePhone',i.officePhone||i.phone,'[사무국 전화번호]');
     fill('c-sponsorUse',i.sponsorUse,'[후원금이 쓰이는 곳 안내]'); fill('c-sponsorAccount',i.sponsorAccount,'[은행 · 계좌번호 · 예금주]');
     wire('join-btn','join-note',i.joinFormUrl,'가입 신청서를 준비하고 있습니다.');
     wire('apply-btn','apply-note',i.sheetUrl,'구글 시트 주소가 아직 연결되지 않았습니다.');
@@ -1468,6 +1513,64 @@ footer .ph{color:#5A3B00}
     var nodes=document.querySelectorAll('.view section .wrap > *, .view .pagehead > div, .rel-list');
     Array.prototype.forEach.call(nodes,function(n){ if(n.closest('.rv')) return; n.classList.add('rv'); io.observe(n); });
     document.documentElement.classList.add('js-rv');
+  })();
+  /* ----- 회원가입 신청서: 쓰고 서명하면 잠긴 신청서 파일을 만든다. 임원만 풀 수 있다. ----- */
+  function joinPaper(a,dec){
+    var e=function(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}, td='border:1px solid #333;padding:7px 9px;', th=td+'background:#F1F1F1;text-align:center;font-weight:bold;width:20%;';
+    var img=function(src,st){return /^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(src||'')?'<img src="'+src+'" alt="" style="'+st+'">':'';};
+    var d=String(a.date||'').split('-'), sp=String(a.name||'').replace(/\s+/g,'').split('').join(' ');
+    var h='<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;color:#000;font-size:14px;line-height:1.6;min-width:560px">';
+    h+='<p style="text-align:center;font-size:24px;font-weight:bold;letter-spacing:10px;margin:0 0 16px">입 회 원 서</p><table style="border-collapse:collapse;width:100%">';
+    h+='<tr><th style="'+th+'">구분</th><td style="'+td+'font-weight:bold" colspan="2">'+e(a.type)+'</td><td style="'+td+'width:112px;text-align:center;padding:4px" rowspan="4">'+(img(a.photo,'width:104px;height:134px;object-fit:cover;display:block;margin:0 auto')||'<span style="color:#888">사진</span>')+'</td></tr>';
+    h+='<tr><th style="'+th+'">이름</th><td style="'+td+'" colspan="2">'+e(a.name)+'</td></tr><tr><th style="'+th+'">생년월일</th><td style="'+td+'" colspan="2">'+e(String(a.birth||'').replace(/-/g,'. '))+'</td></tr><tr><th style="'+th+'">연락처</th><td style="'+td+'" colspan="2">'+e(a.phone)+(a.email?' / '+e(a.email):'')+'</td></tr>';
+    h+='<tr><th style="'+th+'">주소</th><td style="'+td+'" colspan="3">'+e(a.addr)+'</td></tr><tr><th style="'+th+'">직장</th><td style="'+td+'">'+e(a.job)+'</td><th style="'+th+'">추천인</th><td style="'+td+'">'+e(a.ref)+'</td></tr>';
+    h+='<tr><th style="'+th+'">가입 동기</th><td style="'+td+'height:60px;vertical-align:top" colspan="3">'+e(a.reason).replace(/\n/g,'<br>')+'</td></tr></table>';
+    h+='<p style="margin:14px 0 4px;font-weight:bold">'+e(a.type)+' 약속</p><p style="margin:0 0 10px;white-space:pre-line">'+e(a.promise)+'</p>';
+    h+='<p style="margin:0 0 4px">본인은 광양교육사랑의 설립 목적에 뜻을 같이하며, 위 내용을 지킬 것을 약속하고 '+e(a.type)+'으로 입회를 신청합니다.</p>';
+    h+='<p style="text-align:center;margin:14px 0 4px">'+(d.length===3?d[0]+'년 '+(+d[1])+'월 '+(+d[2])+'일':'')+'</p><p style="text-align:right;margin:0">신청인 &nbsp; '+e(sp)+' &nbsp; '+img(a.sign,'height:52px;vertical-align:middle')+'</p>';
+    h+='<table style="border-collapse:collapse;width:100%;margin-top:16px"><tr><th style="'+th+'">'+(a.type==='정회원'?'이사회 결정':'사무국 확인')+'</th><td style="'+td+'">'+['승인','보류','반려'].map(function(x){return (dec&&dec.st===x?'☑ ':'☐ ')+x;}).join(' &nbsp; ')+'</td><th style="'+th+'">결정한 날</th><td style="'+td+'">'+e(dec&&dec.d?String(dec.d).replace(/-/g,'. '):'')+'</td></tr></table>';
+    return h+'<p style="font-size:16px;font-weight:bold;margin:14px 0 0">광양교육사랑 회장 귀하</p></div>';
+  }
+  (function(){
+    var f=byId('jf'); if(!f) return; var photo='', drawn=false, cv=byId('jf-sign'), cx=cv.getContext('2d'), msg=byId('jf-msg');
+    function tell(t,bad){msg.textContent=t; msg.className='jf-msg'+(bad?' bad':t?' ok':'');}
+    function typ(){var r=f.querySelector('input[name=jf-type]:checked'); return r?r.value:'정회원';}
+    function prom(){var t=typ(), i=C.info||{}; return t==='정회원'?(i.joinRegular||'· 회비는 월 2만 원입니다.\n· 광양교육사랑의 모든 활동에 참여합니다.\n· 이사회 승인 뒤에 가입이 확정되며, 결과를 알려 드립니다.'):(i.joinGeneral||'· 광양교육사랑의 소식과 행사 안내를 받습니다.\n· 사무국에서 확인한 뒤 가입 결과를 알려 드립니다.');}
+    function showProm(){byId('jf-prom-t').textContent=typ()+' 약속'; byId('jf-prom-b').textContent=prom();}
+    Array.prototype.forEach.call(f.querySelectorAll('input[name=jf-type]'),function(r){r.addEventListener('change',showProm);}); showProm(); window.GyeduJoinProm=showProm;
+    byId('jf-photo').addEventListener('change',function(){var fl=this.files[0]; if(!fl) return; var im=new Image(), u=URL.createObjectURL(fl); im.onload=function(){var W=360,H=480,c=document.createElement('canvas'); c.width=W; c.height=H; var s=Math.max(W/im.width,H/im.height), w=im.width*s, h=im.height*s; c.getContext('2d').drawImage(im,(W-w)/2,(H-h)/2,w,h); photo=c.toDataURL('image/jpeg',0.82); URL.revokeObjectURL(u); var pi=byId('jf-ph-img'); pi.src=photo; pi.hidden=false; byId('jf-ph-none').hidden=true;}; im.onerror=function(){tell('사진을 읽지 못했습니다. 다른 사진을 골라 주세요.',true);}; im.src=u;});
+    function clearSign(){cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height); drawn=false;} clearSign();
+    var down=false, last=null; function pos(ev){var r=cv.getBoundingClientRect(); return {x:(ev.clientX-r.left)*cv.width/r.width,y:(ev.clientY-r.top)*cv.height/r.height};}
+    cv.addEventListener('pointerdown',function(ev){down=true; last=pos(ev); try{cv.setPointerCapture(ev.pointerId);}catch(e){} ev.preventDefault();});
+    cv.addEventListener('pointermove',function(ev){ if(!down) return; var p=pos(ev); cx.strokeStyle='#111'; cx.lineWidth=4; cx.lineCap='round'; cx.lineJoin='round'; cx.beginPath(); cx.moveTo(last.x,last.y); cx.lineTo(p.x,p.y); cx.stroke(); last=p; drawn=true; ev.preventDefault();});
+    ['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(){down=false;});});
+    byId('jf-sign-x').addEventListener('click',clearSign);
+    function v(id){return byId(id).value.trim();}
+    function collect(){
+      var need=[['jf-name','이름'],['jf-birth','생년월일'],['jf-phone','휴대전화'],['jf-addr','주소']]; for(var i=0;i<need.length;i++) if(!v(need[i][0])){tell(need[i][1]+'을(를) 써 주세요.',true); byId(need[i][0]).focus(); return null;}
+      if(!byId('jf-agree1').checked||!byId('jf-agree2').checked){tell('두 가지 확인 칸에 모두 표시해 주세요.',true); byId(byId('jf-agree1').checked?'jf-agree2':'jf-agree1').focus(); return null;}
+      if(!drawn){tell('서명 칸에 이름을 써 주세요.',true); cv.focus(); return null;}
+      var n=new Date(), d=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
+      return {v:1,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),type:typ(),name:v('jf-name'),birth:v('jf-birth'),phone:v('jf-phone'),email:v('jf-email'),addr:v('jf-addr'),job:v('jf-job'),ref:v('jf-ref'),reason:v('jf-reason'),promise:prom(),photo:photo,sign:cv.toDataURL('image/png'),date:d};
+    }
+    byId('jf-prev').addEventListener('click',function(){var a=collect(); if(!a) return; tell(''); var p=byId('jf-paper'); p.innerHTML=joinPaper(a,null); p.hidden=false; p.scrollIntoView({block:'start',behavior:'smooth'});});
+    function b64(buf){var u=new Uint8Array(buf), s='', i; for(i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s);}
+    function unb64(s){var b=atob(s), u=new Uint8Array(b.length), i; for(i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u;}
+    f.addEventListener('submit',function(ev){ev.preventDefault(); var a=collect(); if(!a) return; if(!(window.crypto&&crypto.subtle)){tell('이 브라우저에서는 신청서를 만들 수 없습니다. 크롬이나 엣지, 휴대폰 기본 브라우저로 열어 주세요.',true); return;}
+      tell('신청서를 만드는 중입니다…');
+      fetch('data/join-key.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('nokey'); return r.json();}).then(function(k){
+        return crypto.subtle.importKey('spki',unb64(k.key),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']).then(function(pub){ var raw=crypto.getRandomValues(new Uint8Array(32)), iv=crypto.getRandomValues(new Uint8Array(12));
+          return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt']).then(function(ak){return Promise.all([crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw),crypto.subtle.encrypt({name:'AES-GCM',iv:iv},ak,new TextEncoder().encode(JSON.stringify(a)))]);}).then(function(r){return JSON.stringify({app:'gyedu-join',v:1,ek:b64(r[0]),iv:b64(iv),ct:b64(r[1])});}); });
+      }).then(function(txt){ var name='가입신청_'+a.name.replace(/[^가-힣A-Za-z0-9]/g,'')+'.gyedu', file=new File([txt],name,{type:'application/octet-stream'}), done=byId('jf-done'), i=C.info||{}; done.textContent=''; done.hidden=false;
+        done.appendChild(el('b',null,'신청서 파일이 만들어졌습니다. 이제 사무국에 보내 주세요.'));
+        var ol=el('ol'); ol.appendChild(el('li',null,'아래 "보내기"를 누르고 카카오톡이나 메일을 고릅니다. 안 되면 "파일로 받기"를 눌러 받은 파일을 보내 주세요.')); ol.appendChild(el('li',null,'보낼 곳: '+([i.manager,i.officePhone||i.phone,i.email].filter(Boolean).join(' · ')||'사무국(임원에게 문의)'))); ol.appendChild(el('li',null,'이 파일은 잠겨 있어서 임원만 열 수 있습니다. '+(a.type==='정회원'?'이사회 승인 뒤':'사무국 확인 뒤')+' 결과를 알려 드립니다.')); done.appendChild(ol);
+        var row=el('div','row'), url=URL.createObjectURL(file);
+        if(navigator.canShare&&navigator.canShare({files:[file]})){var sb=el('button','btn','보내기 (카카오톡·메일)'); sb.type='button'; sb.addEventListener('click',function(){navigator.share({files:[file],title:'광양교육사랑 가입 신청서',text:a.name+' 가입 신청서입니다.'}).catch(function(){});}); row.appendChild(sb);}
+        var dl=el('a','btn tint','파일로 받기'); dl.href=url; dl.download=name; row.appendChild(dl);
+        if(i.email){var ml=el('a','btn tint','메일 쓰기'); ml.href='mailto:'+i.email+'?subject='+encodeURIComponent('[가입 신청] '+a.name)+'&body='+encodeURIComponent('가입 신청서 파일을 붙여서 보냅니다.\n\n이름: '+a.name+'\n구분: '+a.type); row.appendChild(ml);}
+        done.appendChild(row); tell('신청서 파일이 만들어졌습니다. 아래 안내대로 보내 주세요.'); done.scrollIntoView({block:'center',behavior:'smooth'});
+      },function(e){tell(e&&e.message==='nokey'?'아직 신청을 받을 준비가 안 됐습니다. 사무국에 알려 주세요.':'신청서를 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.',true);});
+    });
   })();
   /* 소식 → 업무 진행: 임원이 관리 페이지에서 저장한 서류 단계를 보여 준다 */
   (function(){ var ST=['시작 전','작성 중','작성 완료','확인 중','확인 완료','작업 완료'], box=byId('wk-list');
