@@ -406,6 +406,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       <form id="f-info">
         <label for="in-greeting">회장 인사말</label><textarea id="in-greeting"></textarea>
         <label for="in-videoUrl">예선 영상 받는 주소 (드롭박스 "파일 요청" 주소. 없으면 비워 둡니다)</label><input type="text" inputmode="url" id="in-videoUrl" placeholder="https://www.dropbox.com/request/…">
+        <label for="in-kakaoId">사무국 카카오톡 아이디 (신청서와 영상을 받을 아이디. 참가 신청서에 나옵니다)</label><input type="text" id="in-kakaoId" maxlength="30" placeholder="예: gyedu2026">
         <label for="in-joinRegular">정회원 약속 (가입 신청서에 나옵니다. 비우면 기본 글)</label><textarea id="in-joinRegular" placeholder="· 회비는 월 2만 원입니다.&#10;· 광양교육사랑의 모든 활동에 참여합니다.&#10;· 이사회 승인 뒤에 가입이 확정되며, 결과를 알려 드립니다."></textarea>
         <label for="in-joinGeneral">일반회원 안내 (가입 신청서에 나옵니다. 비우면 기본 글)</label><textarea id="in-joinGeneral" placeholder="· 광양교육사랑의 소식과 행사 안내를 받습니다.&#10;· 사무국에서 확인한 뒤 가입 결과를 알려 드립니다."></textarea>
         <div class="row2">
@@ -657,13 +658,14 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
     <div class="pane card" id="t-entry">
       <h2>참가 신청 · 예선</h2><p class="d">행사 참가 신청서를 받고, 예선 영상을 확인하고, 합격·불합격을 정해 발표합니다.</p>
-      <details class="how" open><summary>하는 방법</summary><ol><li>참가자가 보낸 <b>신청서 파일(.gyedu)</b>을 <b>받은 신청서 파일 넣기</b>에서 고릅니다. 여러 개를 한꺼번에 골라도 됩니다.</li><li><b>어느 행사</b>인지 고르면 그 행사의 신청만 보입니다.</li><li><b>신청서 보기</b>를 누르면 오른쪽에 참가 신청서가 나옵니다.</li><li>예선 영상이 들어왔으면 <b>영상 받음으로 표시</b>를 누릅니다. 영상은 드롭박스나 카카오톡에서 봅니다.</li><li>이사회에서 정한 대로 팀마다 <b>합격</b>이나 <b>불합격</b>을 누릅니다. 이때는 아직 홈페이지에 나오지 않습니다.</li><li>다 눌렀으면 위의 <b>예선 결과 발표하기</b>를 누릅니다. 홈페이지 "주요 사업"의 그 행사에 통과한 팀의 이름과 학교만 나옵니다.</li><li><b>통보할 글 복사</b>로 문자나 카카오톡을 보내고 <b>통보 완료로 표시</b>를 누릅니다. 불합격 팀은 이렇게만 알립니다.</li><li>"공개 안 됨" 표시가 있는 팀의 영상과 사진은 홈페이지에 올리면 안 됩니다.</li></ol><p>신청서와 영상은 임원만 봅니다. 불합격 팀은 홈페이지 어디에도 나오지 않습니다. "아직 회원 아님"으로 들어온 신청자는 "가입 신청"에도 일반회원 신청으로 함께 들어옵니다.</p></details>
+      <details class="how" open><summary>하는 방법</summary><ol><li>참가자가 보낸 <b>신청서 파일(.gyedu)</b>을 <b>받은 신청서 파일 넣기</b>에서 고릅니다. 여러 개를 한꺼번에 골라도 됩니다.</li><li><b>어느 행사</b>인지 고르면 그 행사의 신청만 보입니다.</li><li><b>신청서 보기</b>를 누르면 오른쪽에 참가 신청서가 나옵니다.</li><li>예선 영상이 들어왔으면 <b>영상 받음으로 표시</b>를 누릅니다. 영상은 드롭박스, 메일, 카카오톡으로 들어옵니다. 드롭박스로 온 영상은 <b>📂 드롭박스에서 받은 영상 보기</b>를 눌러 봅니다. 신청서보다 영상이 먼저 올 수도 있습니다. 유튜브 주소로 보낸 팀은 <b>▶ 유튜브 영상 보기</b>를 누르면 오른쪽에서 바로 봅니다.</li><li>이사회에서 정한 대로 팀마다 <b>합격</b>이나 <b>불합격</b>을 누릅니다. 이때는 아직 홈페이지에 나오지 않습니다.</li><li>다 눌렀으면 위의 <b>예선 결과 발표하기</b>를 누릅니다. 홈페이지 "주요 사업"의 그 행사에 통과한 팀의 이름과 학교만 나옵니다.</li><li><b>통보할 글 복사</b>로 문자나 카카오톡을 보내고 <b>통보 완료로 표시</b>를 누릅니다. 불합격 팀은 이렇게만 알립니다.</li><li>"공개 안 됨" 표시가 있는 팀의 영상과 사진은 홈페이지에 올리면 안 됩니다.</li></ol><p>신청서와 영상은 임원만 봅니다. 불합격 팀은 홈페이지 어디에도 나오지 않습니다. "아직 회원 아님"으로 들어온 신청자는 "가입 신청"에도 일반회원 신청으로 함께 들어옵니다.</p></details>
       <div class="split">
         <div class="s-left">
           <label for="en-files">받은 신청서 파일 넣기 (.gyedu, 여러 개 가능)</label><input type="file" id="en-files" multiple accept=".gyedu,.json">
           <p class="msg" id="en-msg" role="status"></p>
           <label for="en-ev">어느 행사</label><select id="en-ev"></select>
           <p class="hint" id="en-vhint"></p>
+          <p id="en-dbxbox" style="margin:8px 0 0"><a class="btn sub" id="en-dbx" href="https://www.dropbox.com/requests" target="_blank" rel="noopener" style="margin-top:0;text-decoration:none;display:inline-flex;align-items:center">📂 드롭박스에서 받은 영상 보기</a></p>
           <div class="evbox" id="en-pubbox" style="padding-top:14px"><b>예선 결과 발표</b><p id="en-pubst" style="margin:6px 0 10px;color:var(--sub)"></p><button class="btn" type="button" id="en-pub" style="margin-top:0">예선 결과 발표하기</button> <button class="btn sub" type="button" id="en-unpub" style="margin-top:0" hidden>발표 내리기</button></div>
           <h3 style="margin-top:18px">받은 신청 <small id="en-wait" style="font-size:14px;color:var(--sub);margin-left:6px"></small></h3>
           <div id="en-list"></div>
@@ -912,7 +914,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     var addf=el('form','slot'), addb=el('button','btn sub','＋ 회원 업체 배너 자리 더하기'); addb.type='submit'; addb.id='bn-add'; addf.appendChild(el('h3',null,'배너 자리가 모자라면')); addf.appendChild(addb); addf.appendChild(el('p','msg'));
     addf.addEventListener('submit',function(ev){ev.preventDefault(); run(addf,function(){ if(C.banners.members.length>=12) throw userErr('회원 업체 배너는 12자리까지 만들 수 있습니다.'); return save(function(c){c.banners.members.push({img:'',name:'',link:''});},'배너 자리 더함').then(drawBanners);},'자리를 더했습니다. 위에 새로 생긴 자리에 그림을 넣어 주세요.');}); box.appendChild(addf);
   }
-  var INFO=['videoUrl','joinRegular','joinGeneral','greeting','address','phone','email','manager','kakaoUrl','officePhone','fee','sponsorUse','sponsorAccount','joinFormUrl','sheetUrl'];
+  var INFO=['kakaoId','videoUrl','joinRegular','joinGeneral','greeting','address','phone','email','manager','kakaoUrl','officePhone','fee','sponsorUse','sponsorAccount','joinFormUrl','sheetUrl'];
   function fillInfo(){INFO.forEach(function(k){$('in-'+k).value=C.info[k]||'';});}
   function fillPres(){var c=C.current; ['gen','year','president','since','advisers'].forEach(function(k){$('pr-'+k).value=c[k]||'';});
     $('pr-officers').value=(c.officers||[]).map(function(o){return o.role+', '+o.name;}).join('\n');
@@ -1262,7 +1264,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     var d=String(a.date||'').split('-'), rows=[], R=function(k,v){ if(v!==undefined&&v!==null&&String(v)!=='') rows.push('<tr><th style="'+th+'">'+k+'</th><td style="'+td+'">'+e(v).replace(/\n/g,'<br>')+'</td></tr>'); };
     R('행사',a.evname); R('신청자',a.name); R('연락처',[a.phone,a.email].filter(Boolean).join(' / ')); R('회원 구분',a.mem==='new'?'아직 회원 아님 → 일반회원 가입 신청':a.mem);
     R('팀 이름',a.team); R('학교',a.school); R('대표 학생',a.leader); R('인원',a.count); R('참가 부문',a.part); R('곡명 · 작품',a.song); R('지도 선생님',a.teacher); R('단체 · 이름',a.org); R('내놓을 물품',a.items); R('하고 싶은 말',a.say);
-    if(a.video) R('예선 영상',{up:'올렸음',kakao:'카카오톡으로 보냄',later:'나중에 보냄'}[a.video]||'');
+    if(a.video) R('예선 영상',({up:'올렸음',mail:'메일로 보냄',yt:'유튜브 주소',kakao:'카카오톡으로 보냄',later:'나중에 보냄'}[a.video]||'')+(a.yt?' '+a.yt:''));
     R('영상·사진 공개',a.pub?'동의함':'동의하지 않음'); if(a.guardian) R('보호자 동의','참가 학생 모두의 보호자에게 동의를 받았음을 확인함');
     var h='<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;color:#000;font-size:14px;line-height:1.6;min-width:520px"><p style="text-align:center;font-size:22px;font-weight:bold;letter-spacing:6px;margin:0 0 14px">참 가 신 청 서</p><table style="border-collapse:collapse;width:100%">'+rows.join('')+'</table>';
     h+='<p style="margin:12px 0 4px">위와 같이 참가를 신청하며, 적은 내용이 사실임을 확인합니다.</p><p style="text-align:center;margin:12px 0 4px">'+(d.length===3?d[0]+'년 '+(+d[1])+'월 '+(+d[2])+'일':'')+'</p><p style="text-align:right;margin:0">신청인 &nbsp; '+e(String(a.name||'').replace(/\s+/g,'').split('').join(' '))+' &nbsp; '+img(a.sign,'height:52px;vertical-align:middle')+'</p>';
@@ -1336,7 +1338,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     function cleanEntry(a){ var S=function(v,n){return String(v==null?'':v).slice(0,n);}, o={v:1,kind:'event'}; if(!a||a.kind!=='event'||!a.name) throw new Error('bad');
       o.id=S(a.id,24).replace(/[^a-z0-9]/gi,'')||Date.now().toString(36); o.ev=EVS.some(function(e){return e[0]===a.ev;})?a.ev:'fest'; o.evname=evName(o.ev); o.date=/^\d{4}-\d{2}-\d{2}$/.test(a.date)?a.date:today(); o.mem=(a.mem==='정회원'||a.mem==='일반회원')?a.mem:'new';
       ['name','phone','email','team','school','leader','count','part','song','teacher','org'].forEach(function(k){ if(a[k]) o[k]=S(a[k],60); }); ['say','items','promise'].forEach(function(k){ if(a[k]) o[k]=S(a[k],600); });
-      o.video=({up:1,kakao:1,later:1})[a.video]?a.video:''; o.pub=a.pub===true; o.guardian=a.guardian===true; var IM=/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/; o.sign=(typeof a.sign==='string'&&a.sign.length<400000&&IM.test(a.sign))?a.sign:''; return o; }
+      o.video=({up:1,mail:1,yt:1,kakao:1,later:1})[a.video]?a.video:''; if(typeof a.yt==='string'&&/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/[^\s"'<>]+$/.test(a.yt)&&a.yt.length<160) o.yt=a.yt; o.pub=a.pub===true; o.guardian=a.guardian===true; var IM=/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/; o.sign=(typeof a.sign==='string'&&a.sign.length<400000&&IM.test(a.sign))?a.sign:''; return o; }
     function eshow(id){ var x=ents().filter(function(p){return p.id===id;})[0]; if(!x) return; ecur=id; $('en-doc').textContent='신청서를 여는 중입니다…';
       getApp(id).then(function(a){ if(ecur!==id) return; $('en-doc').innerHTML=entryPaper(a,x); $('en-print').disabled=false; },function(){ $('en-doc').textContent='신청서를 열지 못했습니다. 올린 지 1~2분이 안 됐으면 잠시 뒤 다시 눌러 주세요.'; }); edraw(); }
     function eact(id,fn,text){ var m=$('en-msg'); say(m,'저장하는 중입니다…'); return saveWork(function(w){var p=(w.entries||[]).filter(function(q){return q.id===id;})[0]; if(p) fn(p);},text).then(function(){say(m,'저장했습니다.','ok'); edraw(); if(ecur===id) eshow(id); drawBadges();},function(e){say(m,e&&e.user?e.message:why(e),'bad');}); }
@@ -1353,16 +1355,17 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       if(!list.length) box.appendChild(el('p','none','아직 받은 참가 신청서가 없습니다.'));
       list.forEach(function(x){ var card=el('div','sdoc'+(ecur===x.id?' cur':'')), head=el('div','sh'); head.appendChild(el('b',null,x.team||x.org||x.name)); if(x.school) head.appendChild(el('span','jpill',x.school)); head.appendChild(el('small',null,md(x.date)+' · '+x.name)); card.appendChild(head);
         var tags=el('div','jtags'); tags.appendChild(el('span',x.pub?'ok':'no',x.pub?'영상·사진 공개 동의':'공개 안 됨')); tags.appendChild(el('span',x.mem==='new'?'warn':'ok',x.mem==='new'?'일반회원 가입 신청 함께 들어옴':x.mem+' (명부에서 확인 필요)'));
-        if(vid) tags.appendChild(el('span',x.got?'ok':'warn',x.got?'영상 받음':({up:'영상 올렸다고 함 · 확인 필요',kakao:'카카오톡으로 보낸다고 함',later:'영상 나중에 보냄'}[x.video]||'영상 없음'))); if(x.st) tags.appendChild(el('span',x.st==='pass'?'pass':'fail',x.st==='pass'?'합격':'불합격')); if(x.nd) tags.appendChild(el('span','ok',md(x.nd)+' 통보 완료')); card.appendChild(tags);
+        if(vid) tags.appendChild(el('span',x.got?'ok':'warn',x.got?'영상 받음':({up:'드롭박스에 올렸다고 함 · 확인 필요',mail:'메일로 보냈다고 함 · 확인 필요',yt:'유튜브 주소 있음',kakao:'카카오톡으로 보낸다고 함',later:'영상 나중에 보냄'}[x.video]||'영상 없음'))); if(x.st) tags.appendChild(el('span',x.st==='pass'?'pass':'fail',x.st==='pass'?'합격':'불합격')); if(x.nd) tags.appendChild(el('span','ok',md(x.nd)+' 통보 완료')); card.appendChild(tags);
         var row=el('div','jbtns'); function B(t,cls,fn){var b=el('button','btn '+cls,t); b.type='button'; b.addEventListener('click',fn); row.appendChild(b);}
         B('신청서 보기','sub',function(){eshow(x.id);});
-        if(vid){ B(x.got?'영상 받음 취소':'영상 받음으로 표시','sub',function(){eact(x.id,function(p){p.got=!p.got;},'예선 영상 확인');});
+        if(vid){ if(x.yt) B('▶ 유튜브 영상 보기','',function(){ var m=/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/.exec(x.yt); ecur=x.id; if(!m){window.open(x.yt,'_blank','noopener'); return;} var d=$('en-doc'); d.textContent=''; var fr=el('iframe'); fr.src='https://www.youtube-nocookie.com/embed/'+m[1]; fr.title=(x.team||x.name)+' 예선 영상'; fr.allow='fullscreen'; fr.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:8px'; d.appendChild(fr); var p=el('p',null,(x.team||x.name)+' 예선 영상 · '); var a=el('a',null,'유튜브에서 열기'); a.href=x.yt; a.target='_blank'; a.rel='noopener'; p.appendChild(a); d.appendChild(p); $('en-print').disabled=true; edraw(); });
+          B(x.got?'영상 받음 취소':'영상 받음으로 표시','sub',function(){eact(x.id,function(p){p.got=!p.got;},'예선 영상 확인');});
           B('합격',x.st==='pass'?'':'sub',function(){eact(x.id,function(p){p.st='pass'; p.dd=today();},'예선 합격');}); B('불합격',x.st==='fail'?'del':'sub',function(){eact(x.id,function(p){p.st='fail'; p.dd=today();},'예선 불합격');});
           if(x.st){ B('통보할 글 복사','sub',function(){ecopy(enotice(x),'복사했습니다. 문자나 카카오톡에 붙여서 보내 주세요.');}); if(!x.nd) B('통보 완료로 표시','sub',function(){eact(x.id,function(p){p.nd=today();},'예선 결과 통보 완료');}); } }
         B('지우기','del',function(){ if(!window.confirm((x.team||x.name)+' 신청서를 지울까요? 되돌릴 수 없습니다.')) return; var m=$('en-msg'); say(m,'지우는 중입니다…');
           saveWork(function(w){w.entries=(w.entries||[]).filter(function(q){return q.id!==x.id;});},'참가 신청서 지움',[{path:'data/join/'+x.id+'.json',del:true}]).then(function(){delete cache[x.id]; if(ecur===x.id){ecur=null; $('en-doc').textContent=''; $('en-print').disabled=true;} say(m,'지웠습니다.','ok'); edraw(); drawBadges();},function(e){say(m,e&&e.user?e.message:why(e),'bad');});});
         card.appendChild(row); box.appendChild(card); });
-      var u=(C&&C.info&&C.info.videoUrl)||''; $('en-vhint').textContent=vid?(u?'영상은 드롭박스에 들어옵니다. 드롭박스에서 팀 이름으로 찾아 보세요.':'영상 받는 주소가 아직 없습니다. "기본 정보"에 드롭박스 영상 받는 주소를 넣으면 신청서에 "영상 올리기" 단추가 생깁니다.'):'';
+      $('en-dbxbox').hidden=!vid; var u=(C&&C.info&&C.info.videoUrl)||''; $('en-vhint').textContent=vid?(u?'"영상 올리기"로 올린 영상은 이 화면이 아니라 드롭박스에 들어옵니다. 아래 단추를 누르고 "광양교육사랑 예선 영상"을 열면 팀 이름이 붙은 영상이 보입니다. 드롭박스를 만든 계정으로 로그인해야 합니다.':'영상 받는 주소가 아직 없습니다. "기본 정보"에 드롭박스 영상 받는 주소를 넣으면 신청서에 "영상 올리기" 단추가 생깁니다.'):'';
     }
     $('en-ev').addEventListener('change',function(){ecur=null; $('en-doc').textContent=''; $('en-print').disabled=true; edraw();});
     $('en-pub').addEventListener('click',function(){publish($('en-ev').value,true);}); $('en-unpub').addEventListener('click',function(){publish($('en-ev').value,false);});
@@ -1375,7 +1378,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
         res.forEach(function(r){ var o=r.a||r.e; if(!o||have[o.id]) return; have[o.id]=1; if(r.a) joins.push(o); else { entries.push(o); if(o.mem==='new'){ joins.push({v:1,id:'m'+o.id,type:'일반회원',name:o.name,birth:'',phone:o.phone||'',email:o.email||'',addr:'',job:'',ref:'',reason:o.evname+' 참가 신청과 함께 가입',promise:o.promise||'',photo:'',sign:o.sign||'',date:o.date}); } } });
         if(!joins.length&&!entries.length){say(m,bad.length?'열지 못한 파일: '+bad.join(', ')+'. 홈페이지에서 만든 신청서 파일(.gyedu)인지 확인해 주세요.':'이미 받은 신청서입니다.','bad'); return;}
         return Promise.all(joins.concat(entries).map(function(a){return workSeal(a).then(function(txt){return {path:'data/join/'+a.id+'.json',b64:textB64(txt)};});})).then(function(extra){
-          return saveWork(function(w){ w.entries=w.entries||[]; joins.forEach(function(a){w.join.apps.push({id:a.id,name:a.name,type:a.type,date:a.date,st:'new',dd:'',nd:''});}); entries.forEach(function(a){w.entries.push({id:a.id,ev:a.ev,team:a.team||'',org:a.org||'',school:a.school||'',name:a.name,date:a.date,video:a.video,pub:a.pub,mem:a.mem,got:false,st:'',dd:'',nd:''});}); },'신청서 받음',extra); })
+          return saveWork(function(w){ w.entries=w.entries||[]; joins.forEach(function(a){w.join.apps.push({id:a.id,name:a.name,type:a.type,date:a.date,st:'new',dd:'',nd:''});}); entries.forEach(function(a){w.entries.push({id:a.id,ev:a.ev,team:a.team||'',org:a.org||'',school:a.school||'',name:a.name,date:a.date,video:a.video,yt:a.yt||'',pub:a.pub,mem:a.mem,got:false,st:'',dd:'',nd:''});}); },'신청서 받음',extra); })
           .then(function(){ joins.concat(entries).forEach(function(a){cache[a.id]=a;}); say(m,'받았습니다. 가입 신청 '+joins.length+'건, 참가 신청 '+entries.length+'건.'+(bad.length?' 열지 못한 파일: '+bad.join(', '):''),'ok'); draw(); drawBadges(); if(entries.length) $('en-ev').value=entries[0].ev; edraw(); if(after) after(joins,entries); });
       }).catch(function(e){say(m,e&&e.user?e.message:why(e),'bad');}); }
     $('en-files').addEventListener('change',function(){var inp=this; importFiles(Array.prototype.slice.call(inp.files),$('en-msg'),function(j,e){ if(e.length) eshow(e[0].id); }).then(function(){inp.value='';});});

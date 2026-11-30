@@ -480,6 +480,7 @@ footer .ph{color:#5A3B00}
 .pg-go{margin-top:8px;font-weight:700;color:#0E7A35;font-size:15px}a.card:hover{box-shadow:0 10px 26px rgba(14,122,53,.2)}
 .pg-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.pg-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
 .pg-pass{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.pg-pass div{background:#fff;border-left:5px solid #C9A227;border-radius:12px;padding:12px 14px;box-shadow:0 4px 14px rgba(28,43,32,.08);color:#1C2B20}.pg-pass b{display:block;font-size:17px}.pg-pass span{color:#4C5B50;font-size:14px}
+.pa-big ul{margin:8px 0 0;padding-left:20px}.pa-big li{margin:8px 0}.pa-big small{color:#5B4300}
 .pa-video ol{margin:4px 0 8px;padding-left:20px}.pa-video li{margin:3px 0}.pa-vsel label{margin:4px 0!important}
 .jf [hidden]{display:none!important}
 .wk-card{background:#fff;border-radius:18px;box-shadow:0 6px 20px rgba(28,43,32,.08);padding:18px 22px;margin-bottom:18px;color:#1C2B20}
@@ -756,7 +757,12 @@ footer .ph{color:#5A3B00}
           <label style="margin-top:18px">예선 영상 <i>꼭</i></label>
           <ol><li>아래 <b>📹 영상 올리기</b>를 누릅니다. 새 창이 열립니다.</li><li>이름 칸에 <b>팀 이름</b>을 쓰고 영상을 고릅니다.</li><li>다 올라가면 이 화면으로 돌아와 아래에서 고릅니다.</li></ol>
           <p><a class="btn" id="pa-vbtn" target="_blank" rel="noopener">📹 영상 올리기</a> <span id="pa-vnone" style="color:var(--sub);font-size:15px"></span></p>
-          <div class="pa-vsel"><label class="jf-chk"><input type="radio" name="pa-video" value="up"> 영상을 올렸습니다.</label><label class="jf-chk"><input type="radio" name="pa-video" value="kakao"> 카카오톡으로 사무국에 보냈습니다.</label><label class="jf-chk"><input type="radio" name="pa-video" value="later"> 마감 전에 따로 보내겠습니다.</label></div>
+          <div class="jf-prom pa-big"><b>⚠️ 영상이 커서 올라가지 않으면</b><div>아래 가운데 편한 방법으로 보내 주세요. 영상은 3분 안쪽으로 찍으면 대부분 올라갑니다.</div>
+            <ul><li><b>메일로 보내기</b>: <span id="pa-mailto"></span><br><small>네이버·다음 메일의 "대용량 첨부"를 쓰면 큰 영상도 보낼 수 있습니다. 제목에 팀 이름을 써 주세요.</small></li>
+            <li><b>유튜브 주소로 보내기</b>: 유튜브에 "일부 공개"로 올리고 주소를 아래 칸에 붙입니다.<input type="text" id="pa-yt" inputmode="url" maxlength="120" placeholder="https://youtu.be/…" aria-label="유튜브 영상 주소" style="margin-top:6px"></li>
+            <li><b>카카오톡으로 보내기</b>: <span id="pa-kakao"></span></li></ul></div>
+          <label style="margin-top:14px">영상을 어떻게 보냈나요? <i>꼭</i></label>
+          <div class="pa-vsel"><label class="jf-chk"><input type="radio" name="pa-video" value="up"> "영상 올리기"로 올렸습니다.</label><label class="jf-chk"><input type="radio" name="pa-video" value="mail"> 메일로 보냈습니다.</label><label class="jf-chk"><input type="radio" name="pa-video" value="yt"> 유튜브 주소를 붙였습니다.</label><label class="jf-chk"><input type="radio" name="pa-video" value="kakao"> 카카오톡으로 사무국에 보냈습니다.</label><label class="jf-chk"><input type="radio" name="pa-video" value="later"> 마감 전에 따로 보내겠습니다.</label></div>
         </div>
         <div class="jf-prom" style="background:#EEF6E6;border-left-color:#0E7A35;color:#1C2B20"><b>영상 · 사진 공개</b><div>행사와 예선에서 찍거나 받은 영상·사진을 광양교육사랑 홈페이지와 소식지에 실을 수 있습니다. 동의하지 않아도 참가할 수 있습니다.</div>
           <label class="jf-chk" style="margin-top:8px"><input type="radio" name="pa-pub" value="y"> 공개에 동의합니다.</label><label class="jf-chk"><input type="radio" name="pa-pub" value="n"> 동의하지 않습니다.</label></div>
@@ -1182,7 +1188,7 @@ footer .ph{color:#5A3B00}
   var C={
     progs:{},
     design:{dayBg:'',nightBg:'',xmas:'auto',slides:[]},
-    info:{videoUrl:'',joinRegular:'',joinGeneral:'',greeting:'',address:'',phone:'',email:'',manager:'',kakaoUrl:'',fee:'',officePhone:'',sponsorUse:'',sponsorAccount:'',joinFormUrl:'',sheetUrl:''},
+    info:{kakaoId:'',videoUrl:'',joinRegular:'',joinGeneral:'',greeting:'',address:'',phone:'',email:'',manager:'',kakaoUrl:'',fee:'',officePhone:'',sponsorUse:'',sponsorAccount:'',joinFormUrl:'',sheetUrl:''},
     current:{gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',
       officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]},
     past:[{gen:'초대',name:'서옥란',year:''},{gen:'제2대',name:'',year:''},{gen:'제3대',name:'',year:''},{gen:'제4대',name:'조재인',year:''},{gen:'제5대',name:'',year:''},{gen:'제6대',name:'안영숙',year:'2023년'},{gen:'제7대',name:'전선미',year:'2024년'},{gen:'제8대',name:'정형기',year:'2025년'}],
@@ -1577,7 +1583,7 @@ footer .ph{color:#5A3B00}
     var d=String(a.date||'').split('-'), rows=[], R=function(k,v){ if(v!==undefined&&v!==null&&String(v)!=='') rows.push('<tr><th style="'+th+'">'+k+'</th><td style="'+td+'">'+e(v).replace(/\n/g,'<br>')+'</td></tr>'); };
     R('행사',a.evname); R('신청자',a.name); R('연락처',[a.phone,a.email].filter(Boolean).join(' / ')); R('회원 구분',a.mem==='new'?'아직 회원 아님 → 일반회원 가입 신청':a.mem);
     R('팀 이름',a.team); R('학교',a.school); R('대표 학생',a.leader); R('인원',a.count); R('참가 부문',a.part); R('곡명 · 작품',a.song); R('지도 선생님',a.teacher); R('단체 · 이름',a.org); R('내놓을 물품',a.items); R('하고 싶은 말',a.say);
-    if(a.video) R('예선 영상',{up:'올렸음',kakao:'카카오톡으로 보냄',later:'나중에 보냄'}[a.video]||'');
+    if(a.video) R('예선 영상',({up:'올렸음',mail:'메일로 보냄',yt:'유튜브 주소',kakao:'카카오톡으로 보냄',later:'나중에 보냄'}[a.video]||'')+(a.yt?' '+a.yt:''));
     R('영상·사진 공개',a.pub?'동의함':'동의하지 않음'); if(a.guardian) R('보호자 동의','참가 학생 모두의 보호자에게 동의를 받았음을 확인함');
     var h='<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;color:#000;font-size:14px;line-height:1.6;min-width:520px"><p style="text-align:center;font-size:22px;font-weight:bold;letter-spacing:6px;margin:0 0 14px">참 가 신 청 서</p><table style="border-collapse:collapse;width:100%">'+rows.join('')+'</table>';
     h+='<p style="margin:12px 0 4px">위와 같이 참가를 신청하며, 적은 내용이 사실임을 확인합니다.</p><p style="text-align:center;margin:12px 0 4px">'+(d.length===3?d[0]+'년 '+(+d[1])+'월 '+(+d[2])+'일':'')+'</p><p style="text-align:right;margin:0">신청인 &nbsp; '+e(String(a.name||'').replace(/\s+/g,'').split('').join(' '))+' &nbsp; '+img(a.sign,'height:52px;vertical-align:middle')+'</p>';
@@ -1626,13 +1632,15 @@ footer .ph{color:#5A3B00}
     cv.addEventListener('pointermove',function(ev){ if(!down) return; var p=pos(ev); cx.strokeStyle='#111'; cx.lineWidth=4; cx.lineCap='round'; cx.lineJoin='round'; cx.beginPath(); cx.moveTo(last.x,last.y); cx.lineTo(p.x,p.y); cx.stroke(); last=p; drawn=true; ev.preventDefault();});
     ['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(){down=false;});}); byId('pa-sign-x').addEventListener('click',clearSign);
     window.GyeduApply=function(p){ var same=P&&P.id===p.id; P=p; Array.prototype.forEach.call(f.querySelectorAll('[data-k]'),function(n){var k=n.getAttribute('data-k'); n.hidden=!(k===p.kind||(k==='video'&&p.video));});
-      byId('pa-gen').textContent=gen(); mem(); var u=(C.info&&C.info.videoUrl)||''; if(!/^https:\/\/[^\s"'<>]+$/.test(u)) u=''; byId('pa-vbtn').hidden=!u; if(u) byId('pa-vbtn').href=u; byId('pa-vnone').textContent=u?'':'영상은 카카오톡으로 사무국에 보내 주세요.';
+      byId('pa-gen').textContent=gen(); mem(); var u=(C.info&&C.info.videoUrl)||''; if(!/^https:\/\/[^\s"'<>]+$/.test(u)) u=''; byId('pa-vbtn').hidden=!u; if(u) byId('pa-vbtn').href=u; byId('pa-vnone').textContent=u?'':'영상은 아래 방법 가운데 하나로 보내 주세요.'; var kk=byId('pa-kakao'), kid=(C.info&&C.info.kakaoId)||'', kurl=(C.info&&C.info.kakaoUrl)||''; kk.textContent=''; if(kid){kk.appendChild(document.createTextNode('카카오톡 아이디 ')); var kb=el('b',null,kid); kb.style.cssText='font-size:17px;background:#fff;border-radius:6px;padding:1px 8px'; kk.appendChild(kb); kk.appendChild(document.createTextNode(' 를 친구로 더하고 영상을 보내 주세요. '));} if(/^https:\/\//.test(kurl)){var ka=el('a',null,'카카오톡 채팅방 열기'); ka.href=kurl; ka.target='_blank'; ka.rel='noopener'; ka.style.fontWeight='800'; kk.appendChild(ka);} if(!kid&&!/^https:\/\//.test(kurl)) kk.textContent='사무국에 영상을 보냅니다. 카카오톡 아이디는 사무국에 물어봐 주세요.';
+      var em=(C.info&&C.info.email)||'', mt=byId('pa-mailto'); mt.textContent=''; if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){var ma=el('a',null,em); ma.href='mailto:'+em+'?subject='+encodeURIComponent('[예선 영상] '+p.name+' - 팀 이름'); ma.style.fontWeight='800'; mt.appendChild(ma);} else mt.textContent='받는 메일 주소는 사무국에 물어봐 주세요.';
       if(!same){byId('pa-done').hidden=true; byId('pa-paper').hidden=true; tell('');} };
     function collect(){
       var need=[['pa-name','신청자 이름'],['pa-phone','휴대전화']]; if(P.kind==='team') need.push(['pa-team','팀 이름'],['pa-school','학교']);
       for(var i=0;i<need.length;i++) if(!v(need[i][0])){tell(need[i][1]+'을(를) 써 주세요.',true); byId(need[i][0]).focus(); return null;}
       var m=rv('pa-mem'); if(m==='new'&&!byId('pa-joinok').checked){tell('참가 신청은 회원만 할 수 있습니다. "일반회원으로 가입하며 함께 신청합니다"에 표시해 주세요.',true); byId('pa-joinok').focus(); return null;}
       if(P.video&&!rv('pa-video')){tell('예선 영상을 어떻게 보냈는지 골라 주세요.',true); f.querySelector('input[name=pa-video]').focus(); return null;}
+      var yt=v('pa-yt').replace(/\s/g,''); if(P.video&&rv('pa-video')==='yt'&&!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/\S+$/.test(yt)){tell('유튜브 주소를 붙여 주세요. https://youtu.be/ 나 https://www.youtube.com/ 으로 시작합니다.',true); byId('pa-yt').focus(); return null;}
       if(!rv('pa-pub')){tell('영상·사진 공개에 동의하는지 골라 주세요.',true); f.querySelector('input[name=pa-pub]').focus(); return null;}
       if(P.kind==='team'&&!byId('pa-guard').checked){tell('보호자 동의를 받았다는 칸에 표시해 주세요.',true); byId('pa-guard').focus(); return null;}
       if(!byId('pa-agree').checked){tell('개인정보 동의 칸에 표시해 주세요.',true); byId('pa-agree').focus(); return null;}
@@ -1642,7 +1650,7 @@ footer .ph{color:#5A3B00}
       if(P.kind==='team'){a.team=v('pa-team'); a.school=v('pa-school'); a.leader=v('pa-leader'); a.count=v('pa-count'); a.part=v('pa-part'); a.song=v('pa-song'); a.teacher=v('pa-teacher'); a.guardian=true;}
       if(P.kind==='person'){a.school=v('pa-pschool'); a.count=v('pa-pcount'); a.say=v('pa-say');}
       if(P.kind==='stall'){a.org=v('pa-org'); a.count=v('pa-scount'); a.items=v('pa-items');}
-      if(P.video) a.video=rv('pa-video'); return a; }
+      if(P.video){a.video=rv('pa-video'); if(/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/\S+$/.test(yt)) a.yt=yt;} return a; }
     byId('pa-prev').addEventListener('click',function(){var a=collect(); if(!a) return; tell(''); var p=byId('pa-paper'); p.innerHTML=entryPaper(a,null); p.hidden=false; p.scrollIntoView({block:'start',behavior:'smooth'});});
     function b64(buf){var u=new Uint8Array(buf), s='', i; for(i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s);}
     function unb64(s){var b=atob(s), u=new Uint8Array(b.length), i; for(i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u;}
@@ -1651,7 +1659,7 @@ footer .ph{color:#5A3B00}
         return crypto.subtle.importKey('spki',unb64(k.key),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']).then(function(pub){ var raw=crypto.getRandomValues(new Uint8Array(32)), iv=crypto.getRandomValues(new Uint8Array(12));
           return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt']).then(function(ak){return Promise.all([crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw),crypto.subtle.encrypt({name:'AES-GCM',iv:iv},ak,new TextEncoder().encode(JSON.stringify(a)))]);}).then(function(r){return JSON.stringify({app:'gyedu-join',v:1,ek:b64(r[0]),iv:b64(iv),ct:b64(r[1])});}); });
       }).then(function(txt){ var who=(a.team||a.org||a.name).replace(/[^가-힣A-Za-z0-9]/g,''), name='참가신청_'+who+'.gyedu', file=new File([txt],name,{type:'application/octet-stream'}), done=byId('pa-done'), i=C.info||{}; done.textContent=''; done.hidden=false;
-        done.appendChild(el('b',null,'신청서 파일이 만들어졌습니다. 이제 사무국에 보내 주세요.')); var ol=el('ol'); ol.appendChild(el('li',null,'아래 "보내기"를 누르고 카카오톡이나 메일을 고릅니다. 안 되면 "파일로 받기"를 눌러 받은 파일을 보내 주세요.')); ol.appendChild(el('li',null,'보낼 곳: '+([i.manager,i.officePhone||i.phone,i.email].filter(Boolean).join(' · ')||'사무국(임원에게 문의)'))); if(a.video&&a.video!=='up') ol.appendChild(el('li',null,'예선 영상도 잊지 말고 보내 주세요.')); ol.appendChild(el('li',null,'이 파일은 잠겨 있어서 임원만 열 수 있습니다.')); done.appendChild(ol);
+        done.appendChild(el('b',null,'신청서 파일이 만들어졌습니다. 이제 사무국에 보내 주세요.')); var ol=el('ol'); ol.appendChild(el('li',null,'아래 "보내기"를 누르고 카카오톡이나 메일을 고릅니다. 안 되면 "파일로 받기"를 눌러 받은 파일을 보내 주세요.')); ol.appendChild(el('li',null,'보낼 곳: '+([i.manager,i.officePhone||i.phone,i.email,i.kakaoId?'카카오톡 아이디 '+i.kakaoId:''].filter(Boolean).join(' · ')||'사무국(임원에게 문의)'))); if(a.video&&a.video!=='up') ol.appendChild(el('li',null,'예선 영상도 잊지 말고 보내 주세요.')); ol.appendChild(el('li',null,'이 파일은 잠겨 있어서 임원만 열 수 있습니다.')); done.appendChild(ol);
         var row=el('div','row'); if(navigator.canShare&&navigator.canShare({files:[file]})){var sb=el('button','btn','보내기 (카카오톡·메일)'); sb.type='button'; sb.addEventListener('click',function(){navigator.share({files:[file],title:'광양교육사랑 참가 신청서',text:a.evname+' 참가 신청서입니다.'}).catch(function(){});}); row.appendChild(sb);}
         var dl=el('a','btn tint','파일로 받기'); dl.href=URL.createObjectURL(file); dl.download=name; row.appendChild(dl); done.appendChild(row); tell('신청서 파일이 만들어졌습니다. 아래 안내대로 보내 주세요.'); done.scrollIntoView({block:'center',behavior:'smooth'});
       },function(e){tell(e&&e.message==='nokey'?'아직 신청을 받을 준비가 안 됐습니다. 사무국에 알려 주세요.':'신청서를 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.',true);});
@@ -1706,7 +1714,7 @@ footer .ph{color:#5A3B00}
           return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt']).then(function(ak){return Promise.all([crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw),crypto.subtle.encrypt({name:'AES-GCM',iv:iv},ak,new TextEncoder().encode(JSON.stringify(a)))]);}).then(function(r){return JSON.stringify({app:'gyedu-join',v:1,ek:b64(r[0]),iv:b64(iv),ct:b64(r[1])});}); });
       }).then(function(txt){ var name='가입신청_'+a.name.replace(/[^가-힣A-Za-z0-9]/g,'')+'.gyedu', file=new File([txt],name,{type:'application/octet-stream'}), done=byId('jf-done'), i=C.info||{}; done.textContent=''; done.hidden=false;
         done.appendChild(el('b',null,'신청서 파일이 만들어졌습니다. 이제 사무국에 보내 주세요.'));
-        var ol=el('ol'); ol.appendChild(el('li',null,'아래 "보내기"를 누르고 카카오톡이나 메일을 고릅니다. 안 되면 "파일로 받기"를 눌러 받은 파일을 보내 주세요.')); ol.appendChild(el('li',null,'보낼 곳: '+([i.manager,i.officePhone||i.phone,i.email].filter(Boolean).join(' · ')||'사무국(임원에게 문의)'))); ol.appendChild(el('li',null,'이 파일은 잠겨 있어서 임원만 열 수 있습니다. '+(a.type==='정회원'?'이사회 승인 뒤':'사무국 확인 뒤')+' 결과를 알려 드립니다.')); done.appendChild(ol);
+        var ol=el('ol'); ol.appendChild(el('li',null,'아래 "보내기"를 누르고 카카오톡이나 메일을 고릅니다. 안 되면 "파일로 받기"를 눌러 받은 파일을 보내 주세요.')); ol.appendChild(el('li',null,'보낼 곳: '+([i.manager,i.officePhone||i.phone,i.email,i.kakaoId?'카카오톡 아이디 '+i.kakaoId:''].filter(Boolean).join(' · ')||'사무국(임원에게 문의)'))); ol.appendChild(el('li',null,'이 파일은 잠겨 있어서 임원만 열 수 있습니다. '+(a.type==='정회원'?'이사회 승인 뒤':'사무국 확인 뒤')+' 결과를 알려 드립니다.')); done.appendChild(ol);
         var row=el('div','row'), url=URL.createObjectURL(file);
         if(navigator.canShare&&navigator.canShare({files:[file]})){var sb=el('button','btn','보내기 (카카오톡·메일)'); sb.type='button'; sb.addEventListener('click',function(){navigator.share({files:[file],title:'광양교육사랑 가입 신청서',text:a.name+' 가입 신청서입니다.'}).catch(function(){});}); row.appendChild(sb);}
         var dl=el('a','btn tint','파일로 받기'); dl.href=url; dl.download=name; row.appendChild(dl);
