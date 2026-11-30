@@ -64,6 +64,17 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
 .tasks{list-style:none;margin:0;padding:0}.tasks li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #D9E3D6}
 .tasks input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--green)}.tasks label{flex:1;margin:0;font-weight:600;cursor:pointer}.tasks li.done label{color:var(--sub);text-decoration:line-through}
 .tasks small{color:var(--sub)}.addrow{display:flex;gap:8px;margin-top:10px}.addrow input{flex:1}
+.sdoc{border:1px solid #D5E2CE;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.sdoc .sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sdoc .sh b{font-size:16px;flex:1}.sdoc .sh small{color:var(--sub);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.steps button{min-height:44px;font:inherit;font-size:14px;font-weight:700;border-radius:10px;background:#EEF1EC;color:#5C675E;border:1px solid #D7DED3;cursor:pointer;padding:4px}
+.steps button.done{background:#DDF0D3;color:#0B4F26;border-color:#BFDDB0}.steps button.now{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 3px 10px rgba(14,122,53,.35)}.steps button.fin{background:#0B4F26;color:#E9CF8B;border-color:#0B4F26}
+.scon{border:1px solid #D5E2CE;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.scon .sin{display:grid;grid-template-columns:1.2fr 1fr 1.1fr 1.6fr 1.3fr auto;gap:6px;align-items:center}.scon .sin input{min-width:0}
+.scon .smail{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.scon .smail select{width:auto;min-width:150px}.scon .smail a.btn{margin-top:0;text-decoration:none}
+.slog p{margin:8px 0 0;font-size:14.5px;color:#2F3E33}.slog i{font-style:normal;font-weight:700;color:#8A5A00;background:#FFF1CC;border-radius:6px;padding:2px 8px}.slog i.ok{color:#0B4F26;background:#DDF0D3}.slog .btn{margin:0 0 0 8px;min-height:34px;padding:0 12px;font-size:13.5px}
+#fe-final:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}.scon .sin{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.board .grid{grid-template-columns:1fr 1fr;gap:10px}.board button{min-height:104px;padding:14px 12px}.board button b{font-size:16px}.board button span{font-size:13px}}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 16px}
 .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -488,14 +499,18 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
       <details class="how" open><summary>만드는 방법</summary><ol><li><b>어떤 서류</b>인지 고릅니다. 사업계획서나 결과보고서입니다. 청소년 페스티벌은 교육청 공문도 있습니다.</li><li>내년 것을 만들려면 <b>다음 해 서류로 바꾸기</b>를 누릅니다. 회차와 연도가 하나씩 올라갑니다.</li><li><b>회차, 행사 날짜, 시간, 장소</b>를 확인합니다.</li><li><b>예산</b> 표에서 단가와 수량을 고칩니다. 금액과 합계가 저절로 바뀝니다.</li><li>아래 <b>완성된 서류</b>를 확인하고 <b>인쇄·PDF로 저장</b>을 누릅니다. 한글에 붙이려면 <b>복사</b>를 누릅니다.</li></ol><p>적은 내용은 이 컴퓨터에만 남습니다. 홈페이지에는 올라가지 않습니다.</p></details>
       <div class="evbox" id="fe-work">
         <h3>작업 상황 <small id="fe-prog"></small></h3>
-        <ul class="tasks" id="fe-tasks"></ul>
-        <div class="addrow"><input type="text" id="fe-newtask" placeholder="할 일 더하기 (예: 심사위원 섭외)" aria-label="새 할 일"><button class="btn sub" type="button" id="fe-addtask" style="margin-top:0">더하기</button></div>
-        <h3 style="margin-top:22px">기관 담당자</h3>
-        <div class="tblscroll"><table class="pl-tbl" id="fe-con"><thead><tr><th>기관</th><th>담당자</th><th>전화</th><th>메일</th><th>메모</th><th></th></tr></thead><tbody></tbody></table></div>
+        <div class="row2" style="grid-template-columns:minmax(200px,280px) 1fr;align-items:end"><div><label for="fe-role">내 직책 (누가 눌렀는지 남깁니다)</label><select id="fe-role"></select></div><p class="hint" style="margin:0 0 2px">서류마다 지금 단계를 누릅니다. 같은 단계를 한 번 더 누르면 한 칸 뒤로 갑니다.</p></div>
+        <div id="fe-docs" style="margin-top:14px"></div>
+        <div class="addrow"><input type="text" id="fe-newdoc" placeholder="서류·할 일 더하기 (예: 포스터, 참가 안내 공문)" aria-label="새 서류 이름"><button class="btn sub" type="button" id="fe-adddoc" style="margin-top:0">더하기</button></div>
+        <h3 style="margin-top:24px">기관 담당자</h3>
+        <div id="fe-cons"></div>
         <button class="btn sub" type="button" id="fe-addcon" style="margin-top:12px">+ 담당자 더하기</button>
+        <p class="hint">"메일 쓰기"를 누르면 받는 사람, 제목, 내용이 채워진 메일 창이 열립니다. 서류 파일은 메일 창에서 직접 붙이고 보내기를 눌러 주세요. 답장은 메일함으로 옵니다. 답장이 오면 "답장 받음으로 표시"를 꼭 눌러 주세요.</p>
+        <p style="text-align:center;margin:22px 0 6px"><button class="btn" type="button" id="fe-final" style="margin-top:0;background:#0B4F26;color:#E9CF8B;font-size:17px;padding:14px 28px">🏁 이 행사 최종 작업 완료</button></p>
+        <p id="fe-finalmsg" style="text-align:center;color:var(--sub);margin:0 0 10px"></p>
         <p style="margin:14px 0 0"><button class="btn" type="button" id="fe-savework" style="margin-top:0">작업 상황·담당자 저장</button></p>
         <p class="msg" id="fe-workmsg" role="status"></p>
-        <p class="hint">임원 비밀번호로 잠가서 저장합니다. 임원으로 들어온 사람만 볼 수 있습니다.</p>
+        <p class="hint">담당자 이름·전화·메일과 주고받은 기록은 임원 비밀번호로 잠가서 저장합니다. 서류 이름과 진행 단계, 날짜만 홈페이지에 나옵니다.</p>
       </div>
       <div class="evbox">
         <h3>지난 서류 올려서 자동으로 채우기</h3>
@@ -1021,8 +1036,10 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
   function workOpen(box){return wkImport().then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(box.iv)},k,unb64(box.ct));}).then(function(pt){return JSON.parse(td.decode(pt));});}
   function workSeal(obj){var iv=crypto.getRandomValues(new Uint8Array(12)); return wkImport().then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,te.encode(JSON.stringify(obj)));}).then(function(ct){return JSON.stringify({v:1,iv:b64(iv),ct:b64(ct)});});}
   function loadWork(){ if(!workKey) return Promise.resolve(WORK); return readJson('data/work.json').then(workOpen).then(function(w){ if(w&&w.events) WORK=w; return WORK;},function(){return WORK;}); }
-  function saveWork(mut,msg){ if(!workKey) return Promise.reject(userErr('임원으로 다시 들어온 뒤 저장해 주세요.')); return loadWork().then(function(){mut(WORK); return workSeal(WORK);}).then(function(txt){return commit([{path:'data/work.json',b64:textB64(txt)}],msg);}); }
-  function drawBadges(){ Array.prototype.forEach.call(document.querySelectorAll('[data-prog]'),function(n){var e=WORK.events[n.getAttribute('data-prog')], t=e&&e.tasks; if(!t||!t.length){n.textContent=''; return;} var d=t.filter(function(x){return x.done;}).length; n.textContent=t.length+'개 중 '+d+'개 끝'; n.className='prog'+(d===t.length?' all':''); }); }
+  function saveWork(mut,msg){ if(!workKey) return Promise.reject(userErr('임원으로 다시 들어온 뒤 저장해 주세요.')); return loadWork().then(function(){mut(WORK); return workSeal(WORK);}).then(function(txt){return commit([{path:'data/work.json',b64:textB64(txt)},{path:'data/progress.json',b64:textB64(JSON.stringify(publicProgress()))}],msg);}); }
+  /* 누구나 보는 진행 상황: 행사 이름, 서류 이름, 단계, 날짜만. 사람 이름·연락처·메일 기록은 넣지 않는다. */
+  function publicProgress(){var out=[]; ['fest','dongyo','bomul','etc'].forEach(function(id){var e=WORK.events[id]; if(!e||!Array.isArray(e.docs)||!e.docs.length) return; if(!e.final&&!e.docs.some(function(d){return d.st>0;})) return; out.push({id:id,name:e.name||id,final:e.final?e.final.d:'',docs:e.docs.map(function(d){return {n:d.n,st:d.st||0,d:d.st?d.d||'':''};})});}); return {v:1,updated:today(),events:out};}
+  function drawBadges(){ Array.prototype.forEach.call(document.querySelectorAll('[data-prog]'),function(n){var e=WORK.events[n.getAttribute('data-prog')], t=e&&e.docs; if(!t||!t.length||(!e.final&&!t.some(function(x){return x.st>0;}))){n.textContent=''; return;} var d=t.filter(function(x){return x.st>=5;}).length; n.textContent=e.final?'최종 완료':'서류 '+t.length+'개 중 '+d+'개 완료'; n.className='prog'+(e.final?' all':''); }); }
 
   /* ----- 올린 서류에서 글 뽑기: 옛 한글(.hwp) · 새 한글(.hwpx) · 엑셀(.xlsx). 모두 이 컴퓨터 안에서만 읽는다 ----- */
   function hwpText(buf){
@@ -1222,28 +1239,47 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
       w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(name())+'</title><style>@page{size:A4;margin:18mm}body{margin:0}</style></head><body>'+$('fest-doc').innerHTML+'</body></html>'); w.document.close(); w.focus(); setTimeout(function(){w.print();},300);});
     $('fe-copy').addEventListener('click',function(){var r=document.createRange(); r.selectNodeContents($('fest-doc')); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ok=document.execCommand('copy');}catch(e){} sel.removeAllRanges();
       say($('fe-msg'),ok?'복사했습니다. 한글 문서를 열고 Ctrl + V 로 붙여 넣으세요.':'복사하지 못했습니다. 서류를 마우스로 끌어 고른 뒤 Ctrl + C 를 눌러 주세요.',ok?'ok':'bad');});
-    var DEF_TASKS={fest:['추진위원회 구성','사업계획서 작성','교육청 공문 발송(교육감상·후원 명칭)','포스터·현수막 제작','참가 신청 접수','큐시트 확정','상장·트로피 준비','행사 개최','결과보고서 제출'],
-      dongyo:['사업계획서 작성','참가 안내 공문 발송','포스터 제작','참가 신청 접수','심사위원 섭외','상장 준비','대회 개최','결과보고서 제출'],
-      bomul:['사업계획서 작성','장소 협의','포스터·현수막 제작','참가자 모집','물품 준비','행사 개최','결과보고서 제출'],etc:['계획서 작성','준비','진행','결과 보고']};
-    var W={tasks:[],contacts:[]}, dirty=false;
-    function wk(){var e=WORK.events[EV]||{}; return {tasks:JSON.parse(JSON.stringify(e.tasks||DEF_TASKS[EV].map(function(t){return {t:t,done:false};}))),contacts:JSON.parse(JSON.stringify(e.contacts||[]))};}
-    function mark(){dirty=true; say($('fe-workmsg'),'고친 내용이 있습니다. "작업 상황·담당자 저장"을 눌러야 다른 임원에게도 보입니다.');}
+    var DEF_DOCS={fest:['사업계획서','교육청 공문(교육감상·후원 명칭)','결과보고서'],dongyo:['사업계획서','결과보고서'],bomul:['사업계획서','결과보고서'],etc:['계획서','결과보고서']};
+    var STAGES=['작성 중','작성 완료','확인 중','확인 완료','작업 완료'], ROLES=['회장','상임부회장','부회장','사무국장','사무차장','재무국장','재무차장','감사','이사','분과장'];
+    var MAILS=[['사업계획서','사업계획서를 보내 드립니다. 검토 부탁드립니다.'],['공문','공문을 보내 드립니다. 확인 부탁드립니다.'],['결과보고서','결과보고서를 보내 드립니다. 확인 부탁드립니다.'],['협조 요청','행사와 관련하여 협조를 부탁드리고자 연락드립니다.'],['그 밖','']];
+    var W={docs:[],contacts:[],final:null}, dirty=false;
+    function myRole(){var r=''; try{r=localStorage.getItem('gyedu-myrole')||'';}catch(e){} return r;}
+    function wk(){var e=WORK.events[EV]||{}; return {docs:JSON.parse(JSON.stringify(e.docs||DEF_DOCS[EV].map(function(n){return {n:n,st:0};}))),contacts:JSON.parse(JSON.stringify(e.contacts||[])),final:e.final?JSON.parse(JSON.stringify(e.final)):null};}
+    function mark(){dirty=true; say($('fe-workmsg'),'고친 내용이 있습니다. "작업 상황·담당자 저장"을 눌러야 다른 임원과 회원에게 보입니다.');}
+    function md(d){return d?d.slice(5).replace('-','.'):'';}
+    function mailHref(c,kind){var k=MAILS.filter(function(x){return x[0]===kind;})[0]||MAILS[0], r=myRole();
+      var sub='[광양교육사랑] '+name()+(k[0]==='그 밖'?'':' '+k[0])+(k[0]==='협조 요청'||k[0]==='그 밖'?'':' 보냅니다');
+      var body='안녕하십니까.\n광양교육사랑'+(r?' '+r:'')+'입니다.\n\n'+name()+(k[1]?' '+k[1]:' 관련하여 연락드립니다.')+'\n\n감사합니다.\n광양교육사랑 드림';
+      return 'mailto:'+encodeURIComponent((c.mail||'').trim()).replace(/%40/g,'@')+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body); }
     function drawWork(){
-      var ul=$('fe-tasks'); ul.textContent=''; var done=0;
-      W.tasks.forEach(function(t,i){ if(t.done) done++; var li=el('li',t.done?'done':''), cb=el('input'), lb=el('label',null,t.t); cb.type='checkbox'; cb.checked=!!t.done; cb.id='fe-t'+i; lb.htmlFor=cb.id;
-        cb.addEventListener('change',function(){t.done=cb.checked; t.d=cb.checked?today():''; mark(); drawWork();}); li.appendChild(cb); li.appendChild(lb); if(t.done&&t.d) li.appendChild(el('small',null,t.d.slice(5).replace('-','.')+' 끝'));
-        var x=el('button','btn del','지우기'); x.type='button'; x.setAttribute('aria-label','"'+t.t+'" 지우기'); x.addEventListener('click',function(){W.tasks.splice(i,1); mark(); drawWork();}); li.appendChild(x); ul.appendChild(li); });
-      $('fe-prog').textContent=W.tasks.length?W.tasks.length+'개 중 '+done+'개 끝':'';
-      var tb=document.querySelector('#fe-con tbody'); tb.textContent='';
-      W.contacts.forEach(function(c,i){var tr=el('tr'); [['org','기관','130px'],['name','담당자','100px'],['tel','전화','130px'],['mail','메일','190px'],['note','메모','']].forEach(function(k){var td=el('td'), inp=el('input'); inp.type=k[0]==='mail'?'email':'text'; inp.value=c[k[0]]||''; inp.setAttribute('aria-label',(i+1)+'번째 담당자 '+k[1]); if(k[2]) inp.style.width=k[2]; inp.addEventListener('input',function(){c[k[0]]=inp.value; mark();}); td.appendChild(inp); tr.appendChild(td);});
-        var td=el('td'), b=el('button','btn del','지우기'); b.type='button'; b.setAttribute('aria-label',(i+1)+'번째 담당자 지우기'); b.addEventListener('click',function(){W.contacts.splice(i,1); mark(); drawWork();}); td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);});
-      if(!W.contacts.length){var tr=el('tr'), td=el('td',null,'아직 없습니다. "+ 담당자 더하기"를 눌러 넣어 주세요.'); td.colSpan=6; td.style.color='#667'; tr.appendChild(td); tb.appendChild(tr);}
+      var rs=$('fe-role'); if(!rs.options.length){rs.appendChild(new Option('직책을 골라 주세요','')); ROLES.forEach(function(r){rs.appendChild(new Option(r,r));});} rs.value=myRole();
+      var box=$('fe-docs'); box.textContent=''; var fin=0;
+      W.docs.forEach(function(d,i){ if(d.st>=5) fin++; var card=el('div','sdoc'), head=el('div','sh'); head.appendChild(el('b',null,d.n)); head.appendChild(el('small',null,d.st?(md(d.d)+(d.by?' '+d.by:'')):'아직 시작 안 함'));
+        var x=el('button','btn del','지우기'); x.type='button'; x.setAttribute('aria-label','"'+d.n+'" 지우기'); x.addEventListener('click',function(){ if(!window.confirm('"'+d.n+'"을(를) 목록에서 지울까요?')) return; W.docs.splice(i,1); mark(); drawWork();}); head.appendChild(x); card.appendChild(head);
+        var st=el('div','steps'); STAGES.forEach(function(s,k){var b=el('button',(k+1<d.st||(k+1===d.st&&d.st===5&&k<4))?'done':(k+1===d.st?(d.st===5?'fin':'now'):''),(k===4&&d.st===5?'✔ ':'')+s); b.type='button'; b.setAttribute('aria-pressed',k+1===d.st?'true':'false'); b.setAttribute('aria-label',d.n+' '+s);
+          b.addEventListener('click',function(){ if(!myRole()){say($('fe-workmsg'),'먼저 위에서 "내 직책"을 골라 주세요.','bad'); $('fe-role').focus(); return;} d.st=(d.st===k+1)?k:k+1; d.d=today(); d.by=myRole(); if(d.st<5) W.final=null; mark(); drawWork();}); st.appendChild(b);}); card.appendChild(st); box.appendChild(card); });
+      $('fe-prog').textContent=W.final?'최종 완료 ('+md(W.final.d)+')':(W.docs.length?'서류 '+W.docs.length+'개 중 '+fin+'개 완료':'');
+      var fb=$('fe-final'), all=W.docs.length>0&&fin===W.docs.length; fb.disabled=!all&&!W.final; fb.textContent=W.final?'↩ 최종 완료 되돌리기':'🏁 이 행사 최종 작업 완료';
+      $('fe-finalmsg').textContent=W.final?('최종 작업 완료: '+md(W.final.d)+(W.final.by?' '+W.final.by:'')):(all?'모든 서류가 끝났습니다. 눌러서 마무리해 주세요.':'모든 서류가 "작업 완료"일 때 누를 수 있습니다.');
+      var cb=$('fe-cons'); cb.textContent='';
+      if(!W.contacts.length) cb.appendChild(el('p','none','아직 없습니다. "+ 담당자 더하기"를 눌러 넣어 주세요.'));
+      W.contacts.forEach(function(c,i){var card=el('div','scon'), row=el('div','sin');
+        [['org','기관'],['name','담당자'],['tel','전화'],['mail','메일'],['note','메모']].forEach(function(k){var inp=el('input'); inp.type='text'; if(k[0]==='mail') inp.inputMode='email'; inp.value=c[k[0]]||''; inp.placeholder=k[1]; inp.setAttribute('aria-label',(i+1)+'번째 담당자 '+k[1]); inp.addEventListener('input',function(){c[k[0]]=inp.value; mark(); if(k[0]==='mail') fix();}); row.appendChild(inp);});
+        var del=el('button','btn del','지우기'); del.type='button'; del.setAttribute('aria-label',(i+1)+'번째 담당자 지우기'); del.addEventListener('click',function(){ if(!window.confirm('이 담당자를 지울까요? 주고받은 기록도 함께 지워집니다.')) return; W.contacts.splice(i,1); mark(); drawWork();}); row.appendChild(del); card.appendChild(row);
+        var mr=el('div','smail'), sel=el('select'), a=el('a','btn','✉ 메일 쓰기'); sel.setAttribute('aria-label',(i+1)+'번째 담당자에게 보낼 것'); MAILS.forEach(function(m){sel.appendChild(new Option(m[0],m[0]));});
+        function fix(){var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((c.mail||'').trim()); if(ok){a.href=mailHref(c,sel.value); a.removeAttribute('aria-disabled'); a.style.opacity='';} else {a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); a.style.opacity='.45';}}
+        sel.addEventListener('change',fix); a.addEventListener('click',function(){ if(!a.href) {say($('fe-workmsg'),'메일 주소를 먼저 넣어 주세요.','bad'); return;} c.log=c.log||[]; c.log.push({d:today(),what:sel.value,by:myRole(),re:''}); mark(); setTimeout(drawWork,50);});
+        mr.appendChild(sel); mr.appendChild(a); card.appendChild(mr); fix();
+        var lg=el('div','slog'); (c.log||[]).slice(-4).forEach(function(l){var p=el('p'); p.appendChild(document.createTextNode(md(l.d)+' '+l.what+' 보냄'+(l.by?' ('+l.by+')':'')+' → ')); if(l.re){p.appendChild(el('i','ok',md(l.re)+' 답장 받음'));} else {p.appendChild(el('i',null,'답장 기다리는 중')); var rb=el('button','btn sub','답장 받음으로 표시'); rb.type='button'; rb.addEventListener('click',function(){l.re=today(); mark(); drawWork();}); p.appendChild(rb);} lg.appendChild(p);});
+        if(lg.childNodes.length) card.appendChild(lg); cb.appendChild(card);});
     }
-    $('fe-addtask').addEventListener('click',function(){var t=$('fe-newtask').value.trim(); if(!t) return; W.tasks.push({t:t,done:false}); $('fe-newtask').value=''; mark(); drawWork();});
-    $('fe-newtask').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); $('fe-addtask').click();}});
-    $('fe-addcon').addEventListener('click',function(){W.contacts.push({org:'',name:'',tel:'',mail:'',note:''}); mark(); drawWork();});
-    $('fe-savework').addEventListener('click',function(){var b=this, m=$('fe-workmsg'), ev=EV, snap=JSON.parse(JSON.stringify(W)); snap.contacts=snap.contacts.filter(function(c){return (c.org||c.name||c.tel||c.mail||c.note||'').trim();}); b.disabled=true; say(m,'저장하는 중입니다…');
-      saveWork(function(w){w.events[ev]=w.events[ev]||{}; w.events[ev].tasks=snap.tasks; w.events[ev].contacts=snap.contacts;},'작업 상황 저장').then(function(){dirty=false; say(m,'저장했습니다. 다른 임원에게도 보입니다.','ok'); if(ev===EV){W=wk(); drawWork();}},function(e){say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){b.disabled=false;});});
+    $('fe-role').addEventListener('change',function(){try{localStorage.setItem('gyedu-myrole',this.value);}catch(e){} drawWork();});
+    function addDoc(){var t=$('fe-newdoc').value.trim(); if(!t) return; W.docs.push({n:t,st:0}); W.final=null; $('fe-newdoc').value=''; mark(); drawWork();}
+    $('fe-adddoc').addEventListener('click',addDoc); $('fe-newdoc').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); addDoc();}});
+    $('fe-addcon').addEventListener('click',function(){W.contacts.push({org:'',name:'',tel:'',mail:'',note:'',log:[]}); mark(); drawWork();});
+    $('fe-final').addEventListener('click',function(){ if(W.final){ if(!window.confirm('최종 완료를 되돌릴까요?')) return; W.final=null; } else { if(!myRole()){say($('fe-workmsg'),'먼저 위에서 "내 직책"을 골라 주세요.','bad'); return;} if(!window.confirm('"'+name()+'" 일을 모두 마친 것으로 표시할까요?')) return; W.final={d:today(),by:myRole()}; } mark(); drawWork();});
+    $('fe-savework').addEventListener('click',function(){var b=this, m=$('fe-workmsg'), ev=EV, nm=name(), snap=JSON.parse(JSON.stringify(W)); snap.contacts=snap.contacts.filter(function(c){return (c.org||c.name||c.tel||c.mail||c.note||'').trim();}); b.disabled=true; say(m,'저장하는 중입니다…');
+      saveWork(function(w){w.events[ev]=w.events[ev]||{}; w.events[ev].docs=snap.docs; w.events[ev].contacts=snap.contacts; w.events[ev].final=snap.final; w.events[ev].name=nm;},'작업 상황 저장').then(function(){dirty=false; say(m,'저장했습니다. 임원에게 보이고, 진행 단계는 홈페이지 "소식 → 업무 진행"에도 나옵니다.','ok'); if(ev===EV){W=wk(); drawWork();}},function(e){say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){b.disabled=false;});});
     $('fe-share').addEventListener('click',function(){var b=this, m=$('fe-sharemsg'), ev=EV, tpl=JSON.parse(JSON.stringify(F)); delete tpl.pres; if(!window.confirm('지금 적힌 내용을 "'+(F.ename||'이 행사')+'"의 함께 쓰는 서식으로 저장할까요?\n다른 임원이 이 행사를 처음 열 때 이 내용이 나옵니다.')) return; b.disabled=true; say(m,'저장하는 중입니다…');
       saveWork(function(w){w.events[ev]=w.events[ev]||{}; w.events[ev].tpl=tpl;},'행사 서식 저장').then(function(){say(m,'저장했습니다.','ok');},function(e){say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){b.disabled=false;});});
     $('fe-up').addEventListener('change',function(){var f=this.files[0], m=$('fe-upmsg'), inp=this; if(!f) return; if(f.size>200*1024*1024){say(m,'파일이 너무 큽니다(200MB까지).','bad'); return;} say(m,'읽는 중입니다…');

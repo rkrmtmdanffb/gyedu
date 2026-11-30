@@ -457,6 +457,12 @@ footer .ph{color:#5A3B00}
 .org-box small{display:block;color:#4C5B50;font-size:13px;margin-top:2px}
 .org-box.top{background:#0B4F26;color:#fff}.org-box.top b{color:#E9CF8B}
 .org-box.leaf{background:#EEF6E6}
+.wk-card{background:#fff;border-radius:18px;box-shadow:0 6px 20px rgba(28,43,32,.08);padding:18px 22px;margin-bottom:18px;color:#1C2B20}
+.wk-card h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wk-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px dashed #D9E3D6}.wk-row b{flex:0 0 34%;font-size:15.5px}
+.wk-bar{flex:1;height:14px;background:#E6ECE2;border-radius:99px;overflow:hidden;min-width:60px}.wk-bar u{display:block;height:100%;background:#0E7A35;border-radius:99px}
+.wk-st{flex:0 0 96px;text-align:right;font-weight:700;font-size:14.5px;color:#0E7A35}.wk-st.s0{color:#6B776D}.wk-st.s5{color:#0B4F26}.wk-row small{flex:0 0 44px;text-align:right;color:#4C5B50}
+@media(max-width:600px){.wk-row{flex-wrap:wrap;gap:6px 10px}.wk-row b{flex:1 1 100%}.wk-st{flex:0 0 auto}}
 .fn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .fn div{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px rgba(28,43,32,.07);--ink:#1C2B20;--sub:#4C5B50;color:#1C2B20}
 .fn b{color:#0B4F26;font-size:18px}.fn p{margin:6px 0 0;color:#4C5B50}
@@ -696,7 +702,7 @@ footer .ph{color:#5A3B00}
 <div class="view" id="v-news">
   <div class="pagehead"><div><h1>소식</h1><p>공지와 행사 일정, 회의록을 한곳에서 봅니다.</p></div></div>
   <div class="subs" data-subs="news" role="tablist" aria-label="소식 안의 차례">
-    <button type="button" data-go="notice">공지사항</button><button type="button" data-go="monthly">월별 행사</button><button type="button" data-go="cal">행사 일정</button><button type="button" data-go="min-m">월례 회의록</button><button type="button" data-go="min-b">이사회 회의록</button>
+    <button type="button" data-go="notice">공지사항</button><button type="button" data-go="monthly">월별 행사</button><button type="button" data-go="cal">행사 일정</button><button type="button" data-go="min-m">월례 회의록</button><button type="button" data-go="min-b">이사회 회의록</button><button type="button" data-go="work">업무 진행</button>
   </div>
   <div data-sub="notice">
     <section class="block"><div class="wrap"><div class="panel" style="box-shadow:0 8px 28px rgba(28,43,32,.08)"><div class="list" id="c-news-list"></div></div></div></section>
@@ -726,6 +732,9 @@ footer .ph{color:#5A3B00}
   </div>
   <div data-sub="min-m">
     <section class="block"><div class="wrap"><h2 class="t">월례 회의록</h2><p style="color:var(--sub);margin:-6px 0 22px">월례회의에서 나눈 이야기와 정한 일을 기록합니다. 보기만 할 수 있습니다.</p><div class="files" id="min-m-list"></div></div></section>
+  </div>
+  <div data-sub="work">
+    <section class="block"><div class="wrap"><h2 class="t">업무 진행 상황</h2><p style="color:var(--sub);margin:-6px 0 22px">임원진이 하고 있는 일이 어디까지 왔는지 누구나 볼 수 있습니다.</p><div id="wk-list"></div></div></section>
   </div>
   <div data-sub="min-b">
     <section class="block"><div class="wrap"><h2 class="t">이사회 회의록</h2><p style="color:var(--sub);margin:-6px 0 22px">이사회에서 나눈 이야기와 정한 일을 기록합니다. 보기만 할 수 있습니다.</p><div class="files" id="min-b-list"></div></div></section>
@@ -1460,6 +1469,16 @@ footer .ph{color:#5A3B00}
     Array.prototype.forEach.call(nodes,function(n){ if(n.closest('.rv')) return; n.classList.add('rv'); io.observe(n); });
     document.documentElement.classList.add('js-rv');
   })();
+  /* 소식 → 업무 진행: 임원이 관리 페이지에서 저장한 서류 단계를 보여 준다 */
+  (function(){ var ST=['시작 전','작성 중','작성 완료','확인 중','확인 완료','작업 완료'], box=byId('wk-list');
+    function none(){box.textContent=''; var p=el('p',null,'아직 올라온 진행 상황이 없습니다.'); p.style.color='var(--sub)'; box.appendChild(p);}
+    fetch('data/progress.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d||!Array.isArray(d.events)||!d.events.length) return none(); box.textContent='';
+      d.events.forEach(function(e){var card=el('div','wk-card'), h=el('h3',null,e.name); if(e.final) h.appendChild(el('span','pill gold','최종 완료 '+dot(e.final))); card.appendChild(h);
+        (e.docs||[]).forEach(function(k){var st=Math.max(0,Math.min(5,k.st|0)), row=el('div','wk-row'); row.appendChild(el('b',null,k.n)); var bar=el('div','wk-bar'), u=el('u'); u.style.width=(st*20)+'%'; bar.appendChild(u); bar.setAttribute('role','img'); bar.setAttribute('aria-label',k.n+' '+ST[st]); row.appendChild(bar);
+          row.appendChild(el('span','wk-st s'+st,(st===5?'✔ ':'')+ST[st])); row.appendChild(el('small',null,k.d?dot(k.d).slice(5):'')); card.appendChild(row);}); box.appendChild(card);});
+      if(d.updated){var p=el('p',null,dot(d.updated)+' 기준'); p.style.cssText='color:var(--sub);font-size:14px;text-align:right;margin:8px 0 0'; box.appendChild(p);}
+    }).catch(none); })();
   fetch('data/content.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||typeof d!=='object') return;
     var gn=function(x){return parseInt(String((x&&x.gen)||'').replace(/[^0-9]/g,''),10)||0;};
