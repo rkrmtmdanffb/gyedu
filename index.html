@@ -475,6 +475,26 @@ footer .ph{color:#5A3B00}
 .mn-paper dt{font-weight:800;color:#0B4F26}.mn-paper dd{margin:0}
 .mn-paper ol{margin:0;padding-left:22px}
 @media print{header,.topbar,.tabbar,.pagehead a,footer,.chat-fab,.chat,.sky-toggle,.xmas-toggle,#xmas-snow,.xmas-lights,.adstrip,.rel,#mn-print,#mn-back2,.subs{display:none!important}body{background:#fff!important}.view:not(#v-minute){display:none!important}.mn-paper{box-shadow:none;padding:0}.pagehead{background:none!important}}
+
+/* 역대 회장 카드(누를 수 있음)와 임원 창 */
+.past article{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.past article:hover,.past article:focus-visible{transform:translateY(-4px);box-shadow:0 14px 34px rgba(28,43,32,.18)}
+.past .more{font-style:normal;font-size:14px;font-weight:700;color:#0E7A35;margin-top:4px}
+.sf{position:fixed;inset:0;z-index:60;background:rgba(10,30,18,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.sf[hidden]{display:none}
+.sf-box{position:relative;background:#fff;color:#1C2B20;--ink:#1C2B20;--sub:#4C5B50;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);width:min(560px,100%);display:flex;overflow:hidden}
+.sf-box img{width:42%;object-fit:cover;object-position:center top;aspect-ratio:3/4;background:#E9EEE5}
+.sf-t{flex:1;padding:26px 24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sf-t .pill{align-self:flex-start}
+.sf-t strong{font-size:28px;font-weight:800}
+.sf-t small{color:#4C5B50}
+.sf-t dl{margin:14px 0 0;display:grid;gap:0}
+.sf-t dl div{display:flex;gap:14px;padding:12px 0;border-top:1px solid #E4ECDD}
+.sf-t dt{flex:none;width:5em;font-weight:800;color:#0B4F26}
+.sf-t dd{margin:0;font-size:19px;font-weight:700}
+.sf-t .none{font-size:15px;font-weight:400;color:#6B766D}
+.sf-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:#1C2B20;font-size:26px;line-height:1;cursor:pointer;font-family:inherit}
+@media (max-width:520px){.sf-box{flex-direction:column}.sf-box img{width:100%;aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -762,6 +782,17 @@ footer .ph{color:#5A3B00}
     <p id="al-none" style="display:none;color:var(--sub)">아직 올라온 사진이 없습니다. "글·사진 올리기"에서 사진을 올려 주세요.</p>
   </div></section>
 </div>
+<!-- 역대 회장을 누르면 뜨는 창: 그 대의 사무국장·재무국장 -->
+<div class="sf" id="sf" hidden role="dialog" aria-modal="true" aria-labelledby="sf-name">
+  <div class="sf-box">
+    <button type="button" class="sf-x" id="sf-x" aria-label="닫기">×</button>
+    <img id="sf-img" alt="">
+    <div class="sf-t"><span class="pill gold" id="sf-gen"></span><strong id="sf-name"></strong><small id="sf-year"></small>
+      <dl><div><dt>사무국장</dt><dd id="sf-office"></dd></div><div><dt>재무국장</dt><dd id="sf-money"></dd></div></dl>
+    </div>
+  </div>
+</div>
+
 <!-- 사진 크게 보기 -->
 <div class="lb" id="lb" hidden role="dialog" aria-label="사진 크게 보기">
   <button type="button" class="lb-x" id="lb-x" aria-label="닫기">×</button>
@@ -1098,6 +1129,19 @@ footer .ph{color:#5A3B00}
     if(/^https:\/\//.test(url||'')){b.href=url;b.target='_blank';b.removeAttribute('aria-disabled');b.style.opacity='';b.style.cursor='';n.textContent='';}
     else{b.removeAttribute('href');b.removeAttribute('target');b.setAttribute('aria-disabled','true');b.style.opacity='.55';b.style.cursor='default';n.textContent=emptyText;}
   }
+  /* 대수별 사무국장·재무국장. 아는 것만 적었다(제7대: 2024 조직도, 제8대: 이·취임식 리플릿). C.staff 에 같은 모양으로 넣으면 그것을 먼저 쓴다. */
+  var STAFF={'제7대':{office:'한재성',money:'임현정'},'제8대':{office:'송수정',money:'하태곤'}};
+  function staffOpen(p){
+    var keys=p.gen.split('·'), st=null; keys.forEach(function(k){var x=(C.staff&&C.staff[k])||STAFF[k]; if(x&&!st) st=x;}); st=st||{};
+    byId('sf-gen').textContent=p.gen+' 회장'; byId('sf-name').textContent=p.name||''; byId('sf-year').textContent=p.year||'';
+    var im=byId('sf-img'); if(p.img){im.src=p.img; im.alt=p.gen+' 회장 '+(p.name||'')+' 사진'; im.style.display='block';} else im.style.display='none';
+    [['sf-office',st.office],['sf-money',st.money]].forEach(function(r){var n=byId(r[0]); n.textContent=''; if(r[1]) n.textContent=r[1]; else n.appendChild(el('span','none','아직 적지 않았습니다'));});
+    staffBack=document.activeElement; byId('sf').hidden=false; byId('sf-x').focus();
+  }
+  var staffBack=null;
+  function staffClose(){byId('sf').hidden=true; if(staffBack&&staffBack.focus) staffBack.focus();}
+  byId('sf-x').addEventListener('click',staffClose); byId('sf').addEventListener('click',function(e){if(e.target===this) staffClose();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!byId('sf').hidden) staffClose();});
   function drawPres(){
     var c=C.current, box=byId('c-pres'); box.textContent='';
     byId('c-advisers').textContent=c.advisers||'';
@@ -1116,11 +1160,13 @@ footer .ph{color:#5A3B00}
     var cards=[];
     rows.forEach(function(r){var last=cards[cards.length-1]; if(last&&r.name&&last.name===r.name){last.gen+='·'+r.gen; if(r.year) last.year=[last.year,r.year].filter(Boolean).join('·');} else cards.push({gen:r.gen,name:r.name,year:r.year,img:PHOTO[r.gen]||''});});
     cards.forEach(function(p){
-      var a=el('article');
+      var a=el('article'); a.tabIndex=0; a.setAttribute('role','button'); a.setAttribute('aria-label',p.gen+' 회장 '+(p.name||'')+' — 눌러서 사무국장·재무국장 보기');
+      a.addEventListener('click',function(){staffOpen(p);}); a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault(); staffOpen(p);}});
       if(p.img){var im=el('img'); im.src=p.img; im.alt=p.gen+' 회장'+(p.name?' '+p.name:'')+' 사진'; im.loading='lazy'; a.appendChild(im);}
       var g=el('span','pill gold',p.gen); g.style.alignSelf='flex-start'; a.appendChild(g);
       var st=el('strong'); if(p.name) st.textContent=p.name; else st.appendChild(el('span','ph','[이름]')); a.appendChild(st);
       if(p.year) a.appendChild(el('small',null,p.year));
+      a.appendChild(el('em','more','함께한 임원 보기 ›'));
       past.appendChild(a);
     });
   }
