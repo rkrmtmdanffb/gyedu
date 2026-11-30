@@ -53,6 +53,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .backbar button:hover{border-color:var(--green)}
 .backbar span{color:var(--sub);font-weight:700}
 .backbar[hidden]{display:none}
+.board button em.prog{font-style:normal;font-size:13px;font-weight:700;color:#8A5A00;background:#FFF1CC;border-radius:999px;padding:2px 9px;margin-top:4px}
+.board button em.prog:empty{display:none}.board button em.prog.all{color:#0B4F26;background:#DDF0D3}
+.evbox{border:1px solid #C9D9C1;border-radius:16px;padding:6px 18px 18px;margin:18px 0;background:#FBFDF9}
+.evbox h3{margin:16px 0 8px}.evbox h3 small{font-size:14px;color:var(--sub);margin-left:8px}
+.tasks{list-style:none;margin:0;padding:0}.tasks li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #D9E3D6}
+.tasks input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--green)}.tasks label{flex:1;margin:0;font-weight:600;cursor:pointer}.tasks li.done label{color:var(--sub);text-decoration:line-through}
+.tasks small{color:var(--sub)}.addrow{display:flex;gap:8px;margin-top:10px}.addrow input{flex:1}
 @media(max-width:560px){.board .grid{grid-template-columns:1fr 1fr;gap:10px}.board button{min-height:104px;padding:14px 12px}.board button b{font-size:16px}.board button span{font-size:13px}}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 16px}
 .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -476,6 +483,26 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     <div class="pane card" id="t-fest">
       <h2 id="fe-h">행사 서류 만들기</h2><p class="d">회차와 날짜만 바꾸면 사업계획서와 결과보고서가 저절로 만들어집니다. 예산 합계도 자동으로 계산합니다.</p>
       <details class="how" open><summary>만드는 방법</summary><ol><li><b>어떤 서류</b>인지 고릅니다. 사업계획서나 결과보고서입니다. 청소년 페스티벌은 교육청 공문도 있습니다.</li><li>내년 것을 만들려면 <b>다음 해 서류로 바꾸기</b>를 누릅니다. 회차와 연도가 하나씩 올라갑니다.</li><li><b>회차, 행사 날짜, 시간, 장소</b>를 확인합니다.</li><li><b>예산</b> 표에서 단가와 수량을 고칩니다. 금액과 합계가 저절로 바뀝니다.</li><li>아래 <b>완성된 서류</b>를 확인하고 <b>인쇄·PDF로 저장</b>을 누릅니다. 한글에 붙이려면 <b>복사</b>를 누릅니다.</li></ol><p>적은 내용은 이 컴퓨터에만 남습니다. 홈페이지에는 올라가지 않습니다.</p></details>
+      <div class="evbox" id="fe-work">
+        <h3>작업 상황 <small id="fe-prog"></small></h3>
+        <ul class="tasks" id="fe-tasks"></ul>
+        <div class="addrow"><input type="text" id="fe-newtask" placeholder="할 일 더하기 (예: 심사위원 섭외)" aria-label="새 할 일"><button class="btn sub" type="button" id="fe-addtask" style="margin-top:0">더하기</button></div>
+        <h3 style="margin-top:22px">기관 담당자</h3>
+        <div class="tblscroll"><table class="pl-tbl" id="fe-con"><thead><tr><th>기관</th><th>담당자</th><th>전화</th><th>메일</th><th>메모</th><th></th></tr></thead><tbody></tbody></table></div>
+        <button class="btn sub" type="button" id="fe-addcon" style="margin-top:12px">+ 담당자 더하기</button>
+        <p style="margin:14px 0 0"><button class="btn" type="button" id="fe-savework" style="margin-top:0">작업 상황·담당자 저장</button></p>
+        <p class="msg" id="fe-workmsg" role="status"></p>
+        <p class="hint">임원 비밀번호로 잠가서 저장합니다. 임원으로 들어온 사람만 볼 수 있습니다.</p>
+      </div>
+      <div class="evbox">
+        <h3>지난 서류 올려서 자동으로 채우기</h3>
+        <p class="hint" style="margin-top:0">지난해 사업계획서나 결과보고서를 고르면 회차, 날짜, 장소, 예산, 일정을 찾아서 아래 칸에 넣습니다. 파일은 이 컴퓨터에서만 읽고 홈페이지에 올리지 않습니다.</p>
+        <input type="file" id="fe-up" accept=".hwp,.hwpx,.xlsx" aria-label="지난 서류 파일">
+        <p class="msg" id="fe-upmsg" role="status"></p>
+        <p style="margin:10px 0 0"><button class="btn sub" type="button" id="fe-share" style="margin-top:0">지금 내용을 모두가 쓰는 서식으로 저장</button></p>
+        <p class="msg" id="fe-sharemsg" role="status"></p>
+        <p class="hint">저장하면 다른 임원이 이 행사를 처음 열 때 이 내용이 나옵니다.</p>
+      </div>
       <label for="fe-kind">어떤 서류</label>
       <select id="fe-kind"><option value="plan">사업계획서</option><option value="letter">공문 – 교육감상 수여·후원 명칭 사용승인 요청</option><option value="report">결과보고서</option></select>
       <div class="row2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
@@ -602,7 +629,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   function lock(pw,text){var salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
     return kdf(pw,salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,te.encode(text));}).then(function(ct){return {salt:b64(salt),iv:b64(iv),ct:b64(ct)};});}
   function unlock(pw,box){return kdf(pw,unb64(box.salt)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(box.iv)},k,unb64(box.ct));}).then(function(pt){return td.decode(pt);});}
-  function makeKeyFile(tok,mpw,opw){return Promise.all([lock(mpw,tok),lock(opw,tok)]).then(function(b){return JSON.stringify({v:1,iter:ITER,m:b[0],o:b[1]});});}
+  function makeKeyFile(tok,mpw,opw){ if(!workKey) workKey=newWK(); return Promise.all([lock(mpw,tok),lock(opw,tok),lock(opw,workKey)]).then(function(b){return JSON.stringify({v:1,iter:ITER,m:b[0],o:b[1],w:b[2]});});}
 
   /* ---------- GitHub ---------- */
   function gh(method,path,body,tok){
@@ -660,7 +687,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','행사 서류','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
   function showTab(id){ if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); if(t[0]===id) $('back-where').textContent=t[1];});
     $('tabs').hidden=true; document.querySelector('#p-work .hello').hidden=true; $('backbar').hidden=false; window.scrollTo(0,0);}
-  function showHome(){ TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
+  function showHome(){ drawBadges(); TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
   var GROUPS=[['올리기','정회원·임원 모두',['post','photos','file','event']],['홈페이지 꾸미기','임원',['banner','info','pres','list']],['서류 자동으로 만들기','임원',['min-m','min-b','plan','ev-fest','ev-dongyo','ev-bomul','ev-etc','award']],['관리','임원',['roster']]];
   var VT={'min-m':{tab:'minutes',t:'월례 회의록',i:'📒',d:'달마다 여는 월례회의 기록',pre:function(){$('mi-type').value='monthly'; $('mi-type').dispatchEvent(new Event('change'));}},
     'min-b':{tab:'minutes',t:'이사회 회의록',i:'📔',d:'이사회 회의 기록',pre:function(){$('mi-type').value='board'; $('mi-type').dispatchEvent(new Event('change'));}},
@@ -678,10 +705,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       var h=el('h3',null,g[0]); h.appendChild(el('small',null,g[1])); box.appendChild(h); var grid=el('div','grid'); box.appendChild(grid);
       ids.forEach(function(id){ var v=VT[id], tab=v?v.tab:id, t=TABS.filter(function(x){return x[0]===tab;})[0], b=el('button'), title=v?v.t:(id==='plan'?'사업계획서 및 예산서':t[1]); b.type='button';
         b.id=used[tab]?'tile-'+id:'tab-'+tab; used[tab]=true; b.setAttribute('data-tile',id);
-        var ic=el('i',null,v?v.i:TILE[id][0]); ic.setAttribute('aria-hidden','true'); b.appendChild(ic); b.appendChild(el('b',null,title)); b.appendChild(el('span',null,v?v.d:TILE[id][1]));
+        var ic=el('i',null,v?v.i:TILE[id][0]); ic.setAttribute('aria-hidden','true'); b.appendChild(ic); b.appendChild(el('b',null,title)); b.appendChild(el('span',null,v?v.d:TILE[id][1])); if(/^ev-/.test(id)){var pr=el('em','prog',''); pr.setAttribute('data-prog',id.slice(3)); b.appendChild(pr);}
         b.addEventListener('click',function(){ if(v&&v.pre) v.pre(); showTab(tab); $('back-where').textContent=title; }); grid.appendChild(b); }); });
     $('po-date').value=today(); $('ev-date').value=today(); $('ph-date').value=today(); if(!$('mi-date').value){$('mi-date').value=today(); $('mi-date').dispatchEvent(new Event('change'));}
-    drawAll(); showHome();
+    drawAll(); showHome(); drawBadges();
   }
   function busy(form,on){Array.prototype.forEach.call(form.querySelectorAll('button'),function(b){b.disabled=on;});}
   function run(form,work,okText){
@@ -879,10 +906,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   },'올렸습니다. 지금부터 새 비밀번호를 씁니다. 회원들에게 새 비밀번호를 알려 주세요.');});
 
   /* ---------- 들어가기 · 처음 설정 ---------- */
-  $('f-login').addEventListener('submit',function(ev){ev.preventDefault(); var m=$('m-login'), pw=$('pw').value, f=this; busy(f,true); say(m,'확인하는 중입니다…');
+  $('f-login').addEventListener('submit',function(ev){ev.preventDefault(); var m=$('m-login'), pw=$('pw').value, f=this, K=null; busy(f,true); say(m,'확인하는 중입니다…');
     fetch('data/key.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) throw userErr('아직 처음 설정이 안 됐습니다. 대표 관리자가 아래 "처음 설정"을 먼저 해야 합니다.'); return r.json();})
-      .then(function(k){ITER=k.iter||ITER; return unlock(pw,k.o).then(function(t){role='o'; return t;},function(){return unlock(pw,k.m).then(function(t){role='m'; return t;},function(){throw userErr('비밀번호가 맞지 않습니다.');});});})
-      .then(function(t){token=t; return readJson('data/content.json');})
+      .then(function(k){K=k; ITER=k.iter||ITER; return unlock(pw,k.o).then(function(t){role='o'; return t;},function(){return unlock(pw,k.m).then(function(t){role='m'; return t;},function(){throw userErr('비밀번호가 맞지 않습니다.');});});})
+      .then(function(t){token=t; workKey=''; if(role!=='o') return;
+        return (K.w?unlock(pw,K.w).then(function(w){workKey=w;},function(){}):Promise.resolve()).then(function(){ if(workKey) return loadWork(); var nk=newWK();
+          return lock(pw,nk).then(function(box){K.w=box; return commit([{path:'data/key.json',b64:textB64(JSON.stringify(K))}],'작업 자료 열쇠 만듦');}).then(function(){workKey=nk;},function(){}); });})
+      .then(function(){return readJson('data/content.json');})
       .then(function(c){C=norm(c); $('pw').value=''; enter();},function(e){token=''; role=''; say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){busy(f,false);});
   });
 
@@ -978,6 +1008,79 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
   /* ---------- 사업계획서 만들기 ---------- */
   /* 2027년 활동계획 및 사업계획예산(안)을 바탕으로 한다. 금액 = 단가 × 횟수 (× 회원 수), 예비비 = 수입 − 지출. */
+  /* ----- 임원만 보는 작업 자료(담당자·작업 상황·함께 쓰는 서식): 임원 비밀번호로만 풀리는 열쇠로 잠가 data/work.json 에 둔다 ----- */
+  var workKey='', WORK={events:{}};
+  function newWK(){return b64(crypto.getRandomValues(new Uint8Array(32)));}
+  function wkImport(){return crypto.subtle.importKey('raw',unb64(workKey),{name:'AES-GCM'},false,['encrypt','decrypt']);}
+  function workOpen(box){return wkImport().then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(box.iv)},k,unb64(box.ct));}).then(function(pt){return JSON.parse(td.decode(pt));});}
+  function workSeal(obj){var iv=crypto.getRandomValues(new Uint8Array(12)); return wkImport().then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,te.encode(JSON.stringify(obj)));}).then(function(ct){return JSON.stringify({v:1,iv:b64(iv),ct:b64(ct)});});}
+  function loadWork(){ if(!workKey) return Promise.resolve(WORK); return readJson('data/work.json').then(workOpen).then(function(w){ if(w&&w.events) WORK=w; return WORK;},function(){return WORK;}); }
+  function saveWork(mut,msg){ if(!workKey) return Promise.reject(userErr('임원으로 다시 들어온 뒤 저장해 주세요.')); return loadWork().then(function(){mut(WORK); return workSeal(WORK);}).then(function(txt){return commit([{path:'data/work.json',b64:textB64(txt)}],msg);}); }
+  function drawBadges(){ Array.prototype.forEach.call(document.querySelectorAll('[data-prog]'),function(n){var e=WORK.events[n.getAttribute('data-prog')], t=e&&e.tasks; if(!t||!t.length){n.textContent=''; return;} var d=t.filter(function(x){return x.done;}).length; n.textContent=t.length+'개 중 '+d+'개 끝'; n.className='prog'+(d===t.length?' all':''); }); }
+
+  /* ----- 올린 서류에서 글 뽑기: 옛 한글(.hwp) · 새 한글(.hwpx) · 엑셀(.xlsx). 모두 이 컴퓨터 안에서만 읽는다 ----- */
+  function hwpText(buf){
+    var dv=new DataView(buf), u8=new Uint8Array(buf); if(dv.getUint32(0,true)!==0xE011CFD0) return Promise.reject(new Error('not hwp'));
+    var ssz=1<<dv.getUint16(30,true), msz=1<<dv.getUint16(32,true), nfat=dv.getUint32(44,true), dirstart=dv.getUint32(48,true), cutoff=dv.getUint32(56,true), minifatStart=dv.getUint32(60,true), nminifat=dv.getUint32(64,true), difatStart=dv.getUint32(68,true), ndifat=dv.getUint32(72,true), END=0xFFFFFFFC, i;
+    function off(n){return (n+1)*ssz;}
+    var difat=[]; for(i=0;i<109;i++) difat.push(dv.getUint32(76+i*4,true));
+    var s=difatStart, guard=0; while(s<END&&ndifat&&guard++<100000){ for(i=0;i<ssz/4-1;i++) difat.push(dv.getUint32(off(s)+i*4,true)); s=dv.getUint32(off(s)+ssz-4,true); }
+    var fat=[]; difat.slice(0,nfat).forEach(function(f){ if(f<END) for(var j=0;j<ssz/4;j++) fat.push(dv.getUint32(off(f)+j*4,true)); });
+    function stream(st,size){var ch=[], g=0; while(st<END&&g++<4000000){ch.push(st); st=fat[st];} var out=new Uint8Array(ch.length*ssz); ch.forEach(function(c,k){out.set(u8.subarray(off(c),Math.min(off(c)+ssz,u8.length)),k*ssz);}); return size==null?out:out.subarray(0,size);}
+    var dirb=stream(dirstart), dd=new DataView(dirb.buffer,dirb.byteOffset,dirb.byteLength), ents=[];
+    for(i=0;i+128<=dirb.length;i+=128){var nl=dd.getUint16(i+64,true), nm=''; for(var c=0;c<Math.max(nl-2,0);c+=2) nm+=String.fromCharCode(dd.getUint16(i+c,true)); ents.push({name:nm,typ:dirb[i+66],left:dd.getUint32(i+68,true),right:dd.getUint32(i+72,true),child:dd.getUint32(i+76,true),start:dd.getUint32(i+116,true),size:dd.getUint32(i+120,true)});}
+    var want={}, depth=0; (function walk(ix,prefix){ if(ix>=ents.length||ix===0xFFFFFFFF||depth>2000) return; depth++; var e=ents[ix]; walk(e.left,prefix); if(e.typ===2) want[prefix+e.name]=e; else if(e.typ===1) walk(e.child,prefix+e.name+'/'); walk(e.right,prefix); depth--; })(ents[0].child,'');
+    var mini=null, minifat=null;
+    function get(e){ if(e.size>=cutoff) return stream(e.start,e.size);
+      if(!mini){mini=stream(ents[0].start,ents[0].size); var mf=stream(minifatStart), md=new DataView(mf.buffer,mf.byteOffset,mf.byteLength); minifat=[]; for(var j=0;j+4<=mf.length;j+=4) minifat.push(md.getUint32(j,true));}
+      var out=new Uint8Array(e.size), p=0, st=e.start; while(st<END&&p<e.size){out.set(mini.subarray(st*msz,Math.min((st+1)*msz,st*msz+e.size-p)),p); p+=msz; st=minifat[st];} return out; }
+    var hdr=want.FileHeader?get(want.FileHeader):null, comp=hdr&&hdr.length>36?!!(hdr[36]&1):true;
+    var names=Object.keys(want).filter(function(k){return /^BodyText\/Section\d+$/.test(k);}).sort(function(a,b){return parseInt(a.slice(16),10)-parseInt(b.slice(16),10);});
+    function inflate(b){ if(!comp) return Promise.resolve(b); if(typeof DecompressionStream==='undefined') return Promise.reject(new Error('old browser')); function once(src){var ds=new DecompressionStream('deflate-raw'), w=ds.writable.getWriter(), r=ds.readable.getReader(), chunks=[], n=0; w.write(src).catch(function(){}); w.close().catch(function(){});
+        function pump(){return r.read().then(function(x){ if(x.done) return; chunks.push(x.value); n+=x.value.length; return pump(); });}
+        return pump().then(function(){var out=new Uint8Array(n), p=0; chunks.forEach(function(c){out.set(c,p); p+=c.length;}); return out;}); }
+      /* 한글 파일은 압축 뒤에 몇 바이트가 더 붙어 있기도 하다. 끝에서 한 바이트씩 줄여 가며 다시 푼다. */
+      function attempt(k){return once(k?b.subarray(0,b.length-k):b).catch(function(e){ if(k>=64||k>=b.length-1) throw e; return attempt(k+1); });}
+      return attempt(0); }
+    var SKIP16={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,11:1,12:1,14:1,15:1,16:1,17:1,18:1,21:1,22:1,23:1};
+    return Promise.all(names.map(function(n){return inflate(get(want[n]));})).then(function(parts){ var out=[];
+      parts.forEach(function(b){var v=new DataView(b.buffer,b.byteOffset,b.byteLength), p=0; while(p+4<=b.length){var h=v.getUint32(p,true); p+=4; var tag=h&0x3FF, size=(h>>>20)&0xFFF; if(size===0xFFF){size=v.getUint32(p,true); p+=4;}
+        if(tag===67){var t='', q=p, end=Math.min(p+size,b.length); while(q+1<end){var ch=v.getUint16(q,true); if(SKIP16[ch]){ if(ch===9) t+='\t'; q+=16; continue;} if(ch<32){ if(ch===10||ch===13) t+='\n'; q+=2; continue;} t+=String.fromCharCode(ch); q+=2;} out.push(t);} p+=size;} });
+      return out.join('\n'); });
+  }
+  function xmlDoc(t){return new DOMParser().parseFromString(t,'application/xml');}
+  function hwpxText(buf){ return JSZip.loadAsync(buf).then(function(zip){ var names=Object.keys(zip.files).filter(function(n){return /^Contents\/section\d+\.xml$/i.test(n);}).sort(); if(!names.length) throw new Error('no section');
+    return Promise.all(names.map(function(n){return zip.files[n].async('string');})).then(function(xs){ var lines=[];
+      xs.forEach(function(x){var doc=xmlDoc(x), ps=[], map=new Map(); Array.prototype.forEach.call(doc.getElementsByTagName('*'),function(n){ if(n.localName!=='t') return; var p=n.parentNode; while(p&&p.localName!=='p') p=p.parentNode; if(!p) return; if(!map.has(p)){map.set(p,''); ps.push(p);} map.set(p,map.get(p)+n.textContent); }); ps.forEach(function(p){lines.push(map.get(p));}); });
+      return lines.join('\n'); }); }); }
+  function xlsxText(buf){ return JSZip.loadAsync(buf).then(function(zip){ var sh=Object.keys(zip.files).filter(function(n){return /^xl\/worksheets\/sheet\d+\.xml$/.test(n);}).sort(), ss=zip.files['xl/sharedStrings.xml']; if(!sh.length) throw new Error('no sheet');
+    return Promise.all([ss?ss.async('string'):Promise.resolve('')].concat(sh.map(function(n){return zip.files[n].async('string');}))).then(function(xs){ var strs=[]; if(xs[0]) Array.prototype.forEach.call(xmlDoc(xs[0]).getElementsByTagName('si'),function(si){var t=''; Array.prototype.forEach.call(si.getElementsByTagName('t'),function(n){t+=n.textContent;}); strs.push(t);});
+      var lines=[]; xs.slice(1).forEach(function(x){Array.prototype.forEach.call(xmlDoc(x).getElementsByTagName('row'),function(r){var cells=[]; Array.prototype.forEach.call(r.getElementsByTagName('c'),function(c){var v=c.getElementsByTagName('v')[0], is=c.getElementsByTagName('is')[0], t=v?v.textContent:(is?is.textContent:''); if(c.getAttribute('t')==='s') t=strs[parseInt(t,10)]||''; if(String(t).trim()) cells.push(String(t).trim());}); if(cells.length) lines.push(cells.join('\t'));});});
+      return lines.join('\n'); }); }); }
+  function docText(file){ return file.arrayBuffer().then(function(buf){ var n=file.name.toLowerCase(); if(/\.hwpx$/.test(n)) return hwpxText(buf); if(/\.xlsx$/.test(n)) return xlsxText(buf); if(/\.hwp$/.test(n)) return hwpText(buf); throw userErr('한글(.hwp, .hwpx)이나 엑셀(.xlsx) 파일을 골라 주세요.'); }); }
+  /* 뽑은 글에서 회차·날짜·장소·예산·일정 등을 찾아낸다. 못 찾은 것은 건드리지 않는다. */
+  function readEventDoc(text){
+    var L=text.split('\n').map(function(x){return x.replace(/ /g,' ').trim();}).filter(Boolean), o={}, m, i;
+    var flat=function(x){return x.replace(/[\s○◇□■▣●▢◦·\-–—<>〈〉\[\]]/g,'');};
+    var HEADS=['사업개요','추진방향','사업목적','목적및','세부추진일정','추진일정','기대효과','추진내용','운영결과','행사사진','예산집행계획','단체소개서','붙임','참조'];
+    function isHead(x){var f=flat(x); if(f.length>24) return false; return HEADS.some(function(h){return f.indexOf(h)===0;})||/^\d{4}년도(행사사진|출연진)/.test(f);}
+    function section(key){ for(var a=0;a<L.length;a++){ if(flat(L[a]).indexOf(key)===0&&flat(L[a]).length<=key.length+10){ var out=[]; for(var b=a+1;b<L.length&&!isHead(L[b]);b++) out.push(L[b].replace(/^[○◇◦·\-–—\s]+/,'').trim()); return out.filter(Boolean);} } return null; }
+    o.report=/결과\s*보고/.test(L.slice(0,12).join(' '));
+    if((m=/제\s*(\d{1,3})\s*회/.exec(text))) o.round=parseInt(m[1],10);
+    var DR=/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/, cand=L.filter(function(x){return DR.test(x);}), pick=cand.filter(function(x){return /개최|일\s*시|사업일시/.test(x);})[0]||cand[0];
+    if(pick){m=DR.exec(pick); o.date=m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2); var rest=pick.slice(pick.indexOf(m[0])+m[0].length), tm=/(\d{1,2}\s*[시:]\s*[^\]\)\n]*)/.exec(rest.replace(/^\s*\([^)]*\)/,'')); if(tm) o.time=tm[1].trim(); else { var ix=L.indexOf(pick), nx=L[ix+1]||''; if((tm=/(\d{1,2}\s*시\s*[-~]\s*\d{1,2}\s*시)/.exec(nx))) o.time=tm[1]; } }
+    for(i=0;i<L.length;i++){ if(!o.place&&(m=/^[○◇\-\s]*장\s*소\s*[:：]\s*(.+)$/.exec(L[i]))) o.place=m[1].trim(); if(!o.content&&(m=/사업\s*내용\s*[:：]\s*(.+)$/.exec(L[i]))) o.content=m[1].trim(); if(!o.people&&(m=/참여\s*인원\s*[:：]\s*(.+)$/.exec(L[i]))) o.people=m[1].trim(); if(!o.target&&(m=/^[○◇\-\s]*대\s*상\s*[:：]\s*(.+)$/.exec(L[i]))) o.target=m[1].trim(); }
+    var s;
+    if(o.report){ if((s=section('운영결과'))&&s.length) o.result=s.join('\n'); if((s=section('기대효과'))&&s.length) o.effect=s.join('\n'); for(i=0;i<L.length;i++) if((m=/목\s*적\s*[:：]\s*(.+)$/.exec(L[i]))){o.purpose=m[1].trim(); break;} }
+    else { if((s=section('추진방향'))&&s.length) o.dirs=s.join('\n'); if((s=section('사업목적'))&&s.length) o.purpose=s.join(' '); if((s=section('기대효과'))&&s.length) o.peffect=s.join(' ');
+      var sc=[]; for(i=0;i+1<L.length;i++){ if(/^\d{4}\s*년\s*\d{0,2}/.test(L[i])&&L[i].length<=18&&/^[-–·]/.test(L[i+1])&&!/개최/.test(L[i+1])) sc.push(L[i].replace(/\s+/g,' ')+', '+L[i+1].replace(/^[-–·\s]+/,'')); } if(sc.length) o.sched=sc.join('\n');
+      var exp=[], g='', prev=''; for(i=0;i<L.length;i++){ var x=L[i]; if(/^[\d,]{4,}$/.test(x)){ if(prev&&!/\d/.test(prev)&&prev.length<=12) g=prev.replace(/\s+/g,''); prev=''; continue; }
+        if((m=/^(.*?)\s*([\d,]{3,})\s*원\s*[×xX＊*]\s*([\d,]+)\s*([^\s=\d]*)\s*=/.exec(x))){ var u=parseInt(m[2].replace(/,/g,''),10), c=parseInt(m[3].replace(/,/g,''),10); if(u&&c&&g&&g!=='총계') exp.push({g:g,d:m[1].replace(/\s+/g,' ').trim(),u:u,c:c,cu:m[4]||'회'}); }
+        else if(!/^\(/.test(x)) prev=x; }
+      if(exp.length){o.exp=exp; var fd=/\[\s*(보조금|자부담|회비)/.exec(text); if(fd) o.fund=fd[1];} }
+    return o;
+  }
+
   /* ----- 청소년 재능 페스티벌 서류: 사업계획서 · 공문 · 결과보고서 ----- */
   (function(){
     var EV='fest';
@@ -1004,13 +1107,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
         content:'환경의 날을 맞아 쓰지 않는 물건을 나누고 다시 쓰는 재활용 나눔장터',dirs:'',purpose:'',peffect:'',sched:'',prize:'',result:'',effect:''},
       etc:{ename:'',round:0,date:'',time:'',place:'',fund:'',target:'',exp:BLANK_EXP,content:'',dirs:'',purpose:'',peffect:'',sched:'',prize:'',result:'',effect:''}};
     function base(ev){var p=PRE[ev||EV]||PRE.etc, o={kind:'plan',pres:'',to:'전라남도교육청',cc:'민주생활교육과/민주인권팀',no:'',sent:'',payer:'광양시 · 광양교육지원청',mgr:'',mgrtel:'',prestel:'',addr:'',tel:'',fax:'',mail:'',people:'',etc:'',cue:''};
-      Object.keys(p).forEach(function(k){o[k]=k==='exp'?JSON.parse(JSON.stringify(p[k])):p[k];}); return o;}
-    var F=null;
+      Object.keys(p).forEach(function(k){o[k]=k==='exp'?JSON.parse(JSON.stringify(p[k])):p[k];});
+      var sh=WORK.events[ev||EV]&&WORK.events[ev||EV].tpl; if(sh) Object.keys(sh).forEach(function(k){ if(k!=='pres') o[k]=JSON.parse(JSON.stringify(sh[k])); });   /* 임원이 함께 쓰기로 저장한 서식이 있으면 그것이 처음 값 */
+      return o;}
+    var F=null, fromLocal=false;
     function load(ev){EV=PRE[ev]?ev:'fest'; F=null; try{F=JSON.parse(localStorage.getItem(KEYOF(EV))||'null');}catch(e){}
-      var B=base(EV); if(!F||!Array.isArray(F.exp)) F=B; else Object.keys(B).forEach(function(k){if(F[k]===undefined) F[k]=B[k];}); if(EV!=='fest'&&F.kind==='letter') F.kind='plan';}
+      var B=base(EV); fromLocal=!!(F&&Array.isArray(F.exp)); if(!fromLocal) F=B; else Object.keys(B).forEach(function(k){if(F[k]===undefined) F[k]=B[k];}); if(EV!=='fest'&&F.kind==='letter') F.kind='plan';}
     load('fest');
     var TEXT=['ename','content','dirs','peffect','purpose','target','fund','time','place','pres','sched','to','cc','no','sent','payer','mgr','mgrtel','prestel','addr','tel','fax','mail','people','prize','etc','cue','result','effect','date'];
-    function keep(){try{localStorage.setItem(KEYOF(EV),JSON.stringify(F));}catch(e){}}
+    function keep(){try{localStorage.setItem(KEYOF(EV),JSON.stringify(F)); fromLocal=true;}catch(e){}}
     function num(v){var n=parseInt(String(v).replace(/[^0-9]/g,''),10); return isFinite(n)?n:0;}
     function won(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
     function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -1111,7 +1216,39 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(name())+'</title><style>@page{size:A4;margin:18mm}body{margin:0}</style></head><body>'+$('fest-doc').innerHTML+'</body></html>'); w.document.close(); w.focus(); setTimeout(function(){w.print();},300);});
     $('fe-copy').addEventListener('click',function(){var r=document.createRange(); r.selectNodeContents($('fest-doc')); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ok=document.execCommand('copy');}catch(e){} sel.removeAllRanges();
       say($('fe-msg'),ok?'복사했습니다. 한글 문서를 열고 Ctrl + V 로 붙여 넣으세요.':'복사하지 못했습니다. 서류를 마우스로 끌어 고른 뒤 Ctrl + C 를 눌러 주세요.',ok?'ok':'bad');});
-    window.GyeduFest=function(ev){ if(ev&&ev!==EV) load(ev); if(!F.pres&&C&&C.current) F.pres=C.current.president||''; if(C&&C.info){ if(!F.addr) F.addr=C.info.address||''; if(!F.tel) F.tel=C.info.phone||''; if(!F.mail) F.mail=C.info.email||''; } form(); };
+    var DEF_TASKS={fest:['추진위원회 구성','사업계획서 작성','교육청 공문 발송(교육감상·후원 명칭)','포스터·현수막 제작','참가 신청 접수','큐시트 확정','상장·트로피 준비','행사 개최','결과보고서 제출'],
+      dongyo:['사업계획서 작성','참가 안내 공문 발송','포스터 제작','참가 신청 접수','심사위원 섭외','상장 준비','대회 개최','결과보고서 제출'],
+      bomul:['사업계획서 작성','장소 협의','포스터·현수막 제작','참가자 모집','물품 준비','행사 개최','결과보고서 제출'],etc:['계획서 작성','준비','진행','결과 보고']};
+    var W={tasks:[],contacts:[]}, dirty=false;
+    function wk(){var e=WORK.events[EV]||{}; return {tasks:JSON.parse(JSON.stringify(e.tasks||DEF_TASKS[EV].map(function(t){return {t:t,done:false};}))),contacts:JSON.parse(JSON.stringify(e.contacts||[]))};}
+    function mark(){dirty=true; say($('fe-workmsg'),'고친 내용이 있습니다. "작업 상황·담당자 저장"을 눌러야 다른 임원에게도 보입니다.');}
+    function drawWork(){
+      var ul=$('fe-tasks'); ul.textContent=''; var done=0;
+      W.tasks.forEach(function(t,i){ if(t.done) done++; var li=el('li',t.done?'done':''), cb=el('input'), lb=el('label',null,t.t); cb.type='checkbox'; cb.checked=!!t.done; cb.id='fe-t'+i; lb.htmlFor=cb.id;
+        cb.addEventListener('change',function(){t.done=cb.checked; t.d=cb.checked?today():''; mark(); drawWork();}); li.appendChild(cb); li.appendChild(lb); if(t.done&&t.d) li.appendChild(el('small',null,t.d.slice(5).replace('-','.')+' 끝'));
+        var x=el('button','btn del','지우기'); x.type='button'; x.setAttribute('aria-label','"'+t.t+'" 지우기'); x.addEventListener('click',function(){W.tasks.splice(i,1); mark(); drawWork();}); li.appendChild(x); ul.appendChild(li); });
+      $('fe-prog').textContent=W.tasks.length?W.tasks.length+'개 중 '+done+'개 끝':'';
+      var tb=document.querySelector('#fe-con tbody'); tb.textContent='';
+      W.contacts.forEach(function(c,i){var tr=el('tr'); [['org','기관','130px'],['name','담당자','100px'],['tel','전화','130px'],['mail','메일','190px'],['note','메모','']].forEach(function(k){var td=el('td'), inp=el('input'); inp.type=k[0]==='mail'?'email':'text'; inp.value=c[k[0]]||''; inp.setAttribute('aria-label',(i+1)+'번째 담당자 '+k[1]); if(k[2]) inp.style.width=k[2]; inp.addEventListener('input',function(){c[k[0]]=inp.value; mark();}); td.appendChild(inp); tr.appendChild(td);});
+        var td=el('td'), b=el('button','btn del','지우기'); b.type='button'; b.setAttribute('aria-label',(i+1)+'번째 담당자 지우기'); b.addEventListener('click',function(){W.contacts.splice(i,1); mark(); drawWork();}); td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);});
+      if(!W.contacts.length){var tr=el('tr'), td=el('td',null,'아직 없습니다. "+ 담당자 더하기"를 눌러 넣어 주세요.'); td.colSpan=6; td.style.color='#667'; tr.appendChild(td); tb.appendChild(tr);}
+    }
+    $('fe-addtask').addEventListener('click',function(){var t=$('fe-newtask').value.trim(); if(!t) return; W.tasks.push({t:t,done:false}); $('fe-newtask').value=''; mark(); drawWork();});
+    $('fe-newtask').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); $('fe-addtask').click();}});
+    $('fe-addcon').addEventListener('click',function(){W.contacts.push({org:'',name:'',tel:'',mail:'',note:''}); mark(); drawWork();});
+    $('fe-savework').addEventListener('click',function(){var b=this, m=$('fe-workmsg'), ev=EV, snap=JSON.parse(JSON.stringify(W)); snap.contacts=snap.contacts.filter(function(c){return (c.org||c.name||c.tel||c.mail||c.note||'').trim();}); b.disabled=true; say(m,'저장하는 중입니다…');
+      saveWork(function(w){w.events[ev]=w.events[ev]||{}; w.events[ev].tasks=snap.tasks; w.events[ev].contacts=snap.contacts;},'작업 상황 저장').then(function(){dirty=false; say(m,'저장했습니다. 다른 임원에게도 보입니다.','ok'); if(ev===EV){W=wk(); drawWork();}},function(e){say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){b.disabled=false;});});
+    $('fe-share').addEventListener('click',function(){var b=this, m=$('fe-sharemsg'), ev=EV, tpl=JSON.parse(JSON.stringify(F)); delete tpl.pres; if(!window.confirm('지금 적힌 내용을 "'+(F.ename||'이 행사')+'"의 함께 쓰는 서식으로 저장할까요?\n다른 임원이 이 행사를 처음 열 때 이 내용이 나옵니다.')) return; b.disabled=true; say(m,'저장하는 중입니다…');
+      saveWork(function(w){w.events[ev]=w.events[ev]||{}; w.events[ev].tpl=tpl;},'행사 서식 저장').then(function(){say(m,'저장했습니다.','ok');},function(e){say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){b.disabled=false;});});
+    $('fe-up').addEventListener('change',function(){var f=this.files[0], m=$('fe-upmsg'), inp=this; if(!f) return; if(f.size>200*1024*1024){say(m,'파일이 너무 큽니다(200MB까지).','bad'); return;} say(m,'읽는 중입니다…');
+      docText(f).then(function(text){ var o=readEventDoc(text), got=[];
+        if(o.report!==(F.kind==='report')&&F.kind!=='letter'){F.kind=o.report?'report':'plan';}
+        [['round','회차'],['date','날짜'],['time','시간'],['place','장소'],['content','사업 내용'],['target','대상'],['dirs','추진 방향'],['purpose','목적'],['peffect','기대 효과'],['sched','추진 일정'],['people','참여 인원'],['result','운영 결과'],['effect','기대 효과'],['fund','예산 출처']].forEach(function(k){ if(o[k[0]]!==undefined&&o[k[0]]!==''){F[k[0]]=o[k[0]]; if(got.indexOf(k[1])<0) got.push(k[1]);} });
+        if(o.exp){F.exp=o.exp; got.push('예산 '+o.exp.length+'줄');}
+        if(!got.length){say(m,'이 파일에서 찾은 내용이 없습니다. 글이 그림으로 들어간 서류일 수 있습니다. 아래 칸에 직접 적어 주세요.','bad'); return;}
+        form(); say(m,(o.report?'결과보고서':'사업계획서')+'로 읽었습니다. 찾은 것: '+got.join(', ')+'. 아래 칸과 완성된 서류를 꼭 확인해 주세요. 올해 것으로 만들려면 "다음 해 서류로 바꾸기"를 누릅니다.','ok');
+      },function(e){say(m,e&&e.user?e.message:'이 파일을 읽지 못했습니다. 한글에서 "다른 이름으로 저장 → 한글 표준 문서(.hwpx)"로 바꿔서 다시 골라 주세요.','bad');}).then(function(){inp.value='';});});
+    window.GyeduFest=function(ev){ if(ev&&(ev!==EV||!fromLocal)){ if(ev!==EV) dirty=false; load(ev);} if(!dirty){W=wk(); say($('fe-workmsg'),'');} drawWork(); $('fe-work').hidden=role!=='o'; if(!F.pres&&C&&C.current) F.pres=C.current.president||''; if(C&&C.info){ if(!F.addr) F.addr=C.info.address||''; if(!F.tel) F.tel=C.info.phone||''; if(!F.mail) F.mail=C.info.email||''; } form(); };
   })();
 
   (function(){
