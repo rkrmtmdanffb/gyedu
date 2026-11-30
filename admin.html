@@ -74,6 +74,22 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
 .scon .smail{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.scon .smail select{width:auto;min-width:150px}.scon .smail a.btn{margin-top:0;text-decoration:none}
 .slog p{margin:8px 0 0;font-size:14.5px;color:#2F3E33}.slog i{font-style:normal;font-weight:700;color:#8A5A00;background:#FFF1CC;border-radius:6px;padding:2px 8px}.slog i.ok{color:#0B4F26;background:#DDF0D3}.slog .btn{margin:0 0 0 8px;min-height:34px;padding:0 12px;font-size:13.5px}
 #fe-final:disabled{opacity:.4;cursor:not-allowed}
+body.wide .wrap{max-width:1560px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+.s-right{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;background:#F6F9F3;border:1px solid #D5E2CE;border-radius:16px;padding:4px 16px 16px}
+.s-right>h3:first-child{margin-top:12px}.s-lab{display:none;font-size:13px;font-weight:800;color:#fff;background:var(--green);border-radius:999px;padding:3px 12px;margin:0 0 6px}
+body.wide .s-lab{display:inline-block}.s-right .s-lab{background:#8A5A00;margin-top:10px}
+@media(max-width:1100px){.split{grid-template-columns:1fr}.s-right{position:static;max-height:none}body.wide .s-lab{display:none}}
+details.fold{border:1px solid #C9D9C1;border-radius:14px;margin:10px 0;background:#fff}
+details.fold>summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px;border-radius:14px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"펼치기 ▾";margin-left:auto;font-size:14px;font-weight:700;color:var(--green);background:#EEF6E6;border-radius:999px;padding:4px 12px;white-space:nowrap}
+details.fold[open]>summary::after{content:"숨기기 ▴";color:#5C675E;background:#EEF1EC}
+details.fold[open]>summary{border-bottom:1px solid #E3EADF;border-radius:14px 14px 0 0;background:#F6F9F3}
+details.fold>summary small{font-size:14px;font-weight:700;color:var(--sub)}
+details.fold>.fbody{padding:4px 16px 16px}details.fold>.fbody>h3:first-child{display:none}
+details.fold .evbox{border:0;padding:0;margin:0;background:none}
+.foldbar{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 0}.foldbar button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #B9CDB0;background:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
 @media(max-width:700px){.steps{grid-template-columns:1fr 1fr}.scon .sin{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.board .grid{grid-template-columns:1fr 1fr;gap:10px}.board button{min-height:104px;padding:14px 12px}.board button b{font-size:16px}.board button span{font-size:13px}}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 16px}
@@ -210,6 +226,8 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
         <li>홈페이지(<b>광양교육사랑.kr</b>)에서 <b>관리 페이지</b> 버튼을 누릅니다. 홈 화면 가운데와 맨 아래에 있습니다.</li>
         <li>임원 비밀번호를 넣고 <b>들어가기</b>를 누릅니다. 임원(관리자)만 들어올 수 있습니다.</li>
         <li><b>처음 화면</b>에 할 일이 네 묶음으로 나옵니다. 올리기, 홈페이지 꾸미기, 서류 자동으로 만들기, 관리입니다. 하고 싶은 일을 누릅니다.</li>
+        <li>내용이 많은 화면은 <b>묶음</b>으로 나뉘어 있습니다. 묶음 제목 오른쪽의 <b>펼치기 / 숨기기</b>를 눌러 필요한 것만 봅니다. <b>전체 펼치기</b>, <b>전체 숨기기</b> 단추도 있습니다.</li>
+        <li>서류를 만드는 화면은 <b>왼쪽에 쓰는 칸</b>, <b>오른쪽에 완성된 서류</b>가 나옵니다. 왼쪽에 쓰면 오른쪽이 바로 바뀝니다. 화면이 좁거나 휴대폰이면 위아래로 나옵니다.</li>
         <li>일을 마치면 왼쪽 위 <b>← 처음 화면으로</b>를 눌러 돌아옵니다.</li>
         <li>다 했으면 오른쪽 위 <b>나가기</b>를 누릅니다. 같이 쓰는 컴퓨터에서는 꼭 눌러 주세요.</li>
       </ol>
@@ -705,8 +723,8 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
   /* ---------- 화면 ---------- */
   var TABS=[['post','소식·사진 올리기','o'],['photos','사진 여러 장','o'],['file','자료 올리기','o'],['event','일정 넣기','o'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','행사 서류','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
   function showTab(id){ if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); if(t[0]===id) $('back-where').textContent=t[1];});
-    $('tabs').hidden=true; document.querySelector('#p-work .hello').hidden=true; $('backbar').hidden=false; window.scrollTo(0,0);}
-  function showHome(){ drawBadges(); TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
+    $('tabs').hidden=true; document.querySelector('#p-work .hello').hidden=true; $('backbar').hidden=false; document.body.classList.toggle('wide',!!$('t-'+id).querySelector('.split')); window.scrollTo(0,0);}
+  function showHome(){ document.body.classList.remove('wide'); drawBadges(); TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
   var GROUPS=[['올리기','임원',['post','photos','file','event']],['홈페이지 꾸미기','임원',['banner','info','pres','list']],['서류 자동으로 만들기','임원',['min-m','min-b','plan','ev-fest','ev-dongyo','ev-bomul','ev-etc','award']],['관리','임원',['roster']]];
   var VT={'min-m':{tab:'minutes',t:'월례 회의록',i:'📒',d:'달마다 여는 월례회의 기록',pre:function(){$('mi-type').value='monthly'; $('mi-type').dispatchEvent(new Event('change'));}},
     'min-b':{tab:'minutes',t:'이사회 회의록',i:'📔',d:'이사회 회의 기록',pre:function(){$('mi-type').value='board'; $('mi-type').dispatchEvent(new Event('change'));}},
@@ -890,6 +908,35 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
       c.current.officers=officers; c.past=past; if(u) c.current.photo=u.path; return (u&&mine(old))?[{path:old,del:true}]:[];},'회장단 바꿈',u?[u]:[]);}).then(function(){$('pr-photo').value='';});
   },'저장했습니다. 1~2분 뒤 홈페이지에 나옵니다.');});
   /* 비밀번호만 바꾸기: 자물쇠 속 열쇠를 예전 비밀번호로 꺼내 새 비밀번호로 다시 잠근다. 명부와 자료 파일은 건드리지 않는다. */
+  /* ----- 긴 화면 정리: 묶음마다 펼치기·숨기기, 쓰는 칸은 왼쪽·완성된 서류는 오른쪽 ----- */
+  (function(){
+    var mem={}; try{mem=JSON.parse(localStorage.getItem('gyedu-fold')||'{}')||{};}catch(e){}
+    function fold(nodes,title,key,open,extra){ if(!nodes.length) return null; var d=el('details','fold'), sm=el('summary',null,title), body=el('div','fbody'); if(extra) sm.appendChild(extra);
+      nodes[0].parentNode.insertBefore(d,nodes[0]); d.appendChild(sm); d.appendChild(body); nodes.forEach(function(n){body.appendChild(n);});
+      d.open=(key in mem)?!!mem[key]:!!open; d.addEventListener('toggle',function(){mem[key]=d.open; try{localStorage.setItem('gyedu-fold',JSON.stringify(mem));}catch(e){}}); return d; }
+    function bar(box){ var fs=Array.prototype.filter.call(box.children,function(n){return n.tagName==='DETAILS'&&n.classList.contains('fold');}); if(fs.length<2) return; var b=el('div','foldbar'), a=el('button',null,'전체 펼치기'), c=el('button',null,'전체 숨기기'); a.type=c.type='button';
+      a.addEventListener('click',function(){fs.forEach(function(f){f.open=true;});}); c.addEventListener('click',function(){fs.forEach(function(f){f.open=false;});}); b.appendChild(a); b.appendChild(c); box.insertBefore(b,fs[0]); }
+    function split(box,start){ var all=Array.prototype.slice.call(box.children), i=all.indexOf(start), head=0; if(i<0) return null;
+      while(head<i&&(all[head].tagName==='H2'||all[head].classList.contains('d')||all[head].classList.contains('how')||all[head].classList.contains('howbtn'))) head++;
+      var sp=el('div','split'), L=el('div','s-left'), R=el('div','s-right'); box.insertBefore(sp,all[head]); sp.appendChild(L); sp.appendChild(R);
+      L.appendChild(el('span','s-lab','✏️ 여기에 씁니다')); all.slice(head,i).forEach(function(n){L.appendChild(n);}); R.appendChild(el('span','s-lab','📄 완성된 모습')); all.slice(i).forEach(function(n){R.appendChild(n);}); return L; }
+    /* h3 제목마다 한 묶음으로 */
+    function byH3(box,pre,firstTitle){ var kids=Array.prototype.filter.call(box.children,function(n){return !(n.tagName==='H2'||n.classList.contains('d')||n.classList.contains('how')||n.classList.contains('howbtn')||n.classList.contains('s-lab'));}), groups=[], cur=null;
+      kids.forEach(function(n){ if(n.tagName==='H3'){cur={t:n.textContent.replace(/\s*\(.*\)\s*$/,'').trim(),nodes:[n]}; groups.push(cur);} else { if(!cur){var ih=n.querySelector&&n.querySelector('h3'); cur={t:(ih&&ih.textContent.trim())||firstTitle||'기본 내용',nodes:[]}; groups.push(cur);} cur.nodes.push(n);} });
+      if(groups.length<2) return; groups.forEach(function(g,k){fold(g.nodes,g.t,pre+k,k===0);}); bar(box); }
+    /* 행사 서류 */
+    var L=split($('t-fest'),$('fe-msg').previousElementSibling);
+    if(L){ var w=$('fe-work'), h=w.querySelector('h3'), pr=$('fe-prog'); h.parentNode.removeChild(h); fold([w],'작업 상황 · 기관 담당자 ','fe-work',true,pr);
+      var up=$('fe-up').closest('.evbox'), uh=up.querySelector('h3'), ut=uh.textContent; uh.parentNode.removeChild(uh); fold([up],ut,'fe-up',false);
+      var basic=[], n=document.querySelector('label[for=fe-kind]'); while(n&&!(n.getAttribute&&n.hasAttribute('data-fe'))){basic.push(n); n=n.nextElementSibling;} fold(basic,'서류 고르기 · 기본 내용','fe-basic',true);
+      Array.prototype.slice.call(L.querySelectorAll(':scope > [data-fe]')).forEach(function(dv,k){var hh=dv.querySelector(':scope > h3'), t=hh?hh.textContent.replace(/\s*\(.*\)\s*$/,'').trim():'목적 · 대상 · 예산 출처'; if(hh) dv.removeChild(hh);
+        var d=fold([dv],t,'fe-sec'+k,k===0); d.setAttribute('data-fe',dv.getAttribute('data-fe')); dv.removeAttribute('data-fe'); });
+      bar(L); }
+    var P=split($('t-plan'),$('pl-msg').previousElementSibling); if(P) byH3(P,'pl-','연도 · 회원 수 · 회비');
+    var aw=$('aw-count').parentNode; split($('t-award'),aw);
+    var mf=$('f-min'), md=$('mi-doc').parentNode.previousElementSibling; if(md&&md.tagName==='H3') split(mf,md);
+    byH3($('t-info'),'in-','기본 정보'); byH3($('t-roster'),'ro-');
+  })();
   /* 놓치기 쉬운 안내를 눈에 띄게: 제목 옆 괄호 글은 노란 딱지로, 조심할 안내는 노란 상자로 */
   Array.prototype.forEach.call(document.querySelectorAll('label'),function(l){ if(l.children.length) return; var m=/^(.*?)\s*\((.+)\)\s*$/.exec(l.textContent); if(!m||m[2].length<=5) return; l.textContent=m[1]+' '; l.appendChild(el('span','note',m[2])); });
   Array.prototype.forEach.call(document.querySelectorAll('.hint'),function(h){ if(/꼭|반드시|마세요|빼 주세요|지워|바뀝니다|없어집니다|되돌릴 수 없|못 엽니다|잊으면|넘으면|까지만/.test(h.textContent)) h.classList.add('warn'); });
@@ -1391,6 +1438,7 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
     if(gSpot){gSpot.classList.remove('spot'); gSpot=null;} $('g-hand').hidden=true;
     var ch=gList[gChap], sel=(SPOT[ch[0]]||[])[gStep]; if(!sel||!role||$('p-work').hidden) return;
     var n=sel.charAt(0)==='#'?document.querySelector(sel):$(sel); if(!n||!n.offsetParent) return;
+    for(var fp=n.parentNode;fp&&fp.nodeType===1;fp=fp.parentNode) if(fp.tagName==='DETAILS'&&fp.classList.contains('fold')) fp.open=true;
     gSpot=n; n.classList.add('spot'); n.scrollIntoView({block:'center',behavior:'smooth'}); gHand();
   }
   function gHand(){ if(!gSpot||$('guide').hidden) return; var r=gSpot.getBoundingClientRect(), h=$('g-hand'); if(r.bottom<0||r.top>innerHeight){h.hidden=true; return;}
