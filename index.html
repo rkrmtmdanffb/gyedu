@@ -403,6 +403,27 @@ footer .ph{color:#5A3B00}
 
 /* 만든 사람 표시: 맨 아래 가운데에 아주 작고 흐리게(오른쪽 구석은 문의 단추가 가린다) */
 .ft-made{margin:0;padding:0 16px 10px;text-align:center;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.3)}
+
+/* 사진첩 */
+.al-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.al-grid button{position:relative;aspect-ratio:4/3;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#0d1b2a;color:#fff;font:inherit}
+.al-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.al-grid button:hover img{transform:scale(1.05)}
+.al-grid span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-size:14px;font-weight:700;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.72));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip small{font-weight:500;opacity:.75;margin-left:4px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1100px,92vw);text-align:center;color:#fff}
+.lb img{max-width:100%;max-height:80vh;border-radius:8px;display:block;margin:0 auto}
+.lb figcaption{margin-top:12px;font-size:16px}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;font-family:inherit;line-height:1}
+.lb-x{top:14px;right:14px;width:48px;height:48px;border-radius:50%;font-size:28px}
+.lb-n{top:50%;transform:translateY(-50%);width:54px;height:76px;font-size:44px;border-radius:10px}
+.lb-n.p{left:10px}.lb-n.n{right:10px}
+@media (max-width:760px){.al-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lb-n{width:42px;height:60px;font-size:34px}}
+.bg6 .al-grid button{--ink:#fff}
+
+@media (max-width:1340px){nav.main{flex-wrap:nowrap}nav.main a{font-size:15px!important;padding-left:9px!important;padding-right:9px!important;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -410,7 +431,7 @@ footer .ph{color:#5A3B00}
 <header><div class="wrap">
   <a class="logo" href="#home"><img src="img/logo.png" alt="광양교육사랑"></a>
   <nav class="main" aria-label="주 메뉴">
-    <a href="#about">소개</a><a href="#presidents">역대 회장단</a><a href="#news">소식</a><a href="#programs">주요 사업</a><a href="#schedule">행사 일정</a><a href="#library">자료실</a><a href="#forms">행사 서류</a><a href="#members">회원 명부</a><a href="#join">참여·후원</a><a class="cta-top" href="#join">회원가입</a>
+    <a href="#about">소개</a><a href="#presidents">역대 회장단</a><a href="#news">소식</a><a href="#gallery">사진첩</a><a href="#programs">주요 사업</a><a href="#schedule">행사 일정</a><a href="#library">자료실</a><a href="#forms">행사 서류</a><a href="#members">회원 명부</a><a href="#join">참여·후원</a><a class="cta-top" href="#join">회원가입</a>
   </nav>
 </div></header>
 <div class="xmas-lights" id="xmas-lights" aria-hidden="true"></div>
@@ -573,6 +594,23 @@ footer .ph{color:#5A3B00}
   </div></section>
 </div>
 
+<!-- 사진첩: 행사(챕터)별로 사진을 모아 본다 -->
+<div class="view" id="v-gallery">
+  <div class="pagehead"><div><h1>사진첩</h1><p>행사별로 모아 둔 광양교육사랑의 사진입니다.</p></div></div>
+  <section class="block"><div class="wrap">
+    <div class="chips" id="al-chips" style="margin-bottom:24px"></div>
+    <div class="al-grid" id="al-grid"></div>
+    <p id="al-none" style="display:none;color:var(--sub)">아직 올라온 사진이 없습니다. "글·사진 올리기"에서 사진을 올려 주세요.</p>
+  </div></section>
+</div>
+<!-- 사진 크게 보기 -->
+<div class="lb" id="lb" hidden role="dialog" aria-label="사진 크게 보기">
+  <button type="button" class="lb-x" id="lb-x" aria-label="닫기">×</button>
+  <button type="button" class="lb-n p" id="lb-prev" aria-label="이전 사진">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button type="button" class="lb-n n" id="lb-next" aria-label="다음 사진">›</button>
+</div>
+
 <!-- 주요 사업 -->
 <div class="view" id="v-programs">
   <div class="pagehead"><div><h1>주요 사업</h1><p>광양교육사랑이 해 온 일들입니다.</p></div></div>
@@ -613,6 +651,7 @@ footer .ph{color:#5A3B00}
   <div class="pagehead"><div><h1>자료실</h1><p>행사 자료, 영상·음원, 사진, 서식을 모았습니다.</p></div></div>
   <section class="block"><div class="wrap">
     <div class="chips" id="lib-chips"></div>
+    <div class="chips" id="lib-albums" style="margin-top:10px"></div>
     <div class="files" id="lib-list"></div>
     <div class="player" id="lib-player" aria-live="polite"></div>
     <h2 class="t" style="margin-top:48px">임원 전용 자료</h2>
@@ -744,10 +783,13 @@ footer .ph{color:#5A3B00}
 <script src="secure.js"></script>
 <script>
 (function(){
-  var VIEWS=['home','about','presidents','news','news-ceremony','post','programs','schedule','library','forms','members','manage','join'];
+  var VIEWS=['home','about','presidents','news','news-ceremony','post','gallery','programs','schedule','library','forms','members','manage','join'];
+  var albumPick='';
   function show(){
     var h=(location.hash||'#home').slice(1), postId='';
     if(/^post-/.test(h)){postId=h.slice(5); h='post';}
+    if(/^gallery-/.test(h)){albumPick=decodeURIComponent(h.slice(8)); h='gallery';} else if(h==='gallery') albumPick='';
+    if(h==='gallery'&&window.GyeduAlbum) window.GyeduAlbum();
     if(VIEWS.indexOf(h)<0) h='home';
     if(h==='post'&&window.GyeduPost) window.GyeduPost(postId);
     VIEWS.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h);});
@@ -863,6 +905,8 @@ footer .ph{color:#5A3B00}
       {k:'사진',t:'이·취임식 초대장 (움직이는 이미지)',e:'GIF',d:'2024.12.27',link:'img/invite.gif'},
       {k:'서식',t:'입회원서(회원 가입 신청서) 양식',e:'HWP',d:''}
     ],
+    albums:[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}],
+    photos:[],
     banners:{members:[{img:'',name:'',link:''},{img:'',name:'',link:''},{img:'',name:'',link:''},{img:'',name:'',link:''}],ad:{img:'',name:'',link:''}}
   };
   function el(tag,cls,txt){var n=document.createElement(tag); if(cls) n.className=cls; if(txt!=null) n.textContent=txt; return n;}
@@ -952,6 +996,8 @@ footer .ph{color:#5A3B00}
   }
 
   /* 자료실 */
+  var curAlbum='';
+  function albumName(id){var n=''; C.albums.forEach(function(a){if(a.id===id) n=a.name;}); return n;}
   var cur='전체', chips=byId('lib-chips'), list=byId('lib-list'), player=byId('lib-player');
   function drawLib(){
     chips.textContent='';
@@ -960,9 +1006,11 @@ footer .ph{color:#5A3B00}
       b.addEventListener('click',function(){cur=c; drawLib();}); chips.appendChild(b);
     });
     list.textContent='';
-    C.files.filter(function(f){return cur==='전체'||f.k===cur;}).forEach(function(f){
+    var ab=byId('lib-albums'), used=C.albums.filter(function(a){return C.files.some(function(f){return f.album===a.id;});}); ab.textContent='';
+    if(used.length){[{id:'',name:'모든 행사'}].concat(used).forEach(function(a){var b=el('button','chip',a.name); b.type='button'; b.setAttribute('aria-pressed',a.id===curAlbum?'true':'false'); b.addEventListener('click',function(){curAlbum=a.id; drawLib();}); ab.appendChild(b);});} else curAlbum='';
+    C.files.filter(function(f){return (cur==='전체'||f.k===cur)&&(!curAlbum||f.album===curAlbum);}).forEach(function(f){
       var row=el('div','file'); row.appendChild(el('span','pill',f.k));
-      var m=el('span','meta'); m.appendChild(el('b',null,f.t)); m.appendChild(el('small',null,[f.e,f.d].filter(Boolean).join(' · '))); row.appendChild(m);
+      var m=el('span','meta'); m.appendChild(el('b',null,f.t)); m.appendChild(el('small',null,[albumName(f.album),f.e,f.d].filter(Boolean).join(' · '))); row.appendChild(m);
       if(f.link){var a=el('a','act','열기'); a.href=f.link; a.target='_blank'; a.rel='noopener'; row.appendChild(a);}
       else if(f.video||f.audio||f.yt){var b=el('button','act','재생'); b.type='button'; b.addEventListener('click',function(){play(f);}); row.appendChild(b);}
       else row.appendChild(el('span','none','파일 준비 중'));
@@ -1033,7 +1081,9 @@ footer .ph{color:#5A3B00}
   }
   function drawGallery(){
     var tr=byId('gal-track'), dots=byId('gal-dots'); tr.textContent=''; dots.textContent='';
-    var items=sortedNews().filter(function(n){return n.img;}).slice(0,12).map(function(n){return {img:n.img,cap:n.title,href:postHref(n),alt:n.title+' 사진'};});
+    var items=sortedNews().filter(function(n){return n.img;}).slice(0,12).map(function(n){return {img:n.img,cap:n.title,href:postHref(n),alt:n.title+' 사진',d:n.date};});
+    C.photos.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,12).forEach(function(p){items.push({img:p.img,cap:p.cap||albumName(p.album),href:'#gallery-'+encodeURIComponent(p.album||''),alt:(p.cap||albumName(p.album)||'행사')+' 사진',d:p.date});});
+    items.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0;}); items=items.slice(0,16);
     if(document.body.classList.contains('xmas')) XMAS_PHOTOS.forEach(function(x){items.push({img:x[0],cap:'',href:'',alt:x[1]});});
     items.forEach(function(x){
       var a=el(x.href?'a':'div','gal-item'); if(x.href) a.href=x.href;
@@ -1061,6 +1111,30 @@ footer .ph{color:#5A3B00}
   })();
 
 
+
+
+  /* ----- 사진첩: 행사(챕터)별 사진 ----- */
+  var lbList=[], lbPos=0;
+  function lbShow(i){lbPos=(i+lbList.length)%lbList.length; var p=lbList[lbPos]; byId('lb-img').src=p.img; byId('lb-img').alt=(p.cap||albumName(p.album)||'행사')+' 사진'; byId('lb-cap').textContent=[albumName(p.album),p.cap,dot(p.date)].filter(Boolean).join(' · ');}
+  window.GyeduAlbum=function(){
+    var chips=byId('al-chips'), grid=byId('al-grid'); chips.textContent=''; grid.textContent='';
+    var all=C.photos.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});
+    if(albumPick&&!C.albums.some(function(a){return a.id===albumPick;})) albumPick='';
+    [{id:'',name:'전체'}].concat(C.albums).forEach(function(a){
+      var n=a.id?all.filter(function(p){return p.album===a.id;}).length:all.length; if(a.id&&!n) return;
+      var b=el('button','chip',a.name); b.type='button'; b.appendChild(el('small',null,String(n))); b.setAttribute('aria-pressed',a.id===albumPick?'true':'false');
+      b.addEventListener('click',function(){location.hash=a.id?'#gallery-'+encodeURIComponent(a.id):'#gallery';}); chips.appendChild(b);
+    });
+    lbList=all.filter(function(p){return !albumPick||p.album===albumPick;});
+    byId('al-none').style.display=lbList.length?'none':'block';
+    lbList.forEach(function(p,i){var b=el('button'); b.type='button'; var im=el('img'); im.src=p.img; im.alt=(p.cap||albumName(p.album)||'행사')+' 사진'; im.loading='lazy'; b.appendChild(im);
+      var cap=p.cap||(albumPick?'':albumName(p.album)); if(cap) b.appendChild(el('span',null,cap)); b.addEventListener('click',function(){byId('lb').hidden=false; lbShow(i);}); grid.appendChild(b);});
+  };
+  (function(){var lb=byId('lb'); function close(){lb.hidden=true; byId('lb-img').removeAttribute('src');}
+    byId('lb-x').addEventListener('click',close); lb.addEventListener('click',function(e){if(e.target===lb) close();});
+    byId('lb-prev').addEventListener('click',function(){lbShow(lbPos-1);}); byId('lb-next').addEventListener('click',function(){lbShow(lbPos+1);});
+    document.addEventListener('keydown',function(e){if(lb.hidden) return; if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') lbShow(lbPos-1); else if(e.key==='ArrowRight') lbShow(lbPos+1);});
+  })();
 
   /* ----- 문의 도우미: 낱말을 찾아 홈페이지에 적힌 내용으로 답한다(사람·AI가 답하는 것이 아님). ----- */
   (function(){
@@ -1135,7 +1209,7 @@ footer .ph{color:#5A3B00}
     ['mouseenter','focusin'].forEach(function(e){h.addEventListener(e,function(){h2Hold=true;});}); ['mouseleave','focusout'].forEach(function(e){h.addEventListener(e,function(){h2Hold=false;});});
   })();
 
-  function drawAll(){drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs();}
+  function drawAll(){drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs(); if(byId('v-gallery').classList.contains('on')) window.GyeduAlbum();}
   drawAll();
   /* 스크롤 효과: 각 구역의 덩어리가 화면에 들어오면 한 번 떠오른다. */
   (function(){
@@ -1148,7 +1222,7 @@ footer .ph{color:#5A3B00}
   fetch('data/content.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||typeof d!=='object') return;
     ['info','current','banners'].forEach(function(k){if(d[k]&&typeof d[k]==='object'){for(var p in d[k]) C[k][p]=d[k][p];}});
-    ['past','news','events','files'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];});
+    ['past','news','events','files','albums','photos'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];});
     drawAll();
   }).catch(function(){});
 })();

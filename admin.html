@@ -262,13 +262,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       </form>
     </div>
 
+
+    <div class="pane card" id="t-photos">
+      <h2>사진 여러 장 올리기</h2><p class="d">행사 사진을 한꺼번에 올립니다. 고른 행사의 사진첩에 들어가고, 홈 화면 갤러리에도 나옵니다.</p>
+      <details class="how" open><summary>올리는 방법</summary><ol><li><b>어느 행사</b>의 사진인지 고릅니다. 목록에 없으면 "＋ 새 행사 만들기"를 골라 이름을 씁니다.</li><li><b>찍은 날</b>을 고릅니다.</li><li><b>사진</b>을 고릅니다. Ctrl 키를 누른 채로 누르면 여러 장을 한꺼번에 고를 수 있습니다. 한 번에 30장까지입니다.</li><li><b>사진 설명</b>은 안 써도 됩니다. 쓰면 사진 아래에 나옵니다.</li><li>초록색 <b>올리기</b>를 누르고 "올렸습니다"가 나올 때까지 기다립니다. 사진이 많으면 1~2분 걸립니다.</li></ol><p>아이 얼굴이 크게 나온 사진은 보호자께 먼저 여쭤봐 주세요. 잘 나온 사진만 골라 올리면 사진첩이 더 보기 좋습니다.</p></details>
+      <form id="f-photos">
+        <div class="row2">
+          <div><label for="ph-album">어느 행사</label><select id="ph-album" data-albums></select></div>
+          <div><label for="ph-date">찍은 날</label><input type="date" id="ph-date" required></div>
+        </div>
+        <div data-newalbum="ph-album" hidden><label for="ph-album-new">새 행사 이름</label><input type="text" id="ph-album-new" maxlength="40" placeholder="예: 2026 송년의 밤"></div>
+        <label for="ph-files">사진 (여러 장, 30장까지)</label><input type="file" id="ph-files" accept="image/*" multiple required>
+        <p class="hint" id="ph-count">아직 고른 사진이 없습니다.</p>
+        <label for="ph-cap">사진 설명 (안 써도 됩니다)</label><input type="text" id="ph-cap" maxlength="60" placeholder="예: 초등부 합창 무대">
+        <button class="btn" type="submit">올리기</button><p class="msg" role="status"></p>
+      </form>
+    </div>
+
     <div class="pane card" id="t-file">
       <h2>자료 올리기</h2><p class="d">문서, 사진, 짧은 영상·음원을 자료실에 올립니다.</p>
-      <details class="how" open><summary>올리는 방법</summary><ol><li><b>분류</b>를 고릅니다. 계획서·리플릿은 "행사자료", 신청서 같은 빈 양식은 "서식"입니다.</li><li><b>제목</b>을 씁니다. 나중에 찾기 쉽게 연도와 행사 이름을 넣어 주세요. 예: "2026 청소년 페스티벌 리플릿"</li><li><b>파일</b>을 고릅니다. 한글(HWP), 엑셀, PDF, 사진 모두 됩니다.</li><li>긴 영상은 파일 대신 <b>유튜브 주소</b>를 넣습니다.</li><li>초록색 <b>올리기</b>를 누릅니다.</li></ol><p>자료실은 누구나 볼 수 있습니다. 이름·전화번호·주소가 적힌 명단은 여기에 올리지 말고 임원에게 전해 주세요.</p></details>
+      <details class="how" open><summary>올리는 방법</summary><ol><li><b>분류</b>를 고릅니다. 계획서·리플릿은 "행사자료", 신청서 같은 빈 양식은 "서식"입니다.</li><li><b>어느 행사</b>의 자료인지 고릅니다. 고르면 자료실에서 행사별로 모아 볼 수 있습니다.</li><li><b>제목</b>을 씁니다. 나중에 찾기 쉽게 연도와 행사 이름을 넣어 주세요. 예: "2026 청소년 페스티벌 리플릿"</li><li><b>파일</b>을 고릅니다. 한글(HWP), 엑셀, PDF, 사진 모두 됩니다. Ctrl 키를 누른 채로 누르면 여러 개를 한꺼번에 고를 수 있습니다.</li><li>긴 영상은 파일 대신 <b>유튜브 주소</b>를 넣습니다.</li><li>초록색 <b>올리기</b>를 누릅니다.</li></ol><p>자료실은 누구나 볼 수 있습니다. 이름·전화번호·주소가 적힌 명단은 여기에 올리지 말고 임원에게 전해 주세요.</p></details>
       <form id="f-file">
         <label for="fi-cat">분류</label><select id="fi-cat"><option>행사자료</option><option>사진</option><option>영상·음원</option><option>서식</option></select>
-        <label for="fi-title">제목</label><input type="text" id="fi-title" required maxlength="80">
-        <label for="fi-file">파일 (25MB 까지)</label><input type="file" id="fi-file">
+        <label for="fi-album">어느 행사 (없으면 "행사와 상관없음")</label><select id="fi-album" data-albums data-none="행사와 상관없음"></select>
+        <div data-newalbum="fi-album" hidden><label for="fi-album-new">새 행사 이름</label><input type="text" id="fi-album-new" maxlength="40" placeholder="예: 2026 송년의 밤"></div>
+        <label for="fi-title">제목 (여러 개를 올릴 때는 비워 두면 파일 이름이 제목이 됩니다)</label><input type="text" id="fi-title" maxlength="80">
+        <label for="fi-file">파일 (여러 개 가능, 하나에 25MB 까지)</label><input type="file" id="fi-file" multiple>
         <label for="fi-yt">또는 유튜브 영상 주소</label><input type="text" id="fi-yt" placeholder="https://youtu.be/…" inputmode="url">
         <p class="hint">파일과 유튜브 주소 중 하나만 넣습니다. 긴 영상은 유튜브에 올리고 주소를 넣어 주세요.</p>
         <p class="hint">회원의 주민번호·집 주소·전화번호가 적힌 파일은 올리지 마세요. 자료실은 누구나 볼 수 있습니다.</p>
@@ -293,6 +312,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       <h3 style="margin-top:10px">소식</h3><div id="l-news"></div>
       <h3 style="margin-top:22px">자료실</h3><div id="l-files"></div>
       <h3 style="margin-top:22px">행사 일정</h3><div id="l-events"></div>
+      <h3 style="margin-top:22px">사진첩 사진</h3><div id="l-photos"></div>
+      <h3 style="margin-top:22px">행사 이름 (비어 있는 행사만 지울 수 있습니다)</h3><div id="l-albums"></div>
       <p class="msg" id="m-list" role="status"></p>
     </div>
 
@@ -417,9 +438,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
   function textB64(s){return b64(te.encode(s));}
   /* 최신 내용을 다시 읽어 와서 고친 뒤 저장한다(다른 사람이 방금 올린 것을 덮어쓰지 않도록). */
+  /* 예전에 저장된 내용에는 행사(챕터)와 사진첩이 없으므로 채워 준다. */
+  function norm(c){ if(!Array.isArray(c.albums)||!c.albums.length) c.albums=[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}]; if(!Array.isArray(c.photos)) c.photos=[]; return c; }
   function save(mutate,message,extra){
     return readJson('data/content.json').then(function(latest){
-      var more=mutate(latest)||[]; C=latest;
+      norm(latest); var more=mutate(latest)||[]; C=latest;
       return commit((extra||[]).concat(more).concat([{path:'data/content.json',b64:textB64(JSON.stringify(latest,null,1))}]),message);
     }).then(function(){drawAll();});
   }
@@ -447,7 +470,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
 
   /* ---------- 화면 ---------- */
-  var TABS=[['post','소식·사진 올리기','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['roster','명부·비밀번호','o']];
+  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['roster','명부·비밀번호','o']];
   function showTab(id){TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); var b=$('tab-'+t[0]); if(b) b.setAttribute('aria-selected',t[0]===id?'true':'false');});}
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
@@ -456,7 +479,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     TABS.forEach(function(t){ if(t[2]==='o'&&role!=='o') return;
       if(t[2]==='o'&&!sep){sep=true; box.appendChild(el('span','sep')); box.appendChild(el('small',null,'임원용'));}
       var b=el('button',null,t[1]); b.type='button'; b.id='tab-'+t[0]; b.setAttribute('role','tab'); b.addEventListener('click',function(){showTab(t[0]);}); box.appendChild(b);});
-    $('po-date').value=today(); $('ev-date').value=today();
+    $('po-date').value=today(); $('ev-date').value=today(); $('ph-date').value=today();
     drawAll(); showTab('post');
   }
   function busy(form,on){Array.prototype.forEach.call(form.querySelectorAll('button'),function(b){b.disabled=on;});}
@@ -467,7 +490,27 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
   function userErr(t){var e=new Error(t); e.user=true; return e;}
 
-  function drawAll(){ if(!C||role!=='o') return; drawLists(); drawBanners(); fillInfo(); fillPres(); }
+  /* 행사(챕터) 고르기 칸. 맨 끝의 "새 행사 만들기"를 고르면 이름 칸이 나온다. */
+  function drawAlbumSelects(){
+    Array.prototype.forEach.call(document.querySelectorAll('select[data-albums]'),function(sel){
+      var keep=sel.value; sel.textContent='';
+      if(sel.getAttribute('data-none')){var o0=el('option',null,sel.getAttribute('data-none')); o0.value=''; sel.appendChild(o0);}
+      C.albums.forEach(function(a){var o=el('option',null,a.name); o.value=a.id; sel.appendChild(o);});
+      var on=el('option',null,'＋ 새 행사 만들기'); on.value='__new'; sel.appendChild(on);
+      if(keep&&keep!=='__new'&&C.albums.some(function(a){return a.id===keep;})) sel.value=keep;
+      var box=document.querySelector('[data-newalbum="'+sel.id+'"]'); box.hidden=sel.value!=='__new';
+      if(!sel._wired){sel._wired=true; sel.addEventListener('change',function(){box.hidden=sel.value!=='__new'; if(!box.hidden) box.querySelector('input').focus();});}
+    });
+  }
+  /* 고른 행사를 돌려준다. 새 행사면 {id,name,isNew}. */
+  function pickAlbum(selId){
+    var v=$(selId).value; if(v!=='__new') return {id:v};
+    var name=$(selId+'-new').value.trim(); if(!name) throw userErr('새 행사 이름을 써 주세요.');
+    var same=null; C.albums.forEach(function(a){if(a.name===name) same=a;}); if(same) return {id:same.id};
+    return {id:'a'+Date.now().toString(36),name:name,isNew:true};
+  }
+  function addAlbum(c,al){ if(al.isNew&&!c.albums.some(function(a){return a.id===al.id||a.name===al.name;})) c.albums.push({id:al.id,name:al.name}); }
+  function drawAll(){ if(!C) return; drawAlbumSelects(); if(role!=='o') return; drawLists(); drawBanners(); fillInfo(); fillPres(); }
   function delBtn(label,fn){var b=el('button','btn del','지우기'); b.type='button'; b.setAttribute('aria-label',label+' 지우기');
     b.addEventListener('click',function(){ if(!window.confirm('"'+label+'"\n정말 지울까요?')) return; var m=$('m-list'); b.disabled=true; say(m,'지우는 중입니다…');
       fn().then(function(){say(m,'지웠습니다. 1~2분 뒤 홈페이지에서 사라집니다.','ok');},function(e){b.disabled=false; say(m,why(e),'bad');});}); return b;}
@@ -481,7 +524,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       return save(function(c){c.files=c.files.filter(function(y){return !(y.t===x.t&&(y.link||y.video||y.audio||y.yt||'')===p);}); return mine(p)?[{path:p,del:true}]:[];},'자료 지움: '+x.t);}));});
     C.events.forEach(function(x){row(e,'일정',x.title,[x.date,x.info].filter(Boolean).join(' · '),delBtn(x.title,function(){
       return save(function(c){c.events=c.events.filter(function(y){return !(y.date===x.date&&y.title===x.title);});},'일정 지움: '+x.title);}));});
-    [n,f,e].forEach(function(b){if(!b.childNodes.length) b.appendChild(el('p','hint','아직 없습니다.'));});
+    var ph=$('l-photos'), al=$('l-albums'); ph.textContent=''; al.textContent='';
+    function an(id){var n='행사 없음'; C.albums.forEach(function(a){if(a.id===id) n=a.name;}); return n;}
+    C.photos.forEach(function(x){var r=el('div','item'), im=el('img'); im.src=x.img; im.alt=''; im.loading='lazy'; im.style.cssText='width:64px;height:48px;object-fit:cover;border-radius:8px;flex:none'; r.appendChild(im);
+      var t=el('div','t'); t.appendChild(el('b',null,an(x.album)+(x.cap?' · '+x.cap:''))); t.appendChild(el('small',null,x.date)); r.appendChild(t);
+      r.appendChild(delBtn(an(x.album)+' 사진',function(){return save(function(c){c.photos=c.photos.filter(function(y){return y.id!==x.id;}); return mine(x.img)?[{path:x.img,del:true}]:[];},'사진 지움');})); ph.appendChild(r);});
+    C.albums.forEach(function(a){var used=C.photos.some(function(p){return p.album===a.id;})||C.files.some(function(f){return f.album===a.id;});
+      var b=delBtn(a.name,function(){return save(function(c){c.albums=c.albums.filter(function(y){return y.id!==a.id;});},'행사 이름 지움: '+a.name);}); if(used){b.disabled=true; b.title='사진이나 자료가 들어 있어 지울 수 없습니다';}
+      row(al,'행사',a.name,used?'사진·자료가 들어 있습니다':'비어 있습니다',b);});
+    [n,f,e,ph,al].forEach(function(b){if(!b.childNodes.length) b.appendChild(el('p','hint','아직 없습니다.'));});
   }
   function drawBanners(){
     var box=$('bn-slots'); box.textContent='';
@@ -523,16 +574,38 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       .then(function(){f.reset(); $('po-date').value=today();});
   });});
   $('f-file').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
-    var file=$('fi-file').files[0], title=$('fi-title').value.trim(), yt=ytId($('fi-yt').value);
+    var files=Array.prototype.slice.call($('fi-file').files), title=$('fi-title').value.trim(), yt=ytId($('fi-yt').value), al=pickAlbum('fi-album'), cat=$('fi-cat').value, day=today().replace(/-/g,'.');
     if(yt===null) throw userErr('유튜브 주소가 맞지 않습니다. 유튜브의 "공유"에서 복사한 주소를 넣어 주세요.');
-    if(!file&&!yt) throw userErr('파일을 고르거나 유튜브 주소를 넣어 주세요.');
-    if(yt&&!file) return save(function(c){c.files.unshift({k:$('fi-cat').value,t:title,e:'유튜브',d:today().replace(/-/g,'.'),yt:yt});},'자료 올림(유튜브): '+title).then(function(){f.reset();});
-    var e=ext(file.name);
-    if(file.size>MAX_FILE) throw userErr('파일이 25MB보다 큽니다. 큰 영상은 유튜브에 올리고 주소를 소식 글에 적어 주세요.');
-    if(/^(exe|bat|cmd|js|html?|php|msi|scr|vbs)$/.test(e)) throw userErr('이 종류의 파일은 올릴 수 없습니다.');
-    var path=newPath(e), item={k:$('fi-cat').value,t:title,e:e.toUpperCase(),d:today().replace(/-/g,'.')};
-    if(/^(mp4|webm|mov)$/.test(e)) item.video=path; else if(/^(mp3|m4a|wav|ogg)$/.test(e)) item.audio=path; else item.link=path;
-    return fileB64(file).then(function(b){return save(function(c){c.files.unshift(item);},'자료 올림: '+title,[{path:path,b64:b}]);}).then(function(){f.reset();});
+    if(!files.length&&!yt) throw userErr('파일을 고르거나 유튜브 주소를 넣어 주세요.');
+    if(yt&&!files.length){ if(!title) throw userErr('제목을 써 주세요.');
+      return save(function(c){addAlbum(c,al); var it={k:cat,t:title,e:'유튜브',d:day,yt:yt}; if(al.id) it.album=al.id; c.files.unshift(it);},'자료 올림(유튜브): '+title).then(function(){f.reset();}); }
+    if(files.length>20) throw userErr('한 번에 20개까지 올릴 수 있습니다. 나누어 올려 주세요.');
+    if(files.length===1&&!title) title=files[0].name.replace(/\.[^.]+$/,'');
+    var items=[], ups=[], chain=Promise.resolve(), m=f.querySelector('.msg');
+    files.forEach(function(file,i){
+      var e=ext(file.name);
+      if(file.size>MAX_FILE) throw userErr('"'+file.name+'" 파일이 25MB보다 큽니다. 큰 영상은 유튜브에 올리고 주소를 넣어 주세요.');
+      if(/^(exe|bat|cmd|js|html?|php|msi|scr|vbs)$/.test(e)) throw userErr('"'+file.name+'" 같은 종류의 파일은 올릴 수 없습니다.');
+      var path=newPath(e), base=file.name.replace(/\.[^.]+$/,''), it={k:cat,t:files.length===1?title:(title?title+' – '+base:base),e:e.toUpperCase(),d:day}; if(al.id) it.album=al.id;
+      if(/^(mp4|webm|mov)$/.test(e)) it.video=path; else if(/^(mp3|m4a|wav|ogg)$/.test(e)) it.audio=path; else it.link=path;
+      items.push(it);
+      chain=chain.then(function(){say(m,'파일을 읽는 중입니다… ('+(i+1)+' / '+files.length+')'); return fileB64(file);}).then(function(b){ups.push({path:path,b64:b});});
+    });
+    return chain.then(function(){say(m,'올리는 중입니다. 창을 닫지 말고 기다려 주세요…'); return save(function(c){addAlbum(c,al); for(var k=items.length-1;k>=0;k--) c.files.unshift(items[k]);},'자료 올림: '+items.length+'개',ups);}).then(function(){f.reset(); drawAlbumSelects();});
+  });});
+  /* 사진 여러 장: 한 장씩 줄여서 모은 뒤, 한 번에 저장한다. */
+  $('ph-files').addEventListener('change',function(){var n=this.files.length; $('ph-count').textContent=n?n+'장을 골랐습니다.'+(n>30?' 30장까지만 올릴 수 있으니 줄여 주세요.':''):'아직 고른 사진이 없습니다.';});
+  $('f-photos').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
+    var files=Array.prototype.slice.call($('ph-files').files), al=pickAlbum('ph-album'), date=$('ph-date').value, cap=$('ph-cap').value.trim(), m=f.querySelector('.msg');
+    if(!files.length) throw userErr('사진을 골라 주세요.');
+    if(files.length>30) throw userErr('한 번에 30장까지 올릴 수 있습니다. 나누어 올려 주세요.');
+    if(!al.id) throw userErr('어느 행사의 사진인지 골라 주세요.');
+    var ups=[], rows=[], bad=0, chain=Promise.resolve(), stamp=Date.now().toString(36);
+    files.forEach(function(file,i){chain=chain.then(function(){say(m,'사진을 알맞게 줄이는 중입니다… ('+(i+1)+' / '+files.length+')'); return photo(file,1600);}).then(function(p){var path=newPath(p.ext); ups.push({path:path,b64:p.b64}); rows.push({id:'p'+stamp+'-'+i,img:path,album:al.id,cap:cap,date:date});},function(){bad++;});});
+    return chain.then(function(){ if(!rows.length) throw userErr('사진을 읽지 못했습니다. JPG나 PNG 사진으로 해 주세요.');
+      say(m,'올리는 중입니다. 창을 닫지 말고 기다려 주세요…');
+      return save(function(c){addAlbum(c,al); rows.forEach(function(r){c.photos.push(r);});},'사진 올림: '+rows.length+'장',ups);
+    }).then(function(){f.reset(); $('ph-date').value=today(); $('ph-count').textContent='아직 고른 사진이 없습니다.'; drawAlbumSelects(); if(bad) throw userErr(rows.length+'장을 올렸습니다. '+bad+'장은 읽지 못해 빼고 올렸습니다.');});
   });});
   $('f-event').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
     var title=$('ev-title').value.trim(), date=$('ev-date').value, info=$('ev-info').value.trim();
@@ -574,12 +647,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     fetch('data/key.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) throw userErr('아직 처음 설정이 안 됐습니다. 대표 관리자가 아래 "처음 설정"을 먼저 해야 합니다.'); return r.json();})
       .then(function(k){ITER=k.iter||ITER; return unlock(pw,k.o).then(function(t){role='o'; return t;},function(){return unlock(pw,k.m).then(function(t){role='m'; return t;},function(){throw userErr('비밀번호가 맞지 않습니다.');});});})
       .then(function(t){token=t; return readJson('data/content.json');})
-      .then(function(c){C=c; $('pw').value=''; enter();},function(e){token=''; role=''; say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){busy(f,false);});
+      .then(function(c){C=norm(c); $('pw').value=''; enter();},function(e){token=''; role=''; say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){busy(f,false);});
   });
 
   /* ---------- 사용 설명서 창 ---------- */
   /* 내용은 화면에 숨겨 둔 설명(#t-guide 의 장, 각 화면의 .how)에서 가져와 한 걸음씩 나눠 보여 준다. */
-  var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],
+  var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['photos','사진 여러 장 올리기','m','how:t-photos'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],
     ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['roster','명부·비밀번호','o','how:t-roster']];
   function stepsOf(src){
     var out=[], kind=src.slice(0,3), id=src.slice(4);
@@ -592,7 +665,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     return out;
   }
   /* 걸음마다 가리킬 칸(없으면 가리키지 않는다). */
-  var SPOT={post:['po-cat','po-title','po-body','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-title','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
+  var SPOT={photos:['ph-album','ph-date','ph-files','ph-cap','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
     list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]']};
   var gList=[], gChap=0, gStep=0, gSteps=[], gBack=null, gTalk=false, gTimer=null, gSpot=null;
   var synth=window.speechSynthesis||null;
