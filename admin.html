@@ -113,6 +113,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .pl-tbl td.amt{text-align:right;font-weight:700;white-space:nowrap;padding-right:10px}
 .pl-tbl input[type=checkbox]{width:24px;height:24px}
 .pl-paper{background:#fff;border:1px solid #C9D6C0;border-radius:8px;padding:28px 24px;overflow-x:auto;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.aw-stage{background:#DCE3D8;border-radius:12px;padding:18px;overflow:auto}
+.aw-scale{width:210mm;transform-origin:top left;margin:0 auto}
+.aw-page{width:210mm;height:297mm;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.2)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -365,7 +368,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       <details class="how" open><summary>고치는 방법</summary><ol><li>위쪽 네 칸에 <b>지금 회장단</b>(대수, 연도, 회장 이름, 취임일)을 씁니다.</li><li><b>임원</b>은 한 줄에 한 분씩 "직책, 이름"으로 씁니다. 예: "부회장, 김태우"</li><li><b>역대 회장</b>은 한 줄에 한 분씩 "대수, 이름, 연도"로 씁니다. 이름을 모르면 대수만 써 둡니다.</li><li><b>저장하기</b>를 누릅니다.</li></ol><p>새 회장단이 취임하면 지금 회장님을 역대 회장 맨 아래 줄에 더하고, 위쪽 칸을 새 회장단으로 바꿔 주세요. 모임이 걸어온 길을 잇는 일입니다.</p></details>
       <form id="f-pres">
         <div class="row2">
-          <div><label for="pr-gen">대수</label><input type="text" id="pr-gen" placeholder="제8대"></div>
+          <div><label for="pr-gen">대수</label><input type="text" id="pr-gen" placeholder="제10대"></div>
           <div><label for="pr-year">연도</label><input type="text" id="pr-year" placeholder="2025년"></div>
           <div><label for="pr-president">회장 이름</label><input type="text" id="pr-president"></div>
           <div><label for="pr-since">취임일</label><input type="text" id="pr-since" placeholder="2024년 12월 27일 취임"></div>
@@ -406,6 +409,33 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       </form>
     </div>
 
+
+    <div class="pane card" id="t-award">
+      <h2>상장 만들기</h2><p class="d">수상자 명단만 넣으면 상장이 한꺼번에 만들어집니다. 호수는 저절로 하나씩 올라갑니다.</p>
+      <details class="how" open><summary>만드는 방법</summary><ol><li><b>어떤 상장</b>인지 고릅니다. 고르면 상장 글이 저절로 들어갑니다.</li><li><b>회차, 날짜, 시작 호수, 회장 이름</b>을 확인하고 고칩니다.</li><li><b>수상자 명단</b>을 한 줄에 한 명(한 팀)씩 씁니다. 엑셀에서 세 칸을 복사해 붙여 넣어도 됩니다.</li><li>아래 <b>미리 보기</b>에서 첫 장을 확인합니다. 화살표로 다음 장을 봅니다.</li><li><b>모두 인쇄·PDF로 저장</b>을 누릅니다. 상장 용지를 프린터에 넣고 인쇄합니다.</li></ol><p>직인 그림은 홈페이지에 올라가지 않습니다. 이 컴퓨터에만 저장됩니다. 한 장을 먼저 보통 종이에 뽑아서 상장 용지에 대 보고 위치를 확인해 주세요.</p></details>
+      <div class="row2">
+        <div><label for="aw-kind">어떤 상장</label><select id="aw-kind"><option value="fest">청소년 재능 페스티벌</option><option value="team">환경 동요 부르기 대회 – 팀 상</option><option value="leader">환경 동요 부르기 대회 – 지도자 상</option><option value="free">직접 쓰기</option></select></div>
+        <div><label for="aw-round">회차 (숫자만)</label><input type="text" id="aw-round" inputmode="numeric"></div>
+        <div><label for="aw-date">주는 날</label><input type="date" id="aw-date"></div>
+        <div><label for="aw-no">시작 호수 (숫자만)</label><input type="text" id="aw-no" inputmode="numeric" value="1"></div>
+      </div>
+      <div class="row2">
+        <div><label for="aw-issuer">주는 곳·직함</label><input type="text" id="aw-issuer" value="광양교육사랑 회장"></div>
+        <div><label for="aw-pres">이름</label><input type="text" id="aw-pres"></div>
+      </div>
+      <label for="aw-body">상장 글 (고쳐도 됩니다)</label><textarea id="aw-body" style="min-height:110px"></textarea>
+      <label for="aw-list" id="aw-list-lab">수상자 명단</label><textarea id="aw-list" style="min-height:170px"></textarea>
+      <p class="hint" id="aw-hint"></p>
+      <div class="row2">
+        <div><label for="aw-seal">직인 그림 (없어도 됩니다. 이 컴퓨터에만 저장됩니다)</label><input type="file" id="aw-seal" accept="image/*"><button class="btn del" type="button" id="aw-seal-x" style="margin-top:8px" hidden>직인 그림 빼기</button></div>
+        <div><label><input type="checkbox" id="aw-emblem" checked style="width:22px;height:22px;vertical-align:middle"> 엠블럼(새싹 그림) 넣기</label><label style="margin-top:10px"><input type="checkbox" id="aw-frame" style="width:22px;height:22px;vertical-align:middle"> 테두리 넣기 (흰 종이에 뽑을 때)</label></div>
+      </div>
+      <h3 style="margin-top:26px">미리 보기 <span id="aw-count" style="font-weight:500;color:var(--sub);font-size:15px"></span></h3>
+      <p><button class="btn sub" type="button" id="aw-prev" style="margin-top:0">‹ 앞 장</button> <button class="btn sub" type="button" id="aw-next" style="margin-top:0">다음 장 ›</button></p>
+      <div class="aw-stage"><div class="aw-scale" id="aw-view"></div></div>
+      <p><button class="btn" type="button" id="aw-print">모두 인쇄·PDF로 저장</button></p><p class="msg" id="aw-msg" role="status"></p>
+    </div>
+
     <div class="pane card" id="t-plan">
       <h2>사업계획서 만들기</h2><p class="d">연도, 회원 수, 회비만 바꾸면 "활동계획 및 사업계획예산(안)"이 저절로 만들어집니다. 금액과 합계, 예비비는 자동으로 계산합니다.</p>
       <details class="how" open><summary>만드는 방법</summary><ol><li>내년 것을 만들려면 <b>다음 해 계획서로 바꾸기</b>를 누릅니다. 연도와 "제○회", "○○학년도" 숫자가 하나씩 올라갑니다.</li><li><b>회원 수</b>와 <b>1인 연회비</b>를 맞게 고칩니다. 수입과 식대가 저절로 다시 계산됩니다.</li><li><b>월별 계획</b>에서 바뀐 행사를 고칩니다.</li><li><b>지출</b>에서 단가와 횟수를 고칩니다. 줄을 더하거나 지울 수 있습니다.</li><li>아래 <b>완성된 계획서</b>를 확인합니다. 예비비가 빨간색이면 지출이 수입보다 많은 것입니다.</li><li><b>인쇄·PDF로 저장</b>을 누르거나, <b>표 복사</b>를 눌러 한글 문서에 붙여 넣습니다.</li></ol><p>고친 내용은 이 컴퓨터에 저장되어 다음에 열어도 그대로 있습니다. 총회에 내기 전에 숫자를 한 번 더 살펴 주세요.</p></details>
@@ -425,6 +455,63 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       <div class="pl-paper"><div id="plan-doc"></div></div>
       <p><button class="btn" type="button" id="pl-print">인쇄·PDF로 저장</button> <button class="btn sub" type="button" id="pl-copy">표 복사 (한글에 붙여넣기)</button> <button class="btn sub" type="button" id="pl-pub">월별 계획을 홈페이지 "월별 행사"에 올리기</button></p>
       <p class="msg" id="pl-pubmsg" role="status"></p>
+    </div>
+
+    <div class="pane card" id="t-fest">
+      <h2>청소년 재능 페스티벌 서류 만들기</h2><p class="d">회차와 날짜만 바꾸면 사업계획서, 교육청에 보내는 공문, 결과보고서가 저절로 만들어집니다. 예산 합계도 자동으로 계산합니다.</p>
+      <details class="how" open><summary>만드는 방법</summary><ol><li><b>어떤 서류</b>인지 고릅니다. 사업계획서, 공문, 결과보고서 가운데 하나입니다.</li><li>내년 것을 만들려면 <b>다음 해 서류로 바꾸기</b>를 누릅니다. 회차와 연도가 하나씩 올라갑니다.</li><li><b>회차, 행사 날짜, 시간, 장소</b>를 확인합니다.</li><li><b>예산</b> 표에서 단가와 수량을 고칩니다. 금액과 합계가 저절로 바뀝니다.</li><li>아래 <b>완성된 서류</b>를 확인하고 <b>인쇄·PDF로 저장</b>을 누릅니다. 한글에 붙이려면 <b>복사</b>를 누릅니다.</li></ol><p>적은 내용은 이 컴퓨터에만 남습니다. 홈페이지에는 올라가지 않습니다.</p></details>
+      <label for="fe-kind">어떤 서류</label>
+      <select id="fe-kind"><option value="plan">사업계획서</option><option value="letter">공문 – 교육감상 수여·후원 명칭 사용승인 요청</option><option value="report">결과보고서</option></select>
+      <div class="row2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+        <div><label for="fe-round">회차</label><input type="text" id="fe-round" inputmode="numeric"></div>
+        <div><label for="fe-date">행사 날짜</label><input type="date" id="fe-date"></div>
+        <div><label for="fe-time">시간</label><input type="text" id="fe-time"></div>
+        <div><label for="fe-place">장소</label><input type="text" id="fe-place"></div>
+        <div><label for="fe-pres">회장 이름</label><input type="text" id="fe-pres"></div>
+      </div>
+      <p style="margin:14px 0 0"><button class="btn" type="button" id="fe-next" style="margin-top:0">다음 해 서류로 바꾸기</button> <button class="btn sub" type="button" id="fe-reset" style="margin-top:0">처음 값으로 되돌리기</button></p>
+
+      <div data-fe="plan letter">
+        <h3 style="margin-top:26px">예산</h3>
+        <div class="tblscroll"><table class="pl-tbl" id="fe-exp"><thead><tr><th>비목</th><th>내용</th><th>단가(원)</th><th>수량</th><th>단위</th><th>금액</th><th></th></tr></thead><tbody></tbody></table></div>
+        <button class="btn sub" type="button" id="fe-add" style="margin-top:12px">+ 예산 줄 더하기</button>
+      </div>
+      <div data-fe="plan">
+        <h3 style="margin-top:26px">세부 추진 일정 (한 줄에 하나씩, "시기, 내용")</h3>
+        <textarea id="fe-sched" rows="7"></textarea>
+      </div>
+      <div data-fe="letter">
+        <h3 style="margin-top:26px">공문에 들어갈 것</h3>
+        <div class="row2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+          <div><label for="fe-to">수신</label><input type="text" id="fe-to"></div>
+          <div><label for="fe-cc">참조</label><input type="text" id="fe-cc"></div>
+          <div><label for="fe-no">문서 번호</label><input type="text" id="fe-no" placeholder="광교2026-01"></div>
+          <div><label for="fe-sent">보내는 날</label><input type="date" id="fe-sent"></div>
+          <div><label for="fe-payer">예산 부담자</label><input type="text" id="fe-payer"></div>
+          <div><label for="fe-mgr">담당 (직위와 이름)</label><input type="text" id="fe-mgr" placeholder="재무국장 ○○○"></div>
+          <div><label for="fe-mgrtel">담당 전화</label><input type="text" id="fe-mgrtel"></div>
+          <div><label for="fe-prestel">회장 전화</label><input type="text" id="fe-prestel"></div>
+          <div><label for="fe-addr">주소 (우편번호 포함)</label><input type="text" id="fe-addr"></div>
+          <div><label for="fe-tel">사무실 전화</label><input type="text" id="fe-tel"></div>
+          <div><label for="fe-fax">팩스</label><input type="text" id="fe-fax"></div>
+          <div><label for="fe-mail">이메일</label><input type="text" id="fe-mail"></div>
+        </div>
+        <p class="hint">전화번호와 주소는 이 컴퓨터에만 남습니다.</p>
+      </div>
+      <div data-fe="report">
+        <h3 style="margin-top:26px">결과보고서에 들어갈 것</h3>
+        <label for="fe-people">참여 인원</label><textarea id="fe-people" rows="3" placeholder="내외빈 50여 명, 회원 40여 명, 참가팀 17팀 132명, 시민 150여 명"></textarea>
+        <label for="fe-prize">시상 내역 (한 줄에 하나씩)</label><textarea id="fe-prize" rows="5"></textarea>
+        <label for="fe-etc">그 밖의 추진 내용 (한 줄에 하나씩)</label><textarea id="fe-etc" rows="4" placeholder="축하공연, 교통봉사, 간식 제공, 경품 행사 등"></textarea>
+        <label for="fe-cue">큐시트 (한 줄에 한 팀씩: 순서, 학교, 시간, 출연팀, 부문, 곡명)</label><textarea id="fe-cue" rows="8" placeholder="1, ○○초, 14:40~14:50, 홍길동 외 5명, 밴드, 곡 이름"></textarea>
+        <p class="hint">엑셀에서 여섯 칸을 복사해 붙여 넣어도 됩니다.</p>
+        <label for="fe-result">운영 결과 (한 줄에 하나씩)</label><textarea id="fe-result" rows="5"></textarea>
+        <label for="fe-effect">기대 효과 (한 줄에 하나씩)</label><textarea id="fe-effect" rows="4"></textarea>
+      </div>
+      <h3 style="margin-top:30px">완성된 서류</h3>
+      <p class="msg" id="fe-msg" role="status"></p>
+      <div class="pl-paper"><div id="fest-doc"></div></div>
+      <p><button class="btn" type="button" id="fe-print">인쇄·PDF로 저장</button> <button class="btn sub" type="button" id="fe-copy">복사 (한글에 붙여넣기)</button></p>
     </div>
 
     <div class="pane card" id="t-roster">
@@ -503,7 +590,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   function textB64(s){return b64(te.encode(s));}
   /* 최신 내용을 다시 읽어 와서 고친 뒤 저장한다(다른 사람이 방금 올린 것을 덮어쓰지 않도록). */
   /* 예전에 저장된 내용에는 행사(챕터)와 사진첩이 없으므로 채워 준다. */
-  function norm(c){ if(!Array.isArray(c.albums)||!c.albums.length) c.albums=[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}]; if(!Array.isArray(c.photos)) c.photos=[]; if(!Array.isArray(c.minutes)) c.minutes=[]; if(!Array.isArray(c.laws)||!c.laws.length) c.laws=[{id:'gyedu',name:'광양교육사랑 정관',path:''},{id:'election',name:'선거관리위원회 규정',path:''},{id:'mutual',name:'상조회 정관',path:''},{id:'corp',name:'주식회사 교육사랑 정관',path:''}]; return c; }
+  function norm(c){ if(!Array.isArray(c.albums)||!c.albums.length) c.albums=[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}]; if(!Array.isArray(c.photos)) c.photos=[]; var gn=parseInt(String((c.current&&c.current.gen)||'').replace(/[^0-9]/g,''),10)||0; if(gn<10){ c.current={gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]}; if(!Array.isArray(c.past)) c.past=[]; [['제8대','정형기','2025년'],['제9대','문정은','2026년']].forEach(function(p){ if(!c.past.some(function(x){return x.gen===p[0];})) c.past.push({gen:p[0],name:p[1],year:p[2]}); }); } if(!Array.isArray(c.minutes)) c.minutes=[]; if(!Array.isArray(c.laws)||!c.laws.length) c.laws=[{id:'gyedu',name:'광양교육사랑 정관',path:''},{id:'election',name:'선거관리위원회 규정',path:''},{id:'mutual',name:'상조회 정관',path:''},{id:'corp',name:'주식회사 교육사랑 정관',path:''}]; return c; }
   function save(mutate,message,extra){
     return readJson('data/content.json').then(function(latest){
       norm(latest); var more=mutate(latest)||[]; C=latest;
@@ -534,8 +621,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
 
   /* ---------- 화면 ---------- */
-  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
-  function showTab(id){TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); var b=$('tab-'+t[0]); if(b) b.setAttribute('aria-selected',t[0]===id?'true':'false');});}
+  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','페스티벌 서류','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
+  function showTab(id){ if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); var b=$('tab-'+t[0]); if(b) b.setAttribute('aria-selected',t[0]===id?'true':'false');});}
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
     $('who').textContent=role==='o'?'임원으로 들어옴':'정회원으로 들어옴'; $('logout').hidden=false;
@@ -766,8 +853,183 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     draw();
   })();
 
+
+  /* ---------- 상장 만들기 ---------- */
+  /* 올려 주신 상장(청소년재능페스티벌, 환경 동요 부르기 대회)의 글과 배치를 따른다. 직인 그림은 저장소에 올리지 않고 이 브라우저에만 둔다. */
+  (function(){
+    var KINDS={
+      fest:{round:'10',cols:['상 이름','학교(팀명)','성명'],lab:['학 교(팀명): ','성 명: '],body:'위 학생(팀)은 제{회}회 청소년재능페스티벌에서 자신들이 가지고 있는 끼와 뛰어난 재능을 발휘하여 위와 같이 입상하였기에 상장과 부상을 드립니다.',ex:'대상, 광양중학교, 홍길동\n인기상, 댄스팀 새싹, 김하늘 외 4명'},
+      team:{round:'14',cols:['상 이름','기관','팀 이름'],lab:['',''],body:'위 팀은 광양교육사랑에서 주관하는 「제{회}회 지구사랑 환경 동요 부르기 대회」에서 환경을 사랑하는 마음으로 아름답게 노래를 불러 두서와 같이 입상하였으므로 이 상장을 수여합니다.',ex:'대상, ○○어린이집, 지구구조대\n금상, ○○유치원, 열매반'},
+      leader:{round:'14',cols:['상 이름','소속','성명'],lab:['',''],body:'귀하는 광양교육사랑에서 주관·주최하는 [제{회}회 지구사랑 환경 동요 부르기 경연대회]에서 탁월한 지도력으로 미래 세대의 환경을 사랑하는 마음과 풍부한 정서 함양에 기여한 공이 크므로 이 상장을 수여합니다.',ex:'지도자 상, ○○어린이집, 홍길동'},
+      free:{round:'',cols:['상 이름','첫째 줄','둘째 줄'],lab:['',''],body:'',ex:'공로상, 광양교육사랑, 홍길동'}
+    };
+    var SEAL_KEY='gyedu-seal', seal='', pos=0;
+    try{seal=localStorage.getItem(SEAL_KEY)||'';}catch(e){}
+    function v(id){return $(id).value.trim();}
+    function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function rows(){return $('aw-list').value.split('\n').map(function(l){return l.split(/\t|,|，/).map(function(x){return x.trim();});}).filter(function(a){return a.join('');});}
+    function spaced(name){return /^[가-힣]{2,4}$/.test(name)?name.split('').join(' '):name;}
+    function page(r,i){
+      var k=KINDS[$('aw-kind').value], d=$('aw-date').value, y=d?d.slice(0,4):String(new Date().getFullYear()), no=(parseInt(v('aw-no'),10)||1)+i;
+      var date=d?(+d.slice(0,4))+'년 '+(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일':'', body=esc(v('aw-body').replace(/\{회\}/g,v('aw-round')));
+      var who=[r[1],r[2]].map(function(x,j){return x?'<div>'+esc(k.lab[j])+esc(x)+'</div>':'';}).join('');
+      var F="font-family:'Batang','바탕','Noto Serif KR','Nanum Myeongjo',serif;";
+      return '<div class="aw-page" style="position:relative;box-sizing:border-box;padding:30mm 27mm 0;color:#000;'+F+'">'
+        +($('aw-frame').checked?'<div style="position:absolute;inset:10mm;border:3px double #9A7B2E;outline:1px solid #9A7B2E;outline-offset:3mm"></div>':'')
+        +'<div style="position:relative;font-size:13pt;font-weight:bold">제'+esc(y)+' – '+no+'호</div>'
+        +($('aw-emblem').checked?'<div style="position:relative;text-align:center;margin-top:4mm"><img src="img/emblem.png" alt="" style="height:23mm"></div>':'<div style="height:27mm"></div>')
+        +'<div style="position:relative;text-align:center;font-size:40pt;font-weight:bold;letter-spacing:.55em;padding-left:.55em;margin-top:5mm">상장</div>'
+        +'<div style="position:relative;display:flex;justify-content:space-between;align-items:center;gap:8mm;margin-top:20mm;font-size:18pt;font-weight:bold;min-height:22mm"><div style="flex:none">'+esc(r[0]||'')+'</div><div style="text-align:left;min-width:45%;line-height:1.7">'+who+'</div></div>'
+        +'<div style="position:relative;margin-top:16mm;font-size:17pt;line-height:2.25;text-align:justify;text-indent:1em;word-break:keep-all">'+body+'</div>'
+        +'<div style="position:relative;text-align:center;font-size:16pt;margin-top:16mm">'+esc(date)+'</div>'
+        +'<div style="position:absolute;left:0;right:0;bottom:48mm;text-align:center;font-size:23pt;font-weight:bold"><span style="position:relative;display:inline-block">'+esc(v('aw-issuer'))+'&nbsp;&nbsp;&nbsp;'+esc(spaced(v('aw-pres')))+(seal?'<img src="'+seal+'" alt="" style="position:absolute;right:-13mm;top:50%;transform:translateY(-50%);width:23mm;height:23mm;object-fit:contain;mix-blend-mode:multiply">':'')+'</span></div>'
+        +'</div>';
+    }
+    function fit(){var st=$('aw-view').parentNode, w=st.clientWidth-36, full=$('aw-view').offsetWidth||794, k=Math.min(1,w/full); $('aw-view').style.transform='scale('+k+')'; $('aw-view').style.height=(1123*k)+'px'; $('aw-view').style.marginLeft=k<1?'0':'auto';}
+    function draw(){var R=rows(); if(pos>=R.length) pos=Math.max(0,R.length-1);
+      $('aw-count').textContent=R.length?'('+(pos+1)+' / '+R.length+'장)':'(명단을 넣으면 보입니다)';
+      $('aw-view').innerHTML=R.length?page(R[pos],pos):page(['(상 이름)','(소속)','(이름)'],0); fit();
+      $('aw-seal-x').hidden=!seal;}
+    function kind(keepBody){var k=KINDS[$('aw-kind').value]; if(!keepBody){$('aw-round').value=k.round; $('aw-body').value=k.body;}
+      $('aw-list-lab').textContent='수상자 명단 (한 줄에 한 명: '+k.cols.join(', ')+')'; $('aw-list').placeholder=k.ex; $('aw-hint').textContent='쉼표(,)로 나누어 씁니다. 엑셀에서 세 칸을 복사해 붙여 넣어도 됩니다. 글 속의 {회}는 회차 숫자로 바뀝니다.'; draw();}
+    $('aw-kind').addEventListener('change',function(){kind(false);});
+    ['aw-round','aw-date','aw-no','aw-issuer','aw-pres','aw-body','aw-list'].forEach(function(id){$(id).addEventListener('input',draw);});
+    ['aw-emblem','aw-frame'].forEach(function(id){$(id).addEventListener('change',draw);});
+    $('aw-prev').addEventListener('click',function(){pos=Math.max(0,pos-1); draw();}); $('aw-next').addEventListener('click',function(){pos=Math.min(Math.max(0,rows().length-1),pos+1); draw();});
+    $('aw-seal').addEventListener('change',function(){var f=this.files[0]; if(!f) return; photo(f,400).then(function(p){seal='data:image/jpeg;base64,'+p.b64; try{localStorage.setItem(SEAL_KEY,seal);}catch(e){} draw();},function(){say($('aw-msg'),'직인 그림을 읽지 못했습니다.','bad');});});
+    $('aw-seal-x').addEventListener('click',function(){seal=''; try{localStorage.removeItem(SEAL_KEY);}catch(e){} $('aw-seal').value=''; draw();});
+    $('aw-print').addEventListener('click',function(){var R=rows(), m=$('aw-msg'); if(!R.length) return say(m,'수상자 명단을 먼저 넣어 주세요.','bad');
+      var w=window.open('','_blank'); if(!w) return say(m,'새 창이 막혔습니다. 주소창 오른쪽의 "팝업 차단"을 풀고 다시 눌러 주세요.','bad');
+      var base=location.href.replace(/[^\/]*$/,'');
+      w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><base href="'+base+'"><title>상장 '+R.length+'장</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap"><style>@page{size:A4;margin:0}body{margin:0;background:#888}.aw-page{width:210mm;height:297mm;background:#fff;margin:0 auto;page-break-after:always;overflow:hidden}@media screen{.aw-page{margin:10px auto}}</style></head><body>'+R.map(page).join('')+'</body></html>'); w.document.close(); w.focus(); setTimeout(function(){w.print();},700);
+      say(m,R.length+'장을 인쇄 창으로 보냈습니다. 인쇄 창에서 "여백 없음", "배경 그래픽"을 켜 주세요.','ok');});
+    window.addEventListener('resize',fit);
+    window.GyeduAward=function(){ if(!$('aw-date').value) $('aw-date').value=today(); if(!v('aw-pres')&&C) $('aw-pres').value=C.current.president||''; fit(); draw(); };
+    kind(false);
+  })();
+
   /* ---------- 사업계획서 만들기 ---------- */
   /* 2027년 활동계획 및 사업계획예산(안)을 바탕으로 한다. 금액 = 단가 × 횟수 (× 회원 수), 예비비 = 수입 − 지출. */
+  /* ----- 청소년 재능 페스티벌 서류: 사업계획서 · 공문 · 결과보고서 ----- */
+  (function(){
+    var KEY='gyedu-fest';
+    function base(){return {kind:'plan',round:11,date:'2026-11-07',time:'13시-18시',place:'광양읍 서천변 일원',pres:'',
+      exp:[{g:'임차료',d:'무대 영상장치 임차',u:3000000,c:1,cu:'회'},{g:'임차료',d:'음향 및 발전기 임차',u:2000000,c:1,cu:'회'},{g:'임차료',d:'천막·탁자·의자 임차',u:1000000,c:1,cu:'회'},
+        {g:'출연료',d:'식전공연 및 축하공연',u:600000,c:1,cu:'식'},{g:'출연료',d:'사회자',u:400000,c:1,cu:'명'},{g:'출연료',d:'심사위원',u:100000,c:4,cu:'명'},
+        {g:'홍보비',d:'무대 현수막',u:200000,c:1,cu:'매'},{g:'홍보비',d:'홍보 현수막(각 학교 입구)',u:100000,c:20,cu:'매'},{g:'홍보비',d:'홍보 포스터',u:5000,c:30,cu:'매'},{g:'홍보비',d:'초대장 제작',u:2000,c:50,cu:'매'},{g:'홍보비',d:'신문 광고',u:200000,c:1,cu:'식'},
+        {g:'운영용품',d:'트로피 제작(대상·최우수상·우수상)',u:200000,c:3,cu:'개'},{g:'운영용품',d:'상장 제작',u:8000,c:18,cu:'개'},{g:'운영용품',d:'추진 물품 구입(생수·문구류·종량제봉투)',u:306000,c:1,cu:'식'},
+        {g:'급량비',d:'행사 진행 식대',u:10000,c:40,cu:'명'}],
+      sched:'2026년 9월 초, 행사추진위원회 구성 및 1·2·3차 회의 간담회\n2026년 9월~10월, 학교 및 동아리를 방문하여 추진 사업 홍보 및 활동 전개\n2026년 9월~10월, 포스터·현수막 게첨 및 홍보 활동\n2026년 10월 중, 신청 서류 접수 및 관계자 초대장 발송, 추진위 중간 점검\n2026년 10월 중, 신청 서류 마감 및 추진위 최종 점검',
+      to:'전라남도교육청',cc:'민주생활교육과/민주인권팀',no:'',sent:'',payer:'광양시 · 광양교육지원청',mgr:'',mgrtel:'',prestel:'',addr:'',tel:'',fax:'',mail:'',
+      people:'',prize:'대상 1팀 – 트로피 및 상금\n최우수상 1팀 – 트로피 및 상금\n우수상 1팀 – 트로피 및 상금\n장려상 2팀 – 상장 및 상금\n인기상 1팀 – 상장 및 상금',etc:'',cue:'',
+      result:'청소년들이 재능과 열정을 발휘할 수 있는 큰 무대를 통해 자아 성취 및 협동 정신 함양\n동아리 활동을 통해 건전한 또래 문화를 만들고 평화롭고 안전한 학교생활 구축\n시민들의 지지와 다양한 경품 준비로 학생과 관객의 높은 호응을 얻음\n행사 뒤 환경정화 캠페인으로 환경의 소중함을 되새기고 시민 의식을 높임',
+      effect:'큰 무대 경험을 통해 끼와 꿈을 키우고 기능 역량 신장\n학교 교육에서 하기 어려운 큰 무대에서 다양한 공연 활동을 경험\n또래 친구들과 함께하는 단체 활동으로 공동체 의식과 의사소통 능력 향상'};}
+    var F=null; try{F=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+    var B=base(); if(!F||!Array.isArray(F.exp)) F=B; else Object.keys(B).forEach(function(k){if(F[k]===undefined) F[k]=B[k];});
+    var TEXT=['time','place','pres','sched','to','cc','no','sent','payer','mgr','mgrtel','prestel','addr','tel','fax','mail','people','prize','etc','cue','result','effect','date'];
+    function keep(){try{localStorage.setItem(KEY,JSON.stringify(F));}catch(e){}}
+    function num(v){var n=parseInt(String(v).replace(/[^0-9]/g,''),10); return isFinite(n)?n:0;}
+    function won(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+    function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function lines(t){return String(t||'').split('\n').map(function(x){return x.trim();}).filter(Boolean);}
+    function ymd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m?{y:+m[1],m:+m[2],d:+m[3]}:null;}
+    function kdate(s){var d=ymd(s); return d?d.y+'년 '+d.m+'월 '+d.d+'일':'';}
+    function wday(s){var d=ymd(s); return d?'('+'일월화수목금토'.charAt(new Date(d.y,d.m-1,d.d).getDay())+')':'';}
+    function pdate(s){var d=ymd(s); return d?d.y+'. '+('0'+d.m).slice(-2)+'. '+('0'+d.d).slice(-2)+'.':'';}
+    function spaced(n){n=String(n||'').replace(/\s+/g,''); return n.split('').join(' ');}
+    function total(){var t=0; F.exp.forEach(function(x){t+=x.u*x.c;}); return t;}
+    function groups(){var g=[], map={}; F.exp.forEach(function(x){var k=x.g||'기타'; if(!map[k]){map[k]={name:k,sum:0,rows:[]}; g.push(map[k]);} map[k].sum+=x.u*x.c; map[k].rows.push(x);}); return g;}
+    function chun(n){return won(Math.round(n/1000))+'천원';}
+    var TD='border:1px solid #000;padding:6px 8px;', TH=TD+'background:#E8EEF7;font-weight:bold;text-align:center;';
+    var WRAP='<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;color:#000;font-size:14px;line-height:1.6;min-width:640px">';
+    function H(t){return '<p style="font-size:16px;font-weight:bold;margin:20px 0 6px">○ '+t+'</p>';}
+    function UL(arr){return arr.map(function(x){return '<p style="margin:0 0 3px;padding-left:14px;text-indent:-10px">- '+esc(x)+'</p>';}).join('');}
+    function name(){return '제'+F.round+'회 청소년 재능 페스티벌';}
+    function docPlan(){
+      var d=ymd(F.date)||{y:'',m:'',d:''}, t=total(), h=WRAP;
+      h+='<p style="text-align:center;font-size:18px;margin:0">'+d.y+'년 광양교육사랑</p><p style="text-align:center;font-size:24px;font-weight:bold;margin:4px 0">'+name()+'</p><p style="text-align:center;font-size:22px;font-weight:bold;letter-spacing:10px;margin:4px 0 24px">사업계획서</p>';
+      h+=H('사업 개요')+UL(['사 업 명: '+name(),'사업기간: '+d.y+'년 9월 ~ '+d.m+'월','일    시: '+kdate(F.date)+wday(F.date)+' '+F.time,'장    소: '+F.place,'사업내용: 학교 동아리 학생들이 "꿈과 끼"를 발휘할 수 있는 장을 마련해 성장의 기회 제공','소요예산: '+chun(t)+' [보조금 '+chun(t)+']']);
+      h+=H('추진 방향')+UL(['학교 동아리와 유관 기관이 함께하는 캠페인 활동','공연, 전시, 체험 등 다양한 형태의 청소년 참여 프로그램 마련','청소년뿐만 아니라 가족들과 함께 즐길 수 있는 오감 만족 프로그램 진행','온·오프라인 홍보를 통해 시민들의 적극적인 관심과 참여 유도']);
+      h+=H('사업 목적 및 기획 의도')+'<p style="margin:0">학교 동아리를 통해 갈고닦은 청소년들의 끼를 청소년 페스티벌에서 펼칠 수 있도록 무대를 마련해 성장의 기회를 제공하고, 다양한 프로그램을 통해 청소년뿐만 아니라 시민들도 즐길 수 있는 축제를 추진하고자 함.</p>';
+      h+=H('세부 추진 일정')+'<table style="border-collapse:collapse;width:100%"><tr><th style="'+TH+'width:24%">추진 시기</th><th style="'+TH+'">세부 사업명(내용)</th><th style="'+TH+'width:12%">비고</th></tr>';
+      var sc=lines(F.sched).map(function(l){var i=l.search(/[,\t]/); return i<0?['',l]:[l.slice(0,i).trim(),l.slice(i+1).trim()];});
+      sc.push([kdate(F.date),name()+' 개최 ['+F.place+' '+F.time+']']);
+      sc.forEach(function(r){h+='<tr><td style="'+TD+'text-align:center">'+esc(r[0])+'</td><td style="'+TD+'">'+esc(r[1])+'</td><td style="'+TD+'"></td></tr>';});
+      h+='</table>'+H('기대 효과')+'<p style="margin:0">청소년들이 재능과 열정을 발휘할 수 있는 무대를 통해 자아 성취와 협동 정신을 기르고, 학교 폭력을 예방하며 건전한 또래 문화와 교우 문화를 만들어 평화롭고 안전한 학교생활을 이룸.</p>';
+      h+='<p style="font-size:16px;font-weight:bold;margin:24px 0 6px">■ 예산 집행 계획: '+chun(t)+' (보조금 '+chun(t)+')</p><table style="border-collapse:collapse;width:100%"><tr><th style="'+TH+'width:14%">예산 비목</th><th style="'+TH+'width:18%">금액 (단위: 원)</th><th style="'+TH+'">산출 기초</th><th style="'+TH+'width:10%">비고</th></tr>';
+      h+='<tr><td style="'+TD+'text-align:center;font-weight:bold">총계</td><td style="'+TD+'text-align:right;font-weight:bold">'+won(t)+'</td><td style="'+TD+'">보조금 '+won(t)+'원 (100%)</td><td style="'+TD+'"></td></tr>';
+      groups().forEach(function(g){h+='<tr><td style="'+TD+'text-align:center">'+esc(g.name)+'</td><td style="'+TD+'text-align:right">'+won(g.sum)+'</td><td style="'+TD+'">'+g.rows.map(function(x){return esc(x.d)+' '+won(x.u)+'원×'+x.c+esc(x.cu)+' = '+won(x.u*x.c)+'원';}).join('<br>')+'</td><td style="'+TD+'"></td></tr>';});
+      return h+'</table></div>';
+    }
+    function docLetter(){
+      var d=ymd(F.date)||{y:'',m:'',d:''}, t=total(), pres=F.pres, h=WRAP, L='border:1px solid #000;padding:7px 9px;', LH=L+'background:#F1F1F1;text-align:center;font-weight:bold;';
+      h+='<p style="text-align:center;font-size:26px;font-weight:bold;letter-spacing:8px;margin:0 0 22px">광양교육사랑</p>';
+      h+='<p style="margin:0">수 &nbsp; 신 : '+esc(F.to)+'</p><p style="margin:0">참 &nbsp; 조 : '+esc(F.cc)+'</p><p style="margin:0 0 6px;font-weight:bold">제 &nbsp; 목 : '+d.y+'년 '+name()+' 상장 수여 및 후원 명칭 사용승인 요청</p><hr style="border:0;border-top:2px solid #000;margin:0 0 16px">';
+      h+='<p style="margin:0 0 8px">1. 귀 청의 무궁한 발전을 기원합니다.</p>';
+      h+='<p style="margin:0 0 8px">2. 광양교육사랑은 '+d.y+'년 "'+name()+'('+pdate(F.date)+')"을 열어 청소년들이 "꿈과 끼"를 발휘할 수 있는 무대를 마련하고, 관내 초·중·고등학교 동아리 학생들에게 성장의 기회를 주고자 합니다.</p>';
+      h+='<p style="margin:0 0 8px">3. '+F.round+'회째 이어지는 청소년 페스티벌에 전라남도교육감 우등상 수여 및 후원 명칭 사용승인을 붙임과 같이 요청하오니 검토 후 승인하여 주시기 바랍니다.</p>';
+      h+='<p style="margin:14px 0 0">붙 &nbsp; 임 : 1. 사업계획서 1부</p><p style="margin:0;padding-left:62px">2. 행사 포스터 1부</p><p style="margin:0;padding-left:62px">3. 전라남도교육감 우등상 수여 및 후원 명칭 사용승인 신청서 1부. &nbsp;끝.</p>';
+      h+='<p style="text-align:center;font-size:22px;font-weight:bold;margin:44px 0 40px">광양교육사랑 회장 &nbsp; '+esc(spaced(pres))+'</p><hr style="border:0;border-top:2px solid #000;margin:0 0 8px">';
+      h+='<p style="margin:0">담당: '+esc(F.mgr)+(F.mgrtel?' ('+esc(F.mgrtel)+')':'')+' &nbsp;&nbsp; 회장: '+esc(pres)+(F.prestel?' ('+esc(F.prestel)+')':'')+'</p>';
+      h+='<p style="margin:0">시행: '+esc(F.no)+(F.sent?' ('+pdate(F.sent)+')':'')+'</p><p style="margin:0">주소: '+esc(F.addr)+'</p><p style="margin:0">전화: '+esc(F.tel)+' &nbsp; FAX: '+esc(F.fax)+' &nbsp; e-mail: '+esc(F.mail)+'</p>';
+      h+='<div style="page-break-before:always;break-before:page;height:26px"></div><p style="margin:0">&lt;서식1&gt;</p><p style="text-align:center;font-size:19px;font-weight:bold;margin:6px 0 14px">전라남도교육감 우등상 수여 및 후원 명칭 사용승인 신청서</p><table style="border-collapse:collapse;width:100%">';
+      function row(a,b){h+='<tr><th style="'+LH+'width:24%">'+a+'</th><td style="'+L+'">'+b+'</td></tr>';}
+      row('① 행 사 명','청소년 재능 페스티벌'); row('② 주최(주관)','단체명: 광양교육사랑 &nbsp;&nbsp; 대표자: '+esc(pres)); row('③ 기 &nbsp; 간',kdate(F.date)+' [1일간]');
+      row('④ 목 &nbsp; 적','청소년들이 재능과 열정을 발휘할 수 있는 무대를 통해 "꿈과 끼"를 성장시킬 수 있는 기회를 제공하기 위함'); row('⑤ 참가비 부담 여부','없음');
+      row('⑥ 소요 예산','금액: '+won(Math.round(t/10000))+'만 원 &nbsp;&nbsp; 부담자: '+esc(F.payer)+'<br>내역: '+groups().map(function(g){return esc(g.name)+' '+won(Math.round(g.sum/10000))+'만';}).join(', '));
+      row('⑦ 신청 사항','우등상 수여 — 상의 종류: 전라남도교육감상 / 수여 대상 인원: 대회 수상 1팀<br>후원 명칭 사용승인');
+      row('⑧ 기타 협조 요청 사항','광양 지역에서 청소년 페스티벌을 해마다 열어 '+F.round+'회째에 이르렀습니다. 이어지는 사업이 될 수 있도록 매년 상장 및 후원 명칭 사용을 요청드립니다.');
+      row('⑨ 신청자 연락처','소속: 광양교육사랑 &nbsp; 직위: 회장 &nbsp; 성명: '+esc(pres)+'<br>(사무실) '+esc(F.tel)+' &nbsp; (휴대전화) '+esc(F.prestel));
+      h+='</table><p style="text-align:center;margin:22px 0 6px">위와 같이 전라남도교육감 우등상 및 후원 명칭 사용을 승인 신청합니다.</p><p style="text-align:center;margin:0 0 18px">'+pdate(F.sent||'')+'</p>';
+      h+='<p style="text-align:right;margin:0">작성자 직위 : 광양교육사랑 회장</p><p style="text-align:right;margin:0 0 22px">성명 : '+esc(spaced(pres))+' &nbsp; (인)</p><p style="font-size:18px;font-weight:bold;margin:0">전라남도교육감 귀하</p>';
+      return h+'</div>';
+    }
+    function docReport(){
+      var d=ymd(F.date)||{y:'',m:'',d:''}, h=WRAP, when=kdate(F.date)+wday(F.date)+' '+F.time;
+      h+='<p style="text-align:center;font-size:22px;font-weight:bold;margin:0">'+d.y+'. '+name()+'</p><p style="text-align:center;font-size:22px;font-weight:bold;letter-spacing:8px;margin:4px 0 24px">결과보고서</p>';
+      h+=H('사업 개요')+UL(['사업명: '+name(),'목적: 청소년들이 재능과 열정을 발휘할 수 있는 여러 분야의 경연과 공연을 통해 끼와 꿈을 키울 기회를 주고, 청소년 문화에 대한 이해를 높임','일시: '+when,'대상: 관내 초·중·고등학생','장소: '+F.place,'주최·주관: 광양교육사랑']);
+      h+=H('추진 내용'); var body=[]; if(F.people.trim()) body.push('참여 인원: '+lines(F.people).join(' ')); lines(F.prize).forEach(function(x,i){body.push((i===0?'시상 내역: ':'')+x);}); body=body.concat(lines(F.etc));
+      h+=body.length?UL(body):'<p style="margin:0;color:#777">(참여 인원과 시상 내역을 위에 적어 주세요)</p>';
+      var cue=lines(F.cue).map(function(l){var c=l.split(l.indexOf('\t')>=0?'\t':','); for(var i=0;i<6;i++) c[i]=(c[i]||'').trim(); if(c.length>6) c[5]=c.slice(5).join(', ').trim(); return c.slice(0,6);});
+      if(cue.length){h+=H('당일 행사 큐시트')+'<table style="border-collapse:collapse;width:100%;font-size:13px"><tr>'+['순서','학교(학년)','시간','출연팀','참가 부문','곡명'].map(function(x){return '<th style="'+TH+'">'+x+'</th>';}).join('')+'</tr>';
+        cue.forEach(function(c){h+='<tr>'+c.map(function(x,i){return '<td style="'+TD+(i<3?'text-align:center':'')+'">'+esc(x)+'</td>';}).join('')+'</tr>';}); h+='</table>';}
+      h+=H('운영 결과')+UL(lines(F.result))+H('기대 효과')+UL(lines(F.effect));
+      return h+'<p style="text-align:center;font-size:18px;font-weight:bold;margin:36px 0 0">광양교육사랑 회장 &nbsp; '+esc(spaced(F.pres))+'</p></div>';
+    }
+    function draw(){
+      Array.prototype.forEach.call(document.querySelectorAll('#t-fest [data-fe]'),function(b){b.hidden=b.getAttribute('data-fe').split(' ').indexOf(F.kind)<0;});
+      $('fest-doc').innerHTML=F.kind==='letter'?docLetter():F.kind==='report'?docReport():docPlan();
+      Array.prototype.forEach.call(document.querySelectorAll('#fe-exp tbody tr'),function(tr,i){ if(F.exp[i]) tr.querySelector('.amt').textContent=won(F.exp[i].u*F.exp[i].c); });
+      say($('fe-msg'),name()+' · '+(kdate(F.date)||'날짜 없음')+(F.kind==='report'?'':' · 예산 합계 '+won(total())+'원'),'ok'); keep();
+    }
+    function form(){
+      $('fe-kind').value=F.kind; $('fe-round').value=F.round; TEXT.forEach(function(k){$('fe-'+k).value=F[k]||'';});
+      var tb=document.querySelector('#fe-exp tbody'); tb.textContent='';
+      F.exp.forEach(function(x,i){var tr=el('tr');
+        function cell(key,w,isNum,lab){var td=el('td'), inp=el('input'); inp.type='text'; inp.value=isNum?won(x[key]):x[key]; inp.setAttribute('aria-label',(i+1)+'번째 줄 '+lab); if(w) inp.style.width=w; if(isNum) inp.inputMode='numeric';
+          inp.addEventListener('input',function(){x[key]=isNum?num(inp.value):inp.value; draw();}); if(isNum) inp.addEventListener('blur',function(){inp.value=won(x[key]);}); td.appendChild(inp); tr.appendChild(td);}
+        cell('g','110px',false,'비목'); cell('d','',false,'내용'); cell('u','120px',true,'단가'); cell('c','64px',true,'수량'); cell('cu','64px',false,'단위');
+        tr.appendChild(el('td','amt',''));
+        var tdl=el('td'), b=el('button','btn del','지우기'); b.type='button'; b.setAttribute('aria-label',(i+1)+'번째 예산 줄 지우기'); b.addEventListener('click',function(){F.exp.splice(i,1); form();}); tdl.appendChild(b); tr.appendChild(tdl);
+        tb.appendChild(tr);});
+      draw();
+    }
+    $('fe-kind').addEventListener('change',function(){F.kind=this.value; draw();});
+    $('fe-round').addEventListener('input',function(){F.round=num(this.value); draw();});
+    TEXT.forEach(function(k){var f=function(){F[k]=$('fe-'+k).value; draw();}; $('fe-'+k).addEventListener('input',f); $('fe-'+k).addEventListener('change',f);});
+    $('fe-add').addEventListener('click',function(){var last=F.exp[F.exp.length-1]; F.exp.push({g:last?last.g:'',d:'',u:0,c:1,cu:'회'}); form();});
+    $('fe-reset').addEventListener('click',function(){ if(!window.confirm('고친 내용을 버리고 처음 값으로 되돌릴까요?')) return; var p=F.pres; F=base(); F.pres=p; form(); });
+    $('fe-next').addEventListener('click',function(){var d=ymd(F.date); if(!d){say($('fe-msg'),'행사 날짜를 먼저 넣어 주세요.','bad'); return;}
+      if(!window.confirm('제'+F.round+'회('+d.y+'년) 서류를 제'+(F.round+1)+'회('+(d.y+1)+'년) 것으로 바꿀까요?\n날짜의 연도와 추진 일정의 연도가 하나씩 올라갑니다.')) return;
+      F.round+=1; F.date=(d.y+1)+F.date.slice(4); F.sched=F.sched.split(String(d.y)+'년').join((d.y+1)+'년'); if(F.sent) F.sent=''; F.no=''; form();
+      say($('fe-msg'),'바꿨습니다. 행사 날짜의 "일"과 요일을 달력에 맞게 고쳐 주세요.','ok'); });
+    $('fe-print').addEventListener('click',function(){var w=window.open('','_blank'); if(!w){say($('fe-msg'),'새 창이 막혔습니다. 주소창 오른쪽의 "팝업 차단"을 풀고 다시 눌러 주세요.','bad'); return;}
+      w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(name())+'</title><style>@page{size:A4;margin:18mm}body{margin:0}</style></head><body>'+$('fest-doc').innerHTML+'</body></html>'); w.document.close(); w.focus(); setTimeout(function(){w.print();},300);});
+    $('fe-copy').addEventListener('click',function(){var r=document.createRange(); r.selectNodeContents($('fest-doc')); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ok=document.execCommand('copy');}catch(e){} sel.removeAllRanges();
+      say($('fe-msg'),ok?'복사했습니다. 한글 문서를 열고 Ctrl + V 로 붙여 넣으세요.':'복사하지 못했습니다. 서류를 마우스로 끌어 고른 뒤 Ctrl + C 를 눌러 주세요.',ok?'ok':'bad');});
+    window.GyeduFest=function(){ if(!F.pres&&C&&C.current) F.pres=C.current.president||''; if(C&&C.info){ if(!F.addr) F.addr=C.info.address||''; if(!F.tel) F.tel=C.info.phone||''; if(!F.mail) F.mail=C.info.email||''; } form(); };
+  })();
+
   (function(){
     var KEY='gyedu-plan';
     function base(){return {year:2027,members:31,fee:240000,
@@ -836,7 +1098,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   /* ---------- 사용 설명서 창 ---------- */
   /* 내용은 화면에 숨겨 둔 설명(#t-guide 의 장, 각 화면의 .how)에서 가져와 한 걸음씩 나눠 보여 준다. */
   var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['photos','사진 여러 장 올리기','m','how:t-photos'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],
-    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['plan','사업계획서 만들기','o','how:t-plan'],['roster','명부·비밀번호','o','how:t-roster']];
+    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['award','상장 만들기','o','how:t-award'],['fest','페스티벌 서류','o','how:t-fest'],['plan','사업계획서 만들기','o','how:t-plan'],['roster','명부·비밀번호','o','how:t-roster']];
   function stepsOf(src){
     var out=[], kind=src.slice(0,3), id=src.slice(4);
     if(kind==='how'){var box=$(id).querySelector('.how'); Array.prototype.forEach.call(box.querySelectorAll('li'),function(li){out.push(li.innerHTML);}); var p=box.querySelector('p'); if(p) out.push('<b>기억해 주세요</b><br>'+p.innerHTML); return out;}
@@ -849,7 +1111,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
   /* 걸음마다 가리킬 칸(없으면 가리키지 않는다). */
   var SPOT={photos:['ph-album','ph-date','ph-files','ph-cap','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
-    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],plan:['pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]']};
+    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],plan:['pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-kind','aw-round','aw-list','aw-view','aw-print']};
   var gList=[], gChap=0, gStep=0, gSteps=[], gBack=null, gTalk=false, gTimer=null, gSpot=null;
   var synth=window.speechSynthesis||null;
   function koVoice(){ if(!synth) return null; var v=synth.getVoices().filter(function(x){return /^ko/i.test(x.lang);}); return v[0]||null; }

@@ -645,7 +645,7 @@ footer .ph{color:#5A3B00}
     <div class="pres" id="c-pres"></div>
     <h2 class="t" style="margin-top:48px">인사말</h2>
     <p id="c-greeting" style="font-size:18px;max-width:38em;white-space:pre-line"></p>
-    <h2 class="t" style="margin-top:48px">자문위원</h2>
+    <h2 class="t" id="c-adv-h" style="margin-top:48px">자문위원</h2>
     <p id="c-advisers" style="font-size:18px"></p>
   </div></section>
   </div>
@@ -662,9 +662,9 @@ footer .ph{color:#5A3B00}
   <section class="block"><div class="wrap">
     <h2 class="t">조직도</h2>
     <div class="org">
-      <div class="org-row"><div class="org-box top"><b>회장</b><span id="og-president"></span></div><div class="org-box side-r"><b>감사</b><span id="og-audit"></span></div></div>
-      <div class="org-row"><div class="org-box"><b>상임부회장</b><span id="og-vice1"></span></div><div class="org-box"><b>부회장</b><span id="og-vice2"></span></div><div class="org-box"><b>이사</b></div></div>
-      <div class="org-row"><div class="org-box"><b>사무국</b><span id="og-office"></span><small>사무국장 · 사무차장</small></div><div class="org-box"><b>재무국</b><span id="og-money"></span><small>재무국장 · 재무차장</small></div></div>
+      <div class="org-row"><div class="org-box top"><b>회장</b></div><div class="org-box side-r"><b>감사</b></div></div>
+      <div class="org-row"><div class="org-box"><b>상임부회장</b></div><div class="org-box"><b>부회장</b></div><div class="org-box"><b>이사</b></div></div>
+      <div class="org-row"><div class="org-box"><b>사무국</b><small>사무국장 · 사무차장</small></div><div class="org-box"><b>재무국</b><small>재무국장 · 재무차장</small></div></div>
       <div class="org-row three"><div class="org-box leaf"><b>교육 분과</b></div><div class="org-box leaf"><b>봉사 분과</b></div><div class="org-box leaf"><b>홍보 분과</b></div></div>
     </div>
     <h2 class="t" style="margin-top:56px">하는 일</h2>
@@ -1079,8 +1079,8 @@ footer .ph{color:#5A3B00}
      아래 C는 기본값이다. data/content.json 이 있으면 그 내용으로 덮어쓴다. */
   var C={
     info:{greeting:'',address:'',phone:'',email:'',manager:'',kakaoUrl:'',fee:'',officePhone:'',sponsorUse:'',sponsorAccount:'',joinFormUrl:'',sheetUrl:''},
-    current:{gen:'제8대',year:'2025년',president:'정형기',since:'2024년 12월 27일 취임',photo:'img/president.jpg',advisers:'임원재 · 김재숙 · 김종현',
-      officers:[{role:'상임부회장',name:'문정은'},{role:'부회장',name:'김태우'},{role:'감사',name:'한재성 · 신은희'},{role:'사무국장',name:'송수정'},{role:'재무국장',name:'하태곤'}]},
+    current:{gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',
+      officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]},
     past:[{gen:'초대',name:'서옥란',year:''},{gen:'제2대',name:'',year:''},{gen:'제3대',name:'',year:''},{gen:'제4대',name:'조재인',year:''},{gen:'제5대',name:'',year:''},{gen:'제6대',name:'안영숙',year:'2023년'},{gen:'제7대',name:'전선미',year:'2024년'},{gen:'제8대',name:'정형기',year:'2025년'}],
     news:[{id:'ceremony',cat:'행사',title:'제7·8대 회장단 및 감사 이·취임식',date:'2024-12-27',body:'',img:'',legacy:'news-ceremony'}],
     events:[{date:'2024-12-27',title:'제7·8대 회장단 및 감사 이·취임식',info:'17:30 · 광양교육지원청 햇살동 시청각실',post:'ceremony'}],
@@ -1130,7 +1130,7 @@ footer .ph{color:#5A3B00}
     else{b.removeAttribute('href');b.removeAttribute('target');b.setAttribute('aria-disabled','true');b.style.opacity='.55';b.style.cursor='default';n.textContent=emptyText;}
   }
   /* 대수별 사무국장·재무국장. 아는 것만 적었다(제7대: 2024 조직도, 제8대: 이·취임식 리플릿). C.staff 에 같은 모양으로 넣으면 그것을 먼저 쓴다. */
-  var STAFF={'제7대':{office:'한재성',money:'임현정'},'제8대':{office:'송수정',money:'하태곤'}};
+  var STAFF={'제7대':{office:'한재성',money:'임현정'},'제8대':{office:'송수정',money:'하태곤'},'제10대':{office:'이정미',money:'김상미'}};
   function staffOpen(p){
     var keys=p.gen.split('·'), st=null; keys.forEach(function(k){var x=(C.staff&&C.staff[k])||STAFF[k]; if(x&&!st) st=x;}); st=st||{};
     byId('sf-gen').textContent=p.gen+' 회장'; byId('sf-name').textContent=p.name||''; byId('sf-year').textContent=p.year||'';
@@ -1144,7 +1144,7 @@ footer .ph{color:#5A3B00}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!byId('sf').hidden) staffClose();});
   function drawPres(){
     var c=C.current, box=byId('c-pres'); box.textContent='';
-    byId('c-advisers').textContent=c.advisers||'';
+    byId('c-advisers').textContent=c.advisers||''; byId('c-adv-h').hidden=!c.advisers;
     if(c.photo){var im=el('img'); im.src=c.photo; im.alt=c.gen+' 회장 사진'; box.appendChild(im);}
     var who=el('div','who'), pill=el('span','pill gold',c.gen+' 회장단'+(c.year?' · '+c.year:'')); pill.style.alignSelf='flex-start'; who.appendChild(pill);
     who.appendChild(el('strong',null,'회장 '+(c.president||'')));
@@ -1330,7 +1330,6 @@ footer .ph{color:#5A3B00}
   var KNOWN_PAST={'제2대':'서옥란','제3대':'김수미','제5대':'오수진','제9대':'문정은'};   /* 2024 조직도에 적힌 이름. 관리자가 직접 넣은 이름이 있으면 그것을 쓴다. */
   function drawExtra(){
     var c=C.current, who=function(role){var n=''; (c.officers||[]).forEach(function(o){if(o.role===role) n=o.name;}); return n;};
-    byId('og-president').textContent=c.president||''; byId('og-audit').textContent=who('감사'); byId('og-vice1').textContent=who('상임부회장'); byId('og-vice2').textContent=who('부회장'); byId('og-office').textContent=who('사무국장'); byId('og-money').textContent=who('재무국장');
     var lw=byId('c-laws'); lw.textContent='';
     C.laws.forEach(function(l){var row=el('div','file'); row.appendChild(el('span','pill','법규')); var m=el('span','meta'); m.appendChild(el('b',null,l.name)); if(l.date) m.appendChild(el('small',null,dot(l.date)+' 올림')); row.appendChild(m);
       if(l.path){var a=el('a','act','열기'); a.href=l.path; a.target='_blank'; a.rel='noopener'; row.appendChild(a);} else row.appendChild(el('span','none','문서 준비 중')); lw.appendChild(row);});
@@ -1463,7 +1462,9 @@ footer .ph{color:#5A3B00}
   })();
   fetch('data/content.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||typeof d!=='object') return;
-    ['info','current','banners'].forEach(function(k){if(d[k]&&typeof d[k]==='object'){for(var p in d[k]) C[k][p]=d[k][p];}});
+    var gn=function(x){return parseInt(String((x&&x.gen)||'').replace(/[^0-9]/g,''),10)||0;};
+    ['info','current','banners'].forEach(function(k){if(k==='current'&&gn(d[k])<gn(C.current)) return;   /* 예전 회장단이 저장돼 있으면 새 회장단을 그대로 둔다 */
+      if(d[k]&&typeof d[k]==='object'){for(var p in d[k]) C[k][p]=d[k][p];}});
     ['past','news','events','files','albums','photos','minutes','laws'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];});
     if(d.monthly&&Array.isArray(d.monthly.months)&&d.monthly.months.length===12) C.monthly=d.monthly;
     drawAll();
