@@ -474,11 +474,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     </div>
 
     <div class="pane card" id="t-fest">
-      <h2>청소년 재능 페스티벌 서류 만들기</h2><p class="d">회차와 날짜만 바꾸면 사업계획서, 교육청에 보내는 공문, 결과보고서가 저절로 만들어집니다. 예산 합계도 자동으로 계산합니다.</p>
-      <details class="how" open><summary>만드는 방법</summary><ol><li><b>어떤 서류</b>인지 고릅니다. 사업계획서, 공문, 결과보고서 가운데 하나입니다.</li><li>내년 것을 만들려면 <b>다음 해 서류로 바꾸기</b>를 누릅니다. 회차와 연도가 하나씩 올라갑니다.</li><li><b>회차, 행사 날짜, 시간, 장소</b>를 확인합니다.</li><li><b>예산</b> 표에서 단가와 수량을 고칩니다. 금액과 합계가 저절로 바뀝니다.</li><li>아래 <b>완성된 서류</b>를 확인하고 <b>인쇄·PDF로 저장</b>을 누릅니다. 한글에 붙이려면 <b>복사</b>를 누릅니다.</li></ol><p>적은 내용은 이 컴퓨터에만 남습니다. 홈페이지에는 올라가지 않습니다.</p></details>
+      <h2 id="fe-h">행사 서류 만들기</h2><p class="d">회차와 날짜만 바꾸면 사업계획서와 결과보고서가 저절로 만들어집니다. 예산 합계도 자동으로 계산합니다.</p>
+      <details class="how" open><summary>만드는 방법</summary><ol><li><b>어떤 서류</b>인지 고릅니다. 사업계획서나 결과보고서입니다. 청소년 페스티벌은 교육청 공문도 있습니다.</li><li>내년 것을 만들려면 <b>다음 해 서류로 바꾸기</b>를 누릅니다. 회차와 연도가 하나씩 올라갑니다.</li><li><b>회차, 행사 날짜, 시간, 장소</b>를 확인합니다.</li><li><b>예산</b> 표에서 단가와 수량을 고칩니다. 금액과 합계가 저절로 바뀝니다.</li><li>아래 <b>완성된 서류</b>를 확인하고 <b>인쇄·PDF로 저장</b>을 누릅니다. 한글에 붙이려면 <b>복사</b>를 누릅니다.</li></ol><p>적은 내용은 이 컴퓨터에만 남습니다. 홈페이지에는 올라가지 않습니다.</p></details>
       <label for="fe-kind">어떤 서류</label>
       <select id="fe-kind"><option value="plan">사업계획서</option><option value="letter">공문 – 교육감상 수여·후원 명칭 사용승인 요청</option><option value="report">결과보고서</option></select>
       <div class="row2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+        <div style="grid-column:1/-1"><label for="fe-ename">행사 이름</label><input type="text" id="fe-ename"></div>
         <div><label for="fe-round">회차</label><input type="text" id="fe-round" inputmode="numeric"></div>
         <div><label for="fe-date">행사 날짜</label><input type="date" id="fe-date"></div>
         <div><label for="fe-time">시간</label><input type="text" id="fe-time"></div>
@@ -487,6 +488,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       </div>
       <p style="margin:14px 0 0"><button class="btn" type="button" id="fe-next" style="margin-top:0">다음 해 서류로 바꾸기</button> <button class="btn sub" type="button" id="fe-reset" style="margin-top:0">처음 값으로 되돌리기</button></p>
 
+      <div data-fe="plan report">
+        <label for="fe-purpose" style="margin-top:20px">목적 (계획서와 결과보고서에 들어갑니다)</label><textarea id="fe-purpose" rows="3"></textarea>
+        <div class="row2"><div><label for="fe-target">대상</label><input type="text" id="fe-target"></div><div><label for="fe-fund">예산 출처 (없으면 비워 둡니다)</label><input type="text" id="fe-fund" placeholder="보조금"></div></div>
+      </div>
       <div data-fe="plan letter">
         <h3 style="margin-top:26px">예산</h3>
         <div class="tblscroll"><table class="pl-tbl" id="fe-exp"><thead><tr><th>비목</th><th>내용</th><th>단가(원)</th><th>수량</th><th>단위</th><th>금액</th><th></th></tr></thead><tbody></tbody></table></div>
@@ -495,6 +500,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       <div data-fe="plan">
         <h3 style="margin-top:26px">세부 추진 일정 (한 줄에 하나씩, "시기, 내용")</h3>
         <textarea id="fe-sched" rows="7"></textarea>
+        <label for="fe-content">사업 내용 (한 문장)</label><textarea id="fe-content" rows="2"></textarea>
+        <label for="fe-dirs">추진 방향 (한 줄에 하나씩)</label><textarea id="fe-dirs" rows="4"></textarea>
+        <label for="fe-peffect">기대 효과</label><textarea id="fe-peffect" rows="3"></textarea>
       </div>
       <div data-fe="letter">
         <h3 style="margin-top:26px">공문에 들어갈 것</h3>
@@ -649,21 +657,29 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
 
   /* ---------- 화면 ---------- */
-  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','페스티벌 서류','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
+  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','행사 서류','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
   function showTab(id){ if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); if(t[0]===id) $('back-where').textContent=t[1];});
     $('tabs').hidden=true; document.querySelector('#p-work .hello').hidden=true; $('backbar').hidden=false; window.scrollTo(0,0);}
   function showHome(){ TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
-  var GROUPS=[['올리기','정회원·임원 모두',['post','photos','file','event']],['홈페이지 꾸미기','임원',['banner','info','pres','list']],['서류 자동으로 만들기','임원',['minutes','award','fest','plan']],['관리','임원',['roster']]];
-  var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
+  var GROUPS=[['올리기','정회원·임원 모두',['post','photos','file','event']],['홈페이지 꾸미기','임원',['banner','info','pres','list']],['서류 자동으로 만들기','임원',['min-m','min-b','plan','ev-fest','ev-dongyo','ev-bomul','ev-etc','award']],['관리','임원',['roster']]];
+  var VT={'min-m':{tab:'minutes',t:'월례 회의록',i:'📒',d:'달마다 여는 월례회의 기록',pre:function(){$('mi-type').value='monthly'; $('mi-type').dispatchEvent(new Event('change'));}},
+    'min-b':{tab:'minutes',t:'이사회 회의록',i:'📔',d:'이사회 회의 기록',pre:function(){$('mi-type').value='board'; $('mi-type').dispatchEvent(new Event('change'));}},
+    'ev-fest':{tab:'fest',t:'청소년 페스티벌',i:'🎤',d:'계획서, 교육청 공문, 결과보고서',pre:function(){window.GyeduFest('fest');}},
+    'ev-dongyo':{tab:'fest',t:'환경 동요제',i:'🎵',d:'계획서, 결과보고서',pre:function(){window.GyeduFest('dongyo');}},
+    'ev-bomul':{tab:'fest',t:'보물섬 나눔장터',i:'♻️',d:'계획서, 결과보고서',pre:function(){window.GyeduFest('bomul');}},
+    'ev-etc':{tab:'fest',t:'그 밖의 행사',i:'🗂️',d:'워크숍, 캠페인, 간담회 등',pre:function(){window.GyeduFest('etc');}}};
+  var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산(안)'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
     $('who').textContent=role==='o'?'임원으로 들어옴':'정회원으로 들어옴'; $('logout').hidden=false;
     var box=$('tabs'); box.textContent='';
-    GROUPS.forEach(function(g){ var ids=g[2].filter(function(id){return TABS.some(function(t){return t[0]===id&&(t[2]!=='o'||role==='o');});}); if(!ids.length) return;
+    var used={};
+    GROUPS.forEach(function(g){ var ids=g[2].filter(function(id){var tab=VT[id]?VT[id].tab:id; return TABS.some(function(t){return t[0]===tab&&(t[2]!=='o'||role==='o');});}); if(!ids.length) return;
       var h=el('h3',null,g[0]); h.appendChild(el('small',null,g[1])); box.appendChild(h); var grid=el('div','grid'); box.appendChild(grid);
-      ids.forEach(function(id){ var t=TABS.filter(function(x){return x[0]===id;})[0], b=el('button'); b.type='button'; b.id='tab-'+id;
-        var ic=el('i',null,TILE[id][0]); ic.setAttribute('aria-hidden','true'); b.appendChild(ic); b.appendChild(el('b',null,t[1])); b.appendChild(el('span',null,TILE[id][1]));
-        b.addEventListener('click',function(){showTab(id);}); grid.appendChild(b); }); });
+      ids.forEach(function(id){ var v=VT[id], tab=v?v.tab:id, t=TABS.filter(function(x){return x[0]===tab;})[0], b=el('button'), title=v?v.t:(id==='plan'?'사업계획서 및 예산서':t[1]); b.type='button';
+        b.id=used[tab]?'tile-'+id:'tab-'+tab; used[tab]=true; b.setAttribute('data-tile',id);
+        var ic=el('i',null,v?v.i:TILE[id][0]); ic.setAttribute('aria-hidden','true'); b.appendChild(ic); b.appendChild(el('b',null,title)); b.appendChild(el('span',null,v?v.d:TILE[id][1]));
+        b.addEventListener('click',function(){ if(v&&v.pre) v.pre(); showTab(tab); $('back-where').textContent=title; }); grid.appendChild(b); }); });
     $('po-date').value=today(); $('ev-date').value=today(); $('ph-date').value=today(); if(!$('mi-date').value){$('mi-date').value=today(); $('mi-date').dispatchEvent(new Event('change'));}
     drawAll(); showHome();
   }
@@ -964,22 +980,37 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   /* 2027년 활동계획 및 사업계획예산(안)을 바탕으로 한다. 금액 = 단가 × 횟수 (× 회원 수), 예비비 = 수입 − 지출. */
   /* ----- 청소년 재능 페스티벌 서류: 사업계획서 · 공문 · 결과보고서 ----- */
   (function(){
-    var KEY='gyedu-fest';
-    function base(){return {kind:'plan',round:11,date:'2026-11-07',time:'13시-18시',place:'광양읍 서천변 일원',pres:'',
-      exp:[{g:'임차료',d:'무대 영상장치 임차',u:3000000,c:1,cu:'회'},{g:'임차료',d:'음향 및 발전기 임차',u:2000000,c:1,cu:'회'},{g:'임차료',d:'천막·탁자·의자 임차',u:1000000,c:1,cu:'회'},
+    var EV='fest';
+    function KEYOF(ev){return ev==='fest'?'gyedu-fest':'gyedu-fest-'+ev;}
+    var FEST_EXP=[{g:'임차료',d:'무대 영상장치 임차',u:3000000,c:1,cu:'회'},{g:'임차료',d:'음향 및 발전기 임차',u:2000000,c:1,cu:'회'},{g:'임차료',d:'천막·탁자·의자 임차',u:1000000,c:1,cu:'회'},
         {g:'출연료',d:'식전공연 및 축하공연',u:600000,c:1,cu:'식'},{g:'출연료',d:'사회자',u:400000,c:1,cu:'명'},{g:'출연료',d:'심사위원',u:100000,c:4,cu:'명'},
         {g:'홍보비',d:'무대 현수막',u:200000,c:1,cu:'매'},{g:'홍보비',d:'홍보 현수막(각 학교 입구)',u:100000,c:20,cu:'매'},{g:'홍보비',d:'홍보 포스터',u:5000,c:30,cu:'매'},{g:'홍보비',d:'초대장 제작',u:2000,c:50,cu:'매'},{g:'홍보비',d:'신문 광고',u:200000,c:1,cu:'식'},
         {g:'운영용품',d:'트로피 제작(대상·최우수상·우수상)',u:200000,c:3,cu:'개'},{g:'운영용품',d:'상장 제작',u:8000,c:18,cu:'개'},{g:'운영용품',d:'추진 물품 구입(생수·문구류·종량제봉투)',u:306000,c:1,cu:'식'},
-        {g:'급량비',d:'행사 진행 식대',u:10000,c:40,cu:'명'}],
-      sched:'2026년 9월 초, 행사추진위원회 구성 및 1·2·3차 회의 간담회\n2026년 9월~10월, 학교 및 동아리를 방문하여 추진 사업 홍보 및 활동 전개\n2026년 9월~10월, 포스터·현수막 게첨 및 홍보 활동\n2026년 10월 중, 신청 서류 접수 및 관계자 초대장 발송, 추진위 중간 점검\n2026년 10월 중, 신청 서류 마감 및 추진위 최종 점검',
-      to:'전라남도교육청',cc:'민주생활교육과/민주인권팀',no:'',sent:'',payer:'광양시 · 광양교육지원청',mgr:'',mgrtel:'',prestel:'',addr:'',tel:'',fax:'',mail:'',
-      people:'',prize:'대상 1팀 – 트로피 및 상금\n최우수상 1팀 – 트로피 및 상금\n우수상 1팀 – 트로피 및 상금\n장려상 2팀 – 상장 및 상금\n인기상 1팀 – 상장 및 상금',etc:'',cue:'',
-      result:'청소년들이 재능과 열정을 발휘할 수 있는 큰 무대를 통해 자아 성취 및 협동 정신 함양\n동아리 활동을 통해 건전한 또래 문화를 만들고 평화롭고 안전한 학교생활 구축\n시민들의 지지와 다양한 경품 준비로 학생과 관객의 높은 호응을 얻음\n행사 뒤 환경정화 캠페인으로 환경의 소중함을 되새기고 시민 의식을 높임',
-      effect:'큰 무대 경험을 통해 끼와 꿈을 키우고 기능 역량 신장\n학교 교육에서 하기 어려운 큰 무대에서 다양한 공연 활동을 경험\n또래 친구들과 함께하는 단체 활동으로 공동체 의식과 의사소통 능력 향상'};}
-    var F=null; try{F=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-    var B=base(); if(!F||!Array.isArray(F.exp)) F=B; else Object.keys(B).forEach(function(k){if(F[k]===undefined) F[k]=B[k];});
-    var TEXT=['time','place','pres','sched','to','cc','no','sent','payer','mgr','mgrtel','prestel','addr','tel','fax','mail','people','prize','etc','cue','result','effect','date'];
-    function keep(){try{localStorage.setItem(KEY,JSON.stringify(F));}catch(e){}}
+        {g:'급량비',d:'행사 진행 식대',u:10000,c:40,cu:'명'}];
+    var BLANK_EXP=[{g:'임차료',d:'',u:0,c:1,cu:'회'},{g:'홍보비',d:'현수막',u:0,c:1,cu:'매'},{g:'운영용품',d:'',u:0,c:1,cu:'식'},{g:'급량비',d:'행사 진행 식대',u:10000,c:0,cu:'명'}];
+    var PRE={
+      fest:{ename:'청소년 재능 페스티벌',round:11,date:'2026-11-07',time:'13시-18시',place:'광양읍 서천변 일원',fund:'보조금',target:'관내 초·중·고등학생',exp:FEST_EXP,
+        content:'학교 동아리 학생들이 "꿈과 끼"를 발휘할 수 있는 장을 마련해 성장의 기회 제공',
+        dirs:'학교 동아리와 유관 기관이 함께하는 캠페인 활동\n공연, 전시, 체험 등 다양한 형태의 청소년 참여 프로그램 마련\n청소년뿐만 아니라 가족들과 함께 즐길 수 있는 오감 만족 프로그램 진행\n온·오프라인 홍보를 통해 시민들의 적극적인 관심과 참여 유도',
+        purpose:'학교 동아리를 통해 갈고닦은 청소년들의 끼를 청소년 페스티벌에서 펼칠 수 있도록 무대를 마련해 성장의 기회를 제공하고, 다양한 프로그램을 통해 청소년뿐만 아니라 시민들도 즐길 수 있는 축제를 추진하고자 함.',
+        peffect:'청소년들이 재능과 열정을 발휘할 수 있는 무대를 통해 자아 성취와 협동 정신을 기르고, 학교 폭력을 예방하며 건전한 또래 문화와 교우 문화를 만들어 평화롭고 안전한 학교생활을 이룸.',
+        sched:'2026년 9월 초, 행사추진위원회 구성 및 1·2·3차 회의 간담회\n2026년 9월~10월, 학교 및 동아리를 방문하여 추진 사업 홍보 및 활동 전개\n2026년 9월~10월, 포스터·현수막 게첨 및 홍보 활동\n2026년 10월 중, 신청 서류 접수 및 관계자 초대장 발송, 추진위 중간 점검\n2026년 10월 중, 신청 서류 마감 및 추진위 최종 점검',
+        prize:'대상 1팀 – 트로피 및 상금\n최우수상 1팀 – 트로피 및 상금\n우수상 1팀 – 트로피 및 상금\n장려상 2팀 – 상장 및 상금\n인기상 1팀 – 상장 및 상금',
+        result:'청소년들이 재능과 열정을 발휘할 수 있는 큰 무대를 통해 자아 성취 및 협동 정신 함양\n동아리 활동을 통해 건전한 또래 문화를 만들고 평화롭고 안전한 학교생활 구축\n시민들의 지지와 다양한 경품 준비로 학생과 관객의 높은 호응을 얻음\n행사 뒤 환경정화 캠페인으로 환경의 소중함을 되새기고 시민 의식을 높임',
+        effect:'큰 무대 경험을 통해 끼와 꿈을 키우고 기능 역량 신장\n학교 교육에서 하기 어려운 큰 무대에서 다양한 공연 활동을 경험\n또래 친구들과 함께하는 단체 활동으로 공동체 의식과 의사소통 능력 향상'},
+      dongyo:{ename:'광양사랑 지구사랑 환경 동요 부르기 대회',round:15,date:'2027-11-23',time:'',place:'',fund:'',target:'',exp:BLANK_EXP,
+        content:'환경을 주제로 한 동요 부르기 대회',dirs:'',purpose:'',peffect:'',sched:'',prize:'',result:'',effect:''},
+      bomul:{ename:'[환경의 날] 재활용 나눔장터 광양보물섬',round:16,date:'2027-06-06',time:'',place:'',fund:'',target:'광양 시민',exp:BLANK_EXP,
+        content:'환경의 날을 맞아 쓰지 않는 물건을 나누고 다시 쓰는 재활용 나눔장터',dirs:'',purpose:'',peffect:'',sched:'',prize:'',result:'',effect:''},
+      etc:{ename:'',round:0,date:'',time:'',place:'',fund:'',target:'',exp:BLANK_EXP,content:'',dirs:'',purpose:'',peffect:'',sched:'',prize:'',result:'',effect:''}};
+    function base(ev){var p=PRE[ev||EV]||PRE.etc, o={kind:'plan',pres:'',to:'전라남도교육청',cc:'민주생활교육과/민주인권팀',no:'',sent:'',payer:'광양시 · 광양교육지원청',mgr:'',mgrtel:'',prestel:'',addr:'',tel:'',fax:'',mail:'',people:'',etc:'',cue:''};
+      Object.keys(p).forEach(function(k){o[k]=k==='exp'?JSON.parse(JSON.stringify(p[k])):p[k];}); return o;}
+    var F=null;
+    function load(ev){EV=PRE[ev]?ev:'fest'; F=null; try{F=JSON.parse(localStorage.getItem(KEYOF(EV))||'null');}catch(e){}
+      var B=base(EV); if(!F||!Array.isArray(F.exp)) F=B; else Object.keys(B).forEach(function(k){if(F[k]===undefined) F[k]=B[k];}); if(EV!=='fest'&&F.kind==='letter') F.kind='plan';}
+    load('fest');
+    var TEXT=['ename','content','dirs','peffect','purpose','target','fund','time','place','pres','sched','to','cc','no','sent','payer','mgr','mgrtel','prestel','addr','tel','fax','mail','people','prize','etc','cue','result','effect','date'];
+    function keep(){try{localStorage.setItem(KEYOF(EV),JSON.stringify(F));}catch(e){}}
     function num(v){var n=parseInt(String(v).replace(/[^0-9]/g,''),10); return isFinite(n)?n:0;}
     function won(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
     function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -996,20 +1027,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     var WRAP='<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;color:#000;font-size:14px;line-height:1.6;min-width:640px">';
     function H(t){return '<p style="font-size:16px;font-weight:bold;margin:20px 0 6px">○ '+t+'</p>';}
     function UL(arr){return arr.map(function(x){return '<p style="margin:0 0 3px;padding-left:14px;text-indent:-10px">- '+esc(x)+'</p>';}).join('');}
-    function name(){return '제'+F.round+'회 청소년 재능 페스티벌';}
+    function name(){return (F.round?'제'+F.round+'회 ':'')+(F.ename||'행사');}
     function docPlan(){
       var d=ymd(F.date)||{y:'',m:'',d:''}, t=total(), h=WRAP;
       h+='<p style="text-align:center;font-size:18px;margin:0">'+d.y+'년 광양교육사랑</p><p style="text-align:center;font-size:24px;font-weight:bold;margin:4px 0">'+name()+'</p><p style="text-align:center;font-size:22px;font-weight:bold;letter-spacing:10px;margin:4px 0 24px">사업계획서</p>';
-      h+=H('사업 개요')+UL(['사 업 명: '+name(),'사업기간: '+d.y+'년 9월 ~ '+d.m+'월','일    시: '+kdate(F.date)+wday(F.date)+' '+F.time,'장    소: '+F.place,'사업내용: 학교 동아리 학생들이 "꿈과 끼"를 발휘할 수 있는 장을 마련해 성장의 기회 제공','소요예산: '+chun(t)+' [보조금 '+chun(t)+']']);
-      h+=H('추진 방향')+UL(['학교 동아리와 유관 기관이 함께하는 캠페인 활동','공연, 전시, 체험 등 다양한 형태의 청소년 참여 프로그램 마련','청소년뿐만 아니라 가족들과 함께 즐길 수 있는 오감 만족 프로그램 진행','온·오프라인 홍보를 통해 시민들의 적극적인 관심과 참여 유도']);
-      h+=H('사업 목적 및 기획 의도')+'<p style="margin:0">학교 동아리를 통해 갈고닦은 청소년들의 끼를 청소년 페스티벌에서 펼칠 수 있도록 무대를 마련해 성장의 기회를 제공하고, 다양한 프로그램을 통해 청소년뿐만 아니라 시민들도 즐길 수 있는 축제를 추진하고자 함.</p>';
+      h+=H('사업 개요')+UL(['사 업 명: '+name(),'사업기간: '+d.y+'년 '+Math.max(1,(d.m||3)-2)+'월 ~ '+d.m+'월','일    시: '+kdate(F.date)+wday(F.date)+' '+F.time,'장    소: '+F.place,'사업내용: '+F.content,'소요예산: '+chun(t)+(F.fund?' ['+F.fund+' '+chun(t)+']':'')]);
+      if(lines(F.dirs).length) h+=H('추진 방향')+UL(lines(F.dirs));
+      h+=H('사업 목적 및 기획 의도')+'<p style="margin:0">'+(esc(F.purpose).replace(/\n/g,'<br>')||'<span style="color:#777">(목적을 위에 적어 주세요)</span>')+'</p>';
       h+=H('세부 추진 일정')+'<table style="border-collapse:collapse;width:100%"><tr><th style="'+TH+'width:24%">추진 시기</th><th style="'+TH+'">세부 사업명(내용)</th><th style="'+TH+'width:12%">비고</th></tr>';
       var sc=lines(F.sched).map(function(l){var i=l.search(/[,\t]/); return i<0?['',l]:[l.slice(0,i).trim(),l.slice(i+1).trim()];});
       sc.push([kdate(F.date),name()+' 개최 ['+F.place+' '+F.time+']']);
       sc.forEach(function(r){h+='<tr><td style="'+TD+'text-align:center">'+esc(r[0])+'</td><td style="'+TD+'">'+esc(r[1])+'</td><td style="'+TD+'"></td></tr>';});
-      h+='</table>'+H('기대 효과')+'<p style="margin:0">청소년들이 재능과 열정을 발휘할 수 있는 무대를 통해 자아 성취와 협동 정신을 기르고, 학교 폭력을 예방하며 건전한 또래 문화와 교우 문화를 만들어 평화롭고 안전한 학교생활을 이룸.</p>';
-      h+='<p style="font-size:16px;font-weight:bold;margin:24px 0 6px">■ 예산 집행 계획: '+chun(t)+' (보조금 '+chun(t)+')</p><table style="border-collapse:collapse;width:100%"><tr><th style="'+TH+'width:14%">예산 비목</th><th style="'+TH+'width:18%">금액 (단위: 원)</th><th style="'+TH+'">산출 기초</th><th style="'+TH+'width:10%">비고</th></tr>';
-      h+='<tr><td style="'+TD+'text-align:center;font-weight:bold">총계</td><td style="'+TD+'text-align:right;font-weight:bold">'+won(t)+'</td><td style="'+TD+'">보조금 '+won(t)+'원 (100%)</td><td style="'+TD+'"></td></tr>';
+      h+='</table>'; if(F.peffect.trim()) h+=H('기대 효과')+'<p style="margin:0">'+esc(F.peffect).replace(/\n/g,'<br>')+'</p>';
+      h+='<p style="font-size:16px;font-weight:bold;margin:24px 0 6px">■ 예산 집행 계획: '+chun(t)+(F.fund?' ('+esc(F.fund)+' '+chun(t)+')':'')+'</p><table style="border-collapse:collapse;width:100%"><tr><th style="'+TH+'width:14%">예산 비목</th><th style="'+TH+'width:18%">금액 (단위: 원)</th><th style="'+TH+'">산출 기초</th><th style="'+TH+'width:10%">비고</th></tr>';
+      h+='<tr><td style="'+TD+'text-align:center;font-weight:bold">총계</td><td style="'+TD+'text-align:right;font-weight:bold">'+won(t)+'</td><td style="'+TD+'">'+(F.fund?esc(F.fund)+' '+won(t)+'원 (100%)':'')+'</td><td style="'+TD+'"></td></tr>';
       groups().forEach(function(g){h+='<tr><td style="'+TD+'text-align:center">'+esc(g.name)+'</td><td style="'+TD+'text-align:right">'+won(g.sum)+'</td><td style="'+TD+'">'+g.rows.map(function(x){return esc(x.d)+' '+won(x.u)+'원×'+x.c+esc(x.cu)+' = '+won(x.u*x.c)+'원';}).join('<br>')+'</td><td style="'+TD+'"></td></tr>';});
       return h+'</table></div>';
     }
@@ -1039,16 +1070,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     function docReport(){
       var d=ymd(F.date)||{y:'',m:'',d:''}, h=WRAP, when=kdate(F.date)+wday(F.date)+' '+F.time;
       h+='<p style="text-align:center;font-size:22px;font-weight:bold;margin:0">'+d.y+'. '+name()+'</p><p style="text-align:center;font-size:22px;font-weight:bold;letter-spacing:8px;margin:4px 0 24px">결과보고서</p>';
-      h+=H('사업 개요')+UL(['사업명: '+name(),'목적: 청소년들이 재능과 열정을 발휘할 수 있는 여러 분야의 경연과 공연을 통해 끼와 꿈을 키울 기회를 주고, 청소년 문화에 대한 이해를 높임','일시: '+when,'대상: 관내 초·중·고등학생','장소: '+F.place,'주최·주관: 광양교육사랑']);
+      h+=H('사업 개요')+UL(['사업명: '+name()].concat(F.purpose.trim()?['목적: '+lines(F.purpose).join(' ')]:[],['일시: '+when],F.target?['대상: '+F.target]:[],['장소: '+F.place,'주최·주관: 광양교육사랑']));
       h+=H('추진 내용'); var body=[]; if(F.people.trim()) body.push('참여 인원: '+lines(F.people).join(' ')); lines(F.prize).forEach(function(x,i){body.push((i===0?'시상 내역: ':'')+x);}); body=body.concat(lines(F.etc));
       h+=body.length?UL(body):'<p style="margin:0;color:#777">(참여 인원과 시상 내역을 위에 적어 주세요)</p>';
       var cue=lines(F.cue).map(function(l){var c=l.split(l.indexOf('\t')>=0?'\t':','); for(var i=0;i<6;i++) c[i]=(c[i]||'').trim(); if(c.length>6) c[5]=c.slice(5).join(', ').trim(); return c.slice(0,6);});
       if(cue.length){h+=H('당일 행사 큐시트')+'<table style="border-collapse:collapse;width:100%;font-size:13px"><tr>'+['순서','학교(학년)','시간','출연팀','참가 부문','곡명'].map(function(x){return '<th style="'+TH+'">'+x+'</th>';}).join('')+'</tr>';
         cue.forEach(function(c){h+='<tr>'+c.map(function(x,i){return '<td style="'+TD+(i<3?'text-align:center':'')+'">'+esc(x)+'</td>';}).join('')+'</tr>';}); h+='</table>';}
-      h+=H('운영 결과')+UL(lines(F.result))+H('기대 효과')+UL(lines(F.effect));
+      if(lines(F.result).length) h+=H('운영 결과')+UL(lines(F.result)); if(lines(F.effect).length) h+=H('기대 효과')+UL(lines(F.effect));
       return h+'<p style="text-align:center;font-size:18px;font-weight:bold;margin:36px 0 0">광양교육사랑 회장 &nbsp; '+esc(spaced(F.pres))+'</p></div>';
     }
     function draw(){
+      $('fe-h').textContent=(F.ename||'행사')+' 서류 만들기'; var lo=$('fe-kind').querySelector('option[value=letter]'); lo.hidden=lo.disabled=EV!=='fest';
       Array.prototype.forEach.call(document.querySelectorAll('#t-fest [data-fe]'),function(b){b.hidden=b.getAttribute('data-fe').split(' ').indexOf(F.kind)<0;});
       $('fest-doc').innerHTML=F.kind==='letter'?docLetter():F.kind==='report'?docReport():docPlan();
       Array.prototype.forEach.call(document.querySelectorAll('#fe-exp tbody tr'),function(tr,i){ if(F.exp[i]) tr.querySelector('.amt').textContent=won(F.exp[i].u*F.exp[i].c); });
@@ -1079,7 +1111,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(name())+'</title><style>@page{size:A4;margin:18mm}body{margin:0}</style></head><body>'+$('fest-doc').innerHTML+'</body></html>'); w.document.close(); w.focus(); setTimeout(function(){w.print();},300);});
     $('fe-copy').addEventListener('click',function(){var r=document.createRange(); r.selectNodeContents($('fest-doc')); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ok=document.execCommand('copy');}catch(e){} sel.removeAllRanges();
       say($('fe-msg'),ok?'복사했습니다. 한글 문서를 열고 Ctrl + V 로 붙여 넣으세요.':'복사하지 못했습니다. 서류를 마우스로 끌어 고른 뒤 Ctrl + C 를 눌러 주세요.',ok?'ok':'bad');});
-    window.GyeduFest=function(){ if(!F.pres&&C&&C.current) F.pres=C.current.president||''; if(C&&C.info){ if(!F.addr) F.addr=C.info.address||''; if(!F.tel) F.tel=C.info.phone||''; if(!F.mail) F.mail=C.info.email||''; } form(); };
+    window.GyeduFest=function(ev){ if(ev&&ev!==EV) load(ev); if(!F.pres&&C&&C.current) F.pres=C.current.president||''; if(C&&C.info){ if(!F.addr) F.addr=C.info.address||''; if(!F.tel) F.tel=C.info.phone||''; if(!F.mail) F.mail=C.info.email||''; } form(); };
   })();
 
   (function(){
@@ -1150,7 +1182,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   /* ---------- 사용 설명서 창 ---------- */
   /* 내용은 화면에 숨겨 둔 설명(#t-guide 의 장, 각 화면의 .how)에서 가져와 한 걸음씩 나눠 보여 준다. */
   var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['photos','사진 여러 장 올리기','m','how:t-photos'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],
-    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['award','상장 만들기','o','how:t-award'],['fest','페스티벌 서류','o','how:t-fest'],['plan','사업계획서 만들기','o','how:t-plan'],['roster','명부·비밀번호','o','how:t-roster']];
+    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['award','상장 만들기','o','how:t-award'],['fest','행사 서류 만들기','o','how:t-fest'],['plan','사업계획서 만들기','o','how:t-plan'],['roster','명부·비밀번호','o','how:t-roster']];
   function stepsOf(src){
     var out=[], kind=src.slice(0,3), id=src.slice(4);
     if(kind==='how'){var box=$(id).querySelector('.how'); Array.prototype.forEach.call(box.querySelectorAll('li'),function(li){out.push(li.innerHTML);}); var p=box.querySelector('p'); if(p) out.push('<b>기억해 주세요</b><br>'+p.innerHTML); return out;}
