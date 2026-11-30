@@ -474,6 +474,11 @@ footer .ph{color:#5A3B00}
 .jf-done{margin-top:16px;background:#EEF6E6;border-radius:14px;padding:14px 16px}.jf-done ol{margin:8px 0 12px;padding-left:20px}.jf-done li{margin:4px 0}
 .jf-paper{margin-top:18px;border:1px solid #999;padding:22px;background:#fff;overflow-x:auto}
 @media(max-width:560px){.jf{padding:16px}.jf-2{grid-template-columns:1fr}.jf-seg{grid-template-columns:1fr}}
+.pg-go{margin-top:8px;font-weight:700;color:#0E7A35;font-size:15px}a.card:hover{box-shadow:0 10px 26px rgba(14,122,53,.2)}
+.pg-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.pg-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.pg-pass{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.pg-pass div{background:#fff;border-left:5px solid #C9A227;border-radius:12px;padding:12px 14px;box-shadow:0 4px 14px rgba(28,43,32,.08);color:#1C2B20}.pg-pass b{display:block;font-size:17px}.pg-pass span{color:#4C5B50;font-size:14px}
+.pa-video ol{margin:4px 0 8px;padding-left:20px}.pa-video li{margin:3px 0}.pa-vsel label{margin:4px 0!important}
+.jf [hidden]{display:none!important}
 .wk-card{background:#fff;border-radius:18px;box-shadow:0 6px 20px rgba(28,43,32,.08);padding:18px 22px;margin-bottom:18px;color:#1C2B20}
 .wk-card h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wk-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px dashed #D9E3D6}.wk-row b{flex:0 0 34%;font-size:15.5px}
@@ -716,6 +721,55 @@ footer .ph{color:#5A3B00}
 <!-- 역대 회장단: 소개 > 역대 회장 소개로 옮겼다. 예전 주소(#presidents)는 그리로 보낸다. -->
 <div class="view" id="v-presidents"></div>
 
+<!-- 주요 사업 하나: 한 일, 예선 통과 팀, 사진, 참가 신청 -->
+<div class="view" id="v-program">
+  <div class="pagehead"><div><p style="margin:0 0 6px"><a href="#programs" style="font-weight:700">‹ 주요 사업 모두 보기</a></p><h1 id="pg-title"></h1><p id="pg-d"></p></div></div>
+  <section class="block"><div class="wrap">
+    <h2 class="t">어떤 일을 하나요</h2>
+    <div id="pg-body" style="white-space:pre-line;font-size:18px;line-height:1.85;max-width:820px"></div>
+    <div id="pg-pass" hidden><h2 class="t" style="margin-top:48px">예선 통과 팀</h2><p id="pg-pass-d" style="color:var(--sub);margin:-6px 0 16px"></p><div id="pg-pass-list" class="pg-pass"></div></div>
+    <div id="pg-ph" hidden><h2 class="t" style="margin-top:48px">사진</h2><div id="pg-photos" class="pg-photos"></div><p style="margin-top:14px"><a class="btn tint" id="pg-more" href="#gallery">사진 더 보기</a></p></div>
+    <div id="pg-apply" hidden>
+      <h2 class="t" style="margin-top:48px" id="pa-top">참가 신청</h2>
+      <p id="pg-notice" style="color:var(--sub);margin:-6px 0 18px;white-space:pre-line"></p>
+      <form id="pa" class="jf" novalidate>
+        <label style="margin-top:0">회원이신가요? <i>꼭</i></label>
+        <div class="jf-seg pa-mem" role="radiogroup" aria-label="회원 구분" style="grid-template-columns:1fr 1fr 1fr">
+          <label><input type="radio" name="pa-mem" value="정회원"><span><b>정회원</b></span></label>
+          <label><input type="radio" name="pa-mem" value="일반회원"><span><b>일반회원</b></span></label>
+          <label><input type="radio" name="pa-mem" value="new" checked><span><b>아직 아님</b><small>지금 일반회원으로 가입</small></span></label>
+        </div>
+        <div class="jf-prom" id="pa-newbox"><b>참가 신청은 회원만 할 수 있습니다</b><div id="pa-gen"></div><label class="jf-chk" style="margin-top:8px"><input type="checkbox" id="pa-joinok"> 일반회원으로 가입하며 함께 신청합니다.</label></div>
+        <div class="jf-2"><div><label for="pa-name">신청자 이름 <i>꼭</i></label><input type="text" id="pa-name" maxlength="20" autocomplete="name"></div><div><label for="pa-phone">휴대전화 <i>꼭</i></label><input type="tel" id="pa-phone" maxlength="20" autocomplete="tel" placeholder="010-0000-0000"></div></div>
+        <div data-k="team">
+          <div class="jf-2"><div><label for="pa-team">팀 이름 <i>꼭</i></label><input type="text" id="pa-team" maxlength="30" placeholder="혼자면 이름을 씁니다"></div><div><label for="pa-school">학교 <i>꼭</i></label><input type="text" id="pa-school" maxlength="30"></div></div>
+          <div class="jf-2"><div><label for="pa-leader">대표 학생</label><input type="text" id="pa-leader" maxlength="20"></div><div><label for="pa-count">인원</label><input type="text" id="pa-count" maxlength="10" inputmode="numeric" placeholder="예: 6명"></div></div>
+          <div class="jf-2"><div><label for="pa-part">참가 부문</label><input type="text" id="pa-part" maxlength="30" placeholder="예: 밴드, 댄스, 노래, 합창"></div><div><label for="pa-song">곡명 · 작품</label><input type="text" id="pa-song" maxlength="60"></div></div>
+          <label for="pa-teacher">지도 선생님 (이름 · 연락처)</label><input type="text" id="pa-teacher" maxlength="40">
+        </div>
+        <div data-k="person"><div class="jf-2"><div><label for="pa-pschool">자녀 학교</label><input type="text" id="pa-pschool" maxlength="30"></div><div><label for="pa-pcount">참석 인원</label><input type="text" id="pa-pcount" maxlength="10" inputmode="numeric" placeholder="예: 2명"></div></div><label for="pa-say">하고 싶은 말 · 묻고 싶은 것</label><textarea id="pa-say" rows="3" maxlength="300"></textarea></div>
+        <div data-k="stall"><div class="jf-2"><div><label for="pa-org">단체 · 가족 이름</label><input type="text" id="pa-org" maxlength="30"></div><div><label for="pa-scount">참가 인원</label><input type="text" id="pa-scount" maxlength="10" inputmode="numeric" placeholder="예: 4명"></div></div><label for="pa-items">내놓을 물품</label><textarea id="pa-items" rows="3" maxlength="300" placeholder="예: 아이 옷, 책, 장난감"></textarea></div>
+        <div data-k="video" class="pa-video">
+          <label style="margin-top:18px">예선 영상 <i>꼭</i></label>
+          <ol><li>아래 <b>📹 영상 올리기</b>를 누릅니다. 새 창이 열립니다.</li><li>이름 칸에 <b>팀 이름</b>을 쓰고 영상을 고릅니다.</li><li>다 올라가면 이 화면으로 돌아와 아래에서 고릅니다.</li></ol>
+          <p><a class="btn" id="pa-vbtn" target="_blank" rel="noopener">📹 영상 올리기</a> <span id="pa-vnone" style="color:var(--sub);font-size:15px"></span></p>
+          <div class="pa-vsel"><label class="jf-chk"><input type="radio" name="pa-video" value="up"> 영상을 올렸습니다.</label><label class="jf-chk"><input type="radio" name="pa-video" value="kakao"> 카카오톡으로 사무국에 보냈습니다.</label><label class="jf-chk"><input type="radio" name="pa-video" value="later"> 마감 전에 따로 보내겠습니다.</label></div>
+        </div>
+        <div class="jf-prom" style="background:#EEF6E6;border-left-color:#0E7A35;color:#1C2B20"><b>영상 · 사진 공개</b><div>행사와 예선에서 찍거나 받은 영상·사진을 광양교육사랑 홈페이지와 소식지에 실을 수 있습니다. 동의하지 않아도 참가할 수 있습니다.</div>
+          <label class="jf-chk" style="margin-top:8px"><input type="radio" name="pa-pub" value="y"> 공개에 동의합니다.</label><label class="jf-chk"><input type="radio" name="pa-pub" value="n"> 동의하지 않습니다.</label></div>
+        <label class="jf-chk" data-k="team"><input type="checkbox" id="pa-guard"> 참가 학생 모두의 보호자에게 참가와 위 내용에 대한 동의를 받았습니다.</label>
+        <label class="jf-chk"><input type="checkbox" id="pa-agree"> 이름·연락처·학교를 참가 접수와 연락에 쓰는 데 동의합니다. 예선에 통과하면 팀 이름과 학교가 홈페이지에 나옵니다.</label>
+        <label for="pa-sign">서명 <i>꼭</i> <small style="font-weight:500">보호자나 지도 선생님, 신청자 본인이 씁니다</small></label>
+        <div class="jf-signbox"><canvas id="pa-sign" width="700" height="200" tabindex="0" aria-label="서명 칸"></canvas><button type="button" id="pa-sign-x">다시 쓰기</button></div>
+        <p class="jf-msg" id="pa-msg" role="status"></p>
+        <div class="row" style="margin-top:14px"><button class="btn" type="submit">참가 신청서 보내기</button><button class="btn tint" type="button" id="pa-prev">내 신청서 미리 보기</button></div>
+        <div id="pa-done" class="jf-done" hidden></div><div id="pa-paper" class="jf-paper" hidden></div>
+      </form>
+    </div>
+    <p id="pg-closed" hidden style="margin-top:36px;color:var(--sub)">지금은 참가 신청을 받지 않습니다. 신청을 받을 때 소식에 알려 드립니다.</p>
+  </div></section>
+</div>
+
 <!-- 소식 목록 -->
 <div class="view" id="v-news">
   <div class="pagehead"><div><h1>소식</h1><p>공지와 행사 일정, 회의록을 한곳에서 봅니다.</p></div></div>
@@ -831,17 +885,7 @@ footer .ph{color:#5A3B00}
 <!-- 주요 사업 -->
 <div class="view" id="v-programs">
   <div class="pagehead"><div><h1>주요 사업</h1><p>광양교육사랑이 해 온 일들입니다.</p></div></div>
-  <section class="block"><div class="wrap"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-    <div class="card"><span class="pill solid" style="align-self:flex-start">13회 운영</span><strong>재활용 나눔장터 ‘광양보물섬’</strong><span class="d">환경의 날을 기념해 여는 나눔장터입니다.</span></div>
-    <div class="card"><span class="pill solid" style="align-self:flex-start">9회 운영</span><strong>청소년 재능기부 페스티벌</strong><span class="d">청소년이 재능을 나누는 무대입니다.</span></div>
-    <div class="card"><span class="pill solid" style="align-self:flex-start">제7~12회 주관</span><strong>환경 동요 부르기 대회</strong><span class="d">아이들이 노래로 환경을 생각합니다.</span></div>
-    <div class="card"><strong>4주 4색 자원봉사</strong><span class="d">화단 꾸미기 등 자원봉사 프로그램을 운영합니다.</span></div>
-    <div class="card"><strong>초·중·고 학부모 간담회</strong><span class="d">광양시 학부모와 교육 현안을 나눕니다.</span></div>
-    <div class="card"><strong>유관기관 합동 캠페인</strong><span class="d">학교·아동 폭력 예방, 등굣길 캠페인을 함께합니다.</span></div>
-    <div class="card"><strong>건전한 졸업문화 캠페인</strong><span class="d">건전한 졸업문화 정착을 위해 활동합니다.</span></div>
-    <div class="card"><strong>소외계층 청소년 체험활동 지원</strong><span class="d">청소년의 체험활동을 돕습니다.</span></div>
-    <div class="card"><strong>지역아동센터 물품 지원</strong><span class="d">지역아동센터에 필요한 물품을 전합니다.</span></div>
-  </div></div></section>
+  <section class="block"><div class="wrap"><p style="color:var(--sub);margin:0 0 18px">사업을 누르면 어떤 일을 했는지 볼 수 있습니다.</p><div class="grid" id="pg-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div></div></section>
 </div>
 
 <!-- 행사 일정 -->
@@ -1009,7 +1053,7 @@ footer .ph{color:#5A3B00}
 <script src="secure.js"></script>
 <script>
 (function(){
-  var VIEWS=['home','about','presidents','news','news-ceremony','post','minute','gallery','programs','schedule','library','forms','members','manage','join'];
+  var VIEWS=['home','about','presidents','news','news-ceremony','post','minute','gallery','programs','program','schedule','library','forms','members','manage','join'];
   var albumPick='';
   /* 화면 안의 작은 차례(소개: 개요·회장 소개…, 소식: 공지사항·월별 행사…) */
   function subShow(group,sub){
@@ -1027,13 +1071,14 @@ footer .ph{color:#5A3B00}
     if(h==='presidents'){h='about'; sub='past';}
     if(h==='schedule'){h='news'; sub='cal';}
     if(/^minute-/.test(h)){window.GyeduMinute(h.slice(7)); h='minute';}
+    if(/^program-/.test(h)){ if(window.GyeduProgram) window.GyeduProgram(h.slice(8)); h='program'; }
     if(h==='about'||h==='news') subShow(h,sub);
     if(/^gallery-/.test(h)){albumPick=decodeURIComponent(h.slice(8)); h='gallery';} else if(h==='gallery') albumPick='';
     if(h==='gallery'&&window.GyeduAlbum) window.GyeduAlbum();
     if(VIEWS.indexOf(h)<0) h='home';
     if(h==='post'&&window.GyeduPost) window.GyeduPost(postId);
     VIEWS.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h);});
-    var top={'presidents':'about','join':'about','members':'about','manage':'about','news-ceremony':'news','post':'news','minute':'news','forms':'library'}[h]||h;
+    var top={'program':'programs','presidents':'about','join':'about','members':'about','manage':'about','news-ceremony':'news','post':'news','minute':'news','forms':'library'}[h]||h;
     document.querySelectorAll('nav.main a, .tabbar a').forEach(function(a){
       if(a.getAttribute('href')==='#'+top) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
@@ -1132,7 +1177,8 @@ footer .ph{color:#5A3B00}
   /* ===== 관리자 페이지(admin.html)에서 바꾸는 내용 =====
      아래 C는 기본값이다. data/content.json 이 있으면 그 내용으로 덮어쓴다. */
   var C={
-    info:{joinRegular:'',joinGeneral:'',greeting:'',address:'',phone:'',email:'',manager:'',kakaoUrl:'',fee:'',officePhone:'',sponsorUse:'',sponsorAccount:'',joinFormUrl:'',sheetUrl:''},
+    progs:{},
+    info:{videoUrl:'',joinRegular:'',joinGeneral:'',greeting:'',address:'',phone:'',email:'',manager:'',kakaoUrl:'',fee:'',officePhone:'',sponsorUse:'',sponsorAccount:'',joinFormUrl:'',sheetUrl:''},
     current:{gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',
       officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]},
     past:[{gen:'초대',name:'서옥란',year:''},{gen:'제2대',name:'',year:''},{gen:'제3대',name:'',year:''},{gen:'제4대',name:'조재인',year:''},{gen:'제5대',name:'',year:''},{gen:'제6대',name:'안영숙',year:'2023년'},{gen:'제7대',name:'전선미',year:'2024년'},{gen:'제8대',name:'정형기',year:'2025년'}],
@@ -1504,7 +1550,7 @@ footer .ph{color:#5A3B00}
     ['mouseenter','focusin'].forEach(function(e){h.addEventListener(e,function(){h2Hold=true;});}); ['mouseleave','focusout'].forEach(function(e){h.addEventListener(e,function(){h2Hold=false;});});
   })();
 
-  function drawAll(){drawExtra(); drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs(); if(byId('v-gallery').classList.contains('on')) window.GyeduAlbum();}
+  function drawAll(){drawProgs(); drawExtra(); drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs(); if(byId('v-gallery').classList.contains('on')) window.GyeduAlbum();}
   drawAll();
   /* 스크롤 효과: 각 구역의 덩어리가 화면에 들어오면 한 번 떠오른다. */
   (function(){
@@ -1513,6 +1559,92 @@ footer .ph{color:#5A3B00}
     var nodes=document.querySelectorAll('.view section .wrap > *, .view .pagehead > div, .rel-list');
     Array.prototype.forEach.call(nodes,function(n){ if(n.closest('.rv')) return; n.classList.add('rv'); io.observe(n); });
     document.documentElement.classList.add('js-rv');
+  })();
+  function entryPaper(a,x){
+    var e=function(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}, td='border:1px solid #333;padding:7px 9px;', th=td+'background:#F1F1F1;text-align:center;font-weight:bold;width:22%;';
+    var img=function(src,st){return /^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(src||'')?'<img src="'+src+'" alt="" style="'+st+'">':'';};
+    var d=String(a.date||'').split('-'), rows=[], R=function(k,v){ if(v!==undefined&&v!==null&&String(v)!=='') rows.push('<tr><th style="'+th+'">'+k+'</th><td style="'+td+'">'+e(v).replace(/\n/g,'<br>')+'</td></tr>'); };
+    R('행사',a.evname); R('신청자',a.name); R('연락처',[a.phone,a.email].filter(Boolean).join(' / ')); R('회원 구분',a.mem==='new'?'아직 회원 아님 → 일반회원 가입 신청':a.mem);
+    R('팀 이름',a.team); R('학교',a.school); R('대표 학생',a.leader); R('인원',a.count); R('참가 부문',a.part); R('곡명 · 작품',a.song); R('지도 선생님',a.teacher); R('단체 · 이름',a.org); R('내놓을 물품',a.items); R('하고 싶은 말',a.say);
+    if(a.video) R('예선 영상',{up:'올렸음',kakao:'카카오톡으로 보냄',later:'나중에 보냄'}[a.video]||'');
+    R('영상·사진 공개',a.pub?'동의함':'동의하지 않음'); if(a.guardian) R('보호자 동의','참가 학생 모두의 보호자에게 동의를 받았음을 확인함');
+    var h='<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;color:#000;font-size:14px;line-height:1.6;min-width:520px"><p style="text-align:center;font-size:22px;font-weight:bold;letter-spacing:6px;margin:0 0 14px">참 가 신 청 서</p><table style="border-collapse:collapse;width:100%">'+rows.join('')+'</table>';
+    h+='<p style="margin:12px 0 4px">위와 같이 참가를 신청하며, 적은 내용이 사실임을 확인합니다.</p><p style="text-align:center;margin:12px 0 4px">'+(d.length===3?d[0]+'년 '+(+d[1])+'월 '+(+d[2])+'일':'')+'</p><p style="text-align:right;margin:0">신청인 &nbsp; '+e(String(a.name||'').replace(/\s+/g,'').split('').join(' '))+' &nbsp; '+img(a.sign,'height:52px;vertical-align:middle')+'</p>';
+    if(x&&(x.st==='pass'||x.st==='fail')) h+='<p style="margin:12px 0 0;font-weight:bold">예선 결과: '+(x.st==='pass'?'합격':'불합격')+'</p>';
+    return h+'<p style="font-size:16px;font-weight:bold;margin:14px 0 0">광양교육사랑 회장 귀하</p></div>';
+  }
+  /* ----- 주요 사업: 카드를 누르면 한 일·사진·예선 통과 팀·참가 신청이 나온다 ----- */
+  var PROGS=[
+    {id:'bomul',tag:'13회 운영',name:'재활용 나눔장터 ‘광양보물섬’',d:'환경의 날을 기념해 여는 나눔장터입니다.',album:'bomulseom',kind:'stall',body:'환경의 날을 기념해 해마다 여는 재활용 나눔장터입니다.\n쓰지 않는 물건을 가져와 나누고 바꾸며, 다시 쓰는 기쁨을 함께 배웁니다.'},
+    {id:'fest',tag:'9회 운영',name:'청소년 재능기부 페스티벌',d:'청소년이 재능을 나누는 무대입니다.',album:'festival',kind:'team',video:true,body:'학교 동아리에서 갈고닦은 "꿈과 끼"를 펼치는 무대입니다.\n관내 초·중·고 학생들이 밴드, 댄스, 노래, 기악, 국악 등 여러 부문으로 참가합니다.\n예선 영상 심사를 거쳐 본선 무대에 오릅니다.'},
+    {id:'dongyo',tag:'제7~12회 주관',name:'환경 동요 부르기 대회',d:'아이들이 노래로 환경을 생각합니다.',album:'dongyo',kind:'team',video:true,body:'"광양사랑 지구사랑" 환경 동요 부르기 대회입니다.\n아이들이 노래로 환경의 소중함을 생각합니다.\n예선 영상 심사를 거쳐 본선에 오릅니다.'},
+    {id:'volunteer',name:'4주 4색 자원봉사',d:'화단 꾸미기 등 자원봉사 프로그램을 운영합니다.',body:'화단 꾸미기 등 달마다 다른 주제로 자원봉사 프로그램을 운영합니다.'},
+    {id:'meet',name:'초·중·고 학부모 간담회',d:'광양시 학부모와 교육 현안을 나눕니다.',kind:'person',body:'광양시 초·중·고 학부모가 모여 교육 현안을 나누는 자리입니다.\n학부모의 생각을 모아 교육 환경에 보탭니다.'},
+    {id:'campaign',name:'유관기관 합동 캠페인',d:'학교·아동 폭력 예방, 등굣길 캠페인을 함께합니다.',body:'유관 기관과 함께 학교 폭력 예방, 학대 피해 아동 신고, 등굣길 캠페인, 환경 정화 활동을 합니다.'},
+    {id:'grad',name:'건전한 졸업문화 캠페인',d:'건전한 졸업문화 정착을 위해 활동합니다.',body:'건전한 졸업 문화가 자리 잡도록 캠페인을 합니다.'},
+    {id:'support',name:'소외계층 청소년 체험활동 지원',d:'청소년의 체험활동을 돕습니다.',body:'소외 계층 청소년이 여러 체험 활동을 할 수 있도록 돕습니다.'},
+    {id:'center',name:'지역아동센터 물품 지원',d:'지역아동센터에 필요한 물품을 전합니다.',body:'지역아동센터에 필요한 물품을 전합니다.'}];
+  var RESULTS=null, progNow='';
+  function progOf(id){var p=null; PROGS.forEach(function(x){if(x.id===id) p=x;}); if(!p) return null; var o=(C.progs&&C.progs[id])||{}, r={}; for(var k in p) r[k]=p[k]; if(o.body) r.body=o.body; r.open=o.open!==false; r.notice=o.notice||''; return r;}
+  function drawProgs(){ var g=byId('pg-grid'); if(!g||!PROGS) return; g.textContent='';
+    PROGS.forEach(function(p0){var p=progOf(p0.id), a=el('a','card'); a.href='#program-'+p.id; a.style.cssText='color:inherit;text-decoration:none';
+      if(p.tag){var t=el('span','pill solid',p.tag); t.style.alignSelf='flex-start'; a.appendChild(t);} a.appendChild(el('strong',null,p.name)); a.appendChild(el('span','d',p.d));
+      var m=el('span','pg-go',(p.kind&&p.open?'자세히 보기 · 참가 신청 ›':'자세히 보기 ›')); a.appendChild(m); g.appendChild(a);});
+    if(progNow) window.GyeduProgram(progNow); }
+  window.GyeduProgram=function(id){ var p=progOf(id); progNow=id; if(!p){location.hash='#programs'; return;}
+    byId('pg-title').textContent=p.name; byId('pg-d').textContent=p.d; byId('pg-body').textContent=p.body;
+    var ph=(C.photos||[]).filter(function(x){return p.album&&x.album===p.album;}).slice(0,8), box=byId('pg-photos'); box.textContent=''; byId('pg-ph').hidden=!ph.length;
+    ph.forEach(function(x){var im=el('img'); im.src=x.img; im.alt=x.cap||p.name+' 사진'; im.loading='lazy'; box.appendChild(im);}); if(p.album) byId('pg-more').href='#gallery-'+encodeURIComponent(p.album);
+    var res=RESULTS&&RESULTS.ev&&RESULTS.ev[id], pl=byId('pg-pass-list'); pl.textContent=''; byId('pg-pass').hidden=!(res&&res.teams&&res.teams.length);
+    if(res&&res.teams){byId('pg-pass-d').textContent=dot(res.d)+' 발표 · 축하합니다. 통과한 팀에는 따로 연락드립니다.'; res.teams.forEach(function(t){var c=el('div'); c.appendChild(el('b',null,t.t)); c.appendChild(el('span',null,t.s)); pl.appendChild(c);});}
+    var can=!!p.kind&&p.open; byId('pg-apply').hidden=!can; byId('pg-closed').hidden=!(p.kind&&!p.open); byId('pg-notice').textContent=p.notice||'아래 칸을 쓰고 서명한 뒤 "참가 신청서 보내기"를 누르면 신청서 파일이 만들어집니다. 그 파일을 사무국에 카카오톡이나 메일로 보내 주세요.';
+    if(can&&window.GyeduApply) window.GyeduApply(p); };
+  drawProgs(); if(/^#program-/.test(location.hash)) window.GyeduProgram(location.hash.slice(9));
+  fetch('data/results.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){RESULTS=d; if(progNow) window.GyeduProgram(progNow);}).catch(function(){});
+  (function(){
+    var f=byId('pa'); if(!f) return; var P=null, drawn=false, cv=byId('pa-sign'), cx=cv.getContext('2d'), msg=byId('pa-msg');
+    function tell(t,bad){msg.textContent=t; msg.className='jf-msg'+(bad?' bad':t?' ok':'');}
+    function rv(n){var r=f.querySelector('input[name='+n+']:checked'); return r?r.value:'';}
+    function v(id){return byId(id).value.trim();}
+    function gen(){return (C.info&&C.info.joinGeneral)||'· 광양교육사랑의 소식과 행사 안내를 받습니다.\n· 사무국에서 확인한 뒤 가입 결과를 알려 드립니다.';}
+    function mem(){byId('pa-newbox').hidden=rv('pa-mem')!=='new';}
+    Array.prototype.forEach.call(f.querySelectorAll('input[name=pa-mem]'),function(r){r.addEventListener('change',mem);});
+    function clearSign(){cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height); drawn=false;} clearSign();
+    var down=false, last=null; function pos(ev){var r=cv.getBoundingClientRect(); return {x:(ev.clientX-r.left)*cv.width/r.width,y:(ev.clientY-r.top)*cv.height/r.height};}
+    cv.addEventListener('pointerdown',function(ev){down=true; last=pos(ev); try{cv.setPointerCapture(ev.pointerId);}catch(e){} ev.preventDefault();});
+    cv.addEventListener('pointermove',function(ev){ if(!down) return; var p=pos(ev); cx.strokeStyle='#111'; cx.lineWidth=4; cx.lineCap='round'; cx.lineJoin='round'; cx.beginPath(); cx.moveTo(last.x,last.y); cx.lineTo(p.x,p.y); cx.stroke(); last=p; drawn=true; ev.preventDefault();});
+    ['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(){down=false;});}); byId('pa-sign-x').addEventListener('click',clearSign);
+    window.GyeduApply=function(p){ var same=P&&P.id===p.id; P=p; Array.prototype.forEach.call(f.querySelectorAll('[data-k]'),function(n){var k=n.getAttribute('data-k'); n.hidden=!(k===p.kind||(k==='video'&&p.video));});
+      byId('pa-gen').textContent=gen(); mem(); var u=(C.info&&C.info.videoUrl)||''; byId('pa-vbtn').hidden=!u; if(u) byId('pa-vbtn').href=u; byId('pa-vnone').textContent=u?'':'영상은 카카오톡으로 사무국에 보내 주세요.';
+      if(!same){byId('pa-done').hidden=true; byId('pa-paper').hidden=true; tell('');} };
+    function collect(){
+      var need=[['pa-name','신청자 이름'],['pa-phone','휴대전화']]; if(P.kind==='team') need.push(['pa-team','팀 이름'],['pa-school','학교']);
+      for(var i=0;i<need.length;i++) if(!v(need[i][0])){tell(need[i][1]+'을(를) 써 주세요.',true); byId(need[i][0]).focus(); return null;}
+      var m=rv('pa-mem'); if(m==='new'&&!byId('pa-joinok').checked){tell('참가 신청은 회원만 할 수 있습니다. "일반회원으로 가입하며 함께 신청합니다"에 표시해 주세요.',true); byId('pa-joinok').focus(); return null;}
+      if(P.video&&!rv('pa-video')){tell('예선 영상을 어떻게 보냈는지 골라 주세요.',true); f.querySelector('input[name=pa-video]').focus(); return null;}
+      if(!rv('pa-pub')){tell('영상·사진 공개에 동의하는지 골라 주세요.',true); f.querySelector('input[name=pa-pub]').focus(); return null;}
+      if(P.kind==='team'&&!byId('pa-guard').checked){tell('보호자 동의를 받았다는 칸에 표시해 주세요.',true); byId('pa-guard').focus(); return null;}
+      if(!byId('pa-agree').checked){tell('개인정보 동의 칸에 표시해 주세요.',true); byId('pa-agree').focus(); return null;}
+      if(!drawn){tell('서명 칸에 이름을 써 주세요.',true); cv.focus(); return null;}
+      var n=new Date(), d=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2), a={v:1,kind:'event',id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),ev:P.id,evname:P.name,date:d,mem:m,name:v('pa-name'),phone:v('pa-phone'),pub:rv('pa-pub')==='y',sign:cv.toDataURL('image/png')};
+      if(m==='new') a.promise=gen();
+      if(P.kind==='team'){a.team=v('pa-team'); a.school=v('pa-school'); a.leader=v('pa-leader'); a.count=v('pa-count'); a.part=v('pa-part'); a.song=v('pa-song'); a.teacher=v('pa-teacher'); a.guardian=true;}
+      if(P.kind==='person'){a.school=v('pa-pschool'); a.count=v('pa-pcount'); a.say=v('pa-say');}
+      if(P.kind==='stall'){a.org=v('pa-org'); a.count=v('pa-scount'); a.items=v('pa-items');}
+      if(P.video) a.video=rv('pa-video'); return a; }
+    byId('pa-prev').addEventListener('click',function(){var a=collect(); if(!a) return; tell(''); var p=byId('pa-paper'); p.innerHTML=entryPaper(a,null); p.hidden=false; p.scrollIntoView({block:'start',behavior:'smooth'});});
+    function b64(buf){var u=new Uint8Array(buf), s='', i; for(i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s);}
+    function unb64(s){var b=atob(s), u=new Uint8Array(b.length), i; for(i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u;}
+    f.addEventListener('submit',function(ev){ev.preventDefault(); var a=collect(); if(!a) return; if(!(window.crypto&&crypto.subtle)){tell('이 브라우저에서는 신청서를 만들 수 없습니다. 크롬이나 엣지, 휴대폰 기본 브라우저로 열어 주세요.',true); return;} tell('신청서를 만드는 중입니다…');
+      fetch('data/join-key.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('nokey'); return r.json();}).then(function(k){
+        return crypto.subtle.importKey('spki',unb64(k.key),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']).then(function(pub){ var raw=crypto.getRandomValues(new Uint8Array(32)), iv=crypto.getRandomValues(new Uint8Array(12));
+          return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt']).then(function(ak){return Promise.all([crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw),crypto.subtle.encrypt({name:'AES-GCM',iv:iv},ak,new TextEncoder().encode(JSON.stringify(a)))]);}).then(function(r){return JSON.stringify({app:'gyedu-join',v:1,ek:b64(r[0]),iv:b64(iv),ct:b64(r[1])});}); });
+      }).then(function(txt){ var who=(a.team||a.org||a.name).replace(/[^가-힣A-Za-z0-9]/g,''), name='참가신청_'+who+'.gyedu', file=new File([txt],name,{type:'application/octet-stream'}), done=byId('pa-done'), i=C.info||{}; done.textContent=''; done.hidden=false;
+        done.appendChild(el('b',null,'신청서 파일이 만들어졌습니다. 이제 사무국에 보내 주세요.')); var ol=el('ol'); ol.appendChild(el('li',null,'아래 "보내기"를 누르고 카카오톡이나 메일을 고릅니다. 안 되면 "파일로 받기"를 눌러 받은 파일을 보내 주세요.')); ol.appendChild(el('li',null,'보낼 곳: '+([i.manager,i.officePhone||i.phone,i.email].filter(Boolean).join(' · ')||'사무국(임원에게 문의)'))); if(a.video&&a.video!=='up') ol.appendChild(el('li',null,'예선 영상도 잊지 말고 보내 주세요.')); ol.appendChild(el('li',null,'이 파일은 잠겨 있어서 임원만 열 수 있습니다.')); done.appendChild(ol);
+        var row=el('div','row'); if(navigator.canShare&&navigator.canShare({files:[file]})){var sb=el('button','btn','보내기 (카카오톡·메일)'); sb.type='button'; sb.addEventListener('click',function(){navigator.share({files:[file],title:'광양교육사랑 참가 신청서',text:a.evname+' 참가 신청서입니다.'}).catch(function(){});}); row.appendChild(sb);}
+        var dl=el('a','btn tint','파일로 받기'); dl.href=URL.createObjectURL(file); dl.download=name; row.appendChild(dl); done.appendChild(row); tell('신청서 파일이 만들어졌습니다. 아래 안내대로 보내 주세요.'); done.scrollIntoView({block:'center',behavior:'smooth'});
+      },function(e){tell(e&&e.message==='nokey'?'아직 신청을 받을 준비가 안 됐습니다. 사무국에 알려 주세요.':'신청서를 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.',true);});
+    });
   })();
   /* ----- 회원가입 신청서: 쓰고 서명하면 잠긴 신청서 파일을 만든다. 임원만 풀 수 있다. ----- */
   function joinPaper(a,dec){
@@ -1587,7 +1719,7 @@ footer .ph{color:#5A3B00}
     var gn=function(x){return parseInt(String((x&&x.gen)||'').replace(/[^0-9]/g,''),10)||0;};
     ['info','current','banners'].forEach(function(k){if(k==='current'&&gn(d[k])<gn(C.current)) return;   /* 예전 회장단이 저장돼 있으면 새 회장단을 그대로 둔다 */
       if(d[k]&&typeof d[k]==='object'){for(var p in d[k]) C[k][p]=d[k][p];}});
-    ['past','news','events','files','albums','photos','minutes','laws'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];});
+    ['past','news','events','files','albums','photos','minutes','laws'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];}); if(d.progs&&typeof d.progs==='object') C.progs=d.progs;
     if(d.monthly&&Array.isArray(d.monthly.months)&&d.monthly.months.length===12) C.monthly=d.monthly;
     drawAll();
   }).catch(function(){});

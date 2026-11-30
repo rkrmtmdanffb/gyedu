@@ -77,6 +77,7 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
 .sdoc.cur{border-color:var(--green);box-shadow:0 0 0 2px rgba(14,122,53,.25)}
 .jpill{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;background:#E7F0E1;color:#0B4F26}
 .jsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}.jsteps span{text-align:center;font-size:13.5px;font-weight:700;padding:8px 2px;border-radius:9px;background:#EEF1EC;color:#5C675E}.jsteps .done{background:#DDF0D3;color:#0B4F26}.jsteps .now{background:var(--green);color:#fff}
+.jtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.jtags span{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E7F0E1;color:#0B4F26}.jtags .warn{background:#FFF1CC;color:#8A5A00}.jtags .no{background:#FBE3E1;color:#B3261E}.jtags .pass{background:#0B4F26;color:#E9CF8B}.jtags .fail{background:#5C675E;color:#fff}
 .jbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.jbtns .btn{margin-top:0;min-height:40px;padding:0 14px;font-size:14.5px}.jby{display:block;margin-top:8px;color:var(--sub)}
 body.wide .wrap{max-width:1560px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
@@ -213,6 +214,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   <!-- 일하는 화면 -->
   <div id="p-work" hidden>
     <div class="hello"><b>함께 가꾸는 광양교육사랑 홈페이지입니다</b><span>회원님이 올린 사진 한 장, 글 한 줄이 아이들의 오늘을 기록합니다. 어렵지 않습니다. 처음이시면 사용 설명서를 먼저 눌러 보세요. 한 장씩 넘기며 따라 할 수 있습니다.</span><button class="btn" type="button" data-guide="start" style="margin-top:12px">📖 사용 설명서 보기</button></div>
+    <p id="mc-box" style="margin:18px 0 0;font-size:17px;font-weight:800;color:var(--deep)" hidden>👥 <span id="mc-text"></span></p>
     <div class="board" id="tabs"></div>
     <div class="backbar" id="backbar" hidden><button type="button" id="go-home">← 처음 화면으로</button><span id="back-where"></span></div>
 
@@ -403,6 +405,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       <details class="how" open><summary>고치는 방법</summary><ol><li>고칠 칸에 내용을 씁니다. 지금 홈페이지에 나오는 내용이 미리 들어 있습니다.</li><li>모르는 칸은 비워 둡니다. 나중에 채워도 됩니다.</li><li>맨 아래 <b>저장하기</b>를 누릅니다.</li></ol><p>인사말은 줄을 바꿔 써도 그대로 나옵니다. 후원 계좌는 통장과 한 글자씩 맞춰 봐 주세요.</p></details>
       <form id="f-info">
         <label for="in-greeting">회장 인사말</label><textarea id="in-greeting"></textarea>
+        <label for="in-videoUrl">예선 영상 받는 주소 (드롭박스 "파일 요청" 주소. 없으면 비워 둡니다)</label><input type="url" id="in-videoUrl" placeholder="https://www.dropbox.com/request/…">
         <label for="in-joinRegular">정회원 약속 (가입 신청서에 나옵니다. 비우면 기본 글)</label><textarea id="in-joinRegular" placeholder="· 회비는 월 2만 원입니다.&#10;· 광양교육사랑의 모든 활동에 참여합니다.&#10;· 이사회 승인 뒤에 가입이 확정되며, 결과를 알려 드립니다."></textarea>
         <label for="in-joinGeneral">일반회원 안내 (가입 신청서에 나옵니다. 비우면 기본 글)</label><textarea id="in-joinGeneral" placeholder="· 광양교육사랑의 소식과 행사 안내를 받습니다.&#10;· 사무국에서 확인한 뒤 가입 결과를 알려 드립니다."></textarea>
         <div class="row2">
@@ -608,14 +611,29 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       <p><button class="btn" type="button" id="fe-print">인쇄·PDF로 저장</button> <button class="btn sub" type="button" id="fe-copy">복사 (한글에 붙여넣기)</button></p>
     </div>
 
+    <div class="pane card" id="t-prog">
+      <h2>주요 사업 글 · 참가 신청 받기</h2><p class="d">홈페이지 "주요 사업"에서 사업을 눌렀을 때 나오는 글을 고치고, 참가 신청을 받을지 정합니다.</p>
+      <details class="how" open><summary>고치는 방법</summary><ol><li><b>어느 사업</b>인지 고릅니다.</li><li><b>어떤 일을 하나요</b>에 그 사업에서 한 일을 씁니다. 해마다 한 일을 한 줄씩 적어도 좋습니다. 비워 두면 기본 글이 나옵니다.</li><li>참가 신청을 받는 사업이면 <b>참가 신청 받기</b>를 켜거나 끕니다. 끄면 홈페이지에 "지금은 신청을 받지 않습니다"라고 나옵니다.</li><li><b>신청 안내</b>에 행사 날짜, 접수 마감, 영상 길이 같은 것을 씁니다.</li><li><b>저장하기</b>를 누릅니다.</li></ol><p>사진은 "사진 여러 장"에서 그 행사를 골라 올리면 사업 화면에 저절로 나옵니다. 참가 신청을 받는 사업은 페스티벌, 동요 대회, 학부모 간담회, 보물섬 나눔장터입니다.</p></details>
+      <form id="f-prog">
+        <label for="pg-id">어느 사업</label><select id="pg-id"></select>
+        <label for="pg-body">어떤 일을 하나요 (비우면 기본 글)</label><textarea id="pg-body" rows="7"></textarea>
+        <div id="pg-applybox"><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="pg-open" style="width:24px;height:24px"> 참가 신청 받기</label>
+        <label for="pg-notice">신청 안내 (행사 날짜, 접수 마감, 영상 길이 등)</label><textarea id="pg-notice" rows="3" placeholder="예: 접수는 10월 20일까지입니다. 예선 영상은 3분 안쪽으로 찍어 주세요."></textarea></div>
+        <button class="btn" type="submit">저장하기</button><p class="msg" role="status"></p>
+      </form>
+    </div>
+
     <div class="pane card" id="t-join">
       <h2>가입 신청</h2><p class="d">신청자가 보낸 신청서 파일을 넣으면 입회원서가 나옵니다. 이사회에 올리고, 승인하고, 결과를 알릴 때까지 여기서 챙깁니다.</p>
-      <details class="how" open><summary>하는 방법</summary><ol><li>신청자가 카카오톡이나 메일로 보낸 <b>신청서 파일(.gyedu)</b>을 컴퓨터에 받아 둡니다.</li><li><b>받은 신청서 파일 넣기</b>에서 그 파일을 고릅니다. 여러 개를 한꺼번에 골라도 됩니다.</li><li>목록에서 <b>신청서 보기</b>를 누르면 오른쪽에 입회원서가 나옵니다. 사진과 서명도 보입니다.</li><li>이사회에 가져가려면 <b>인쇄·PDF로 저장</b>을 누릅니다. 가져간 뒤 <b>이사회에 올림</b>을 누릅니다.</li><li>이사회가 정하면 <b>승인</b>, <b>보류</b>, <b>반려</b> 가운데 하나를 누릅니다. 일반회원은 사무국에서 확인하고 바로 누릅니다.</li><li><b>통보할 글 복사</b>를 눌러 문자나 카카오톡으로 신청자에게 알립니다. 알렸으면 <b>통보 완료로 표시</b>를 누릅니다.</li><li>승인한 분은 <b>명부에 넣을 줄 복사</b>를 눌러 회원 명부 엑셀에 붙입니다.</li></ol><p>신청서에는 생년월일, 전화, 주소, 사진, 서명이 들어 있습니다. 임원 비밀번호로 잠가서 보관하고, 홈페이지에는 나오지 않습니다. 일이 끝난 신청서는 지워 주세요.</p></details>
+      <details class="how" open><summary>하는 방법</summary><ol><li>신청자가 카카오톡이나 메일로 보낸 <b>신청서 파일(.gyedu)</b>을 컴퓨터에 받아 둡니다.</li><li><b>받은 신청서 파일 넣기</b>에서 그 파일을 고릅니다. 여러 개를 한꺼번에 골라도 됩니다.</li><li>목록에서 <b>신청서 보기</b>를 누르면 오른쪽에 입회원서가 나옵니다. 사진과 서명도 보입니다.</li><li>이사회에 가져가려면 <b>인쇄·PDF로 저장</b>을 누릅니다. 가져간 뒤 <b>이사회에 올림</b>을 누릅니다.</li><li>이사회가 정하면 <b>승인</b>, <b>보류</b>, <b>반려</b> 가운데 하나를 누릅니다. 일반회원은 사무국에서 확인하고 바로 누릅니다.</li><li><b>통보할 글 복사</b>를 눌러 문자나 카카오톡으로 신청자에게 알립니다. 알렸으면 <b>통보 완료로 표시</b>를 누릅니다.</li><li>승인한 분은 <b>명부에 넣을 줄 복사</b>를 눌러 회원 명부 엑셀에 붙입니다.</li><li>위쪽 <b>회원 수</b>는 승인할 때마다 저절로 늘어납니다. 처음 한 번은 지금 회원 수를 넣고 <b>회원 수 고치기</b>를 누릅니다.</li></ol><p>신청서에는 생년월일, 전화, 주소, 사진, 서명이 들어 있습니다. 임원 비밀번호로 잠가서 보관하고, 홈페이지에는 나오지 않습니다. 일이 끝난 신청서는 지워 주세요.</p></details>
       <div class="split">
         <div class="s-left">
           <label for="jo-files">받은 신청서 파일 넣기 (.gyedu, 여러 개 가능)</label><input type="file" id="jo-files" multiple accept=".gyedu,.json">
           <p class="hint">신청자는 홈페이지 "회원가입"에서 신청서를 쓰고, 만들어진 파일을 사무국에 보냅니다. 그 파일은 임원만 열 수 있게 잠겨 있습니다.</p>
           <p class="msg" id="jo-msg" role="status"></p>
+          <div class="evbox" style="padding-top:14px"><b>회원 수</b> <span id="jo-count" style="font-weight:800;color:var(--green);margin-left:8px"></span>
+            <div class="row2" style="grid-template-columns:1fr 1fr auto;align-items:end;margin-top:6px"><div><label for="jc-reg">정회원 (명)</label><input type="text" id="jc-reg" inputmode="numeric"></div><div><label for="jc-gen">일반회원 (명)</label><input type="text" id="jc-gen" inputmode="numeric"></div><button class="btn sub" type="button" id="jc-save">회원 수 고치기</button></div>
+            <p class="hint">가입을 승인하면 저절로 한 명씩 늘어납니다. 처음 한 번은 지금 회원 수를 직접 넣어 주세요. 탈퇴한 회원이 있으면 여기서 고칩니다.</p><p class="msg" id="jc-msg" role="status"></p></div>
           <h3 style="margin-top:18px">받은 신청 <small id="jo-wait" style="font-size:14px;color:var(--sub);margin-left:6px"></small></h3>
           <div id="jo-list"></div>
         </div>
@@ -624,6 +642,23 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
           <div class="pl-paper"><div id="jo-doc"></div></div>
           <p><button class="btn" type="button" id="jo-print" disabled>인쇄·PDF로 저장</button></p>
         </div>
+      </div>
+    </div>
+
+    <div class="pane card" id="t-entry">
+      <h2>참가 신청 · 예선</h2><p class="d">행사 참가 신청서를 받고, 예선 영상을 확인하고, 합격·불합격을 정해 발표합니다.</p>
+      <details class="how" open><summary>하는 방법</summary><ol><li>참가자가 보낸 <b>신청서 파일(.gyedu)</b>을 <b>받은 신청서 파일 넣기</b>에서 고릅니다. 여러 개를 한꺼번에 골라도 됩니다.</li><li><b>어느 행사</b>인지 고르면 그 행사의 신청만 보입니다.</li><li><b>신청서 보기</b>를 누르면 오른쪽에 참가 신청서가 나옵니다.</li><li>예선 영상이 들어왔으면 <b>영상 받음으로 표시</b>를 누릅니다. 영상은 드롭박스나 카카오톡에서 봅니다.</li><li>이사회에서 정한 대로 팀마다 <b>합격</b>이나 <b>불합격</b>을 누릅니다. 이때는 아직 홈페이지에 나오지 않습니다.</li><li>다 눌렀으면 위의 <b>예선 결과 발표하기</b>를 누릅니다. 홈페이지 "주요 사업"의 그 행사에 통과한 팀의 이름과 학교만 나옵니다.</li><li><b>통보할 글 복사</b>로 문자나 카카오톡을 보내고 <b>통보 완료로 표시</b>를 누릅니다. 불합격 팀은 이렇게만 알립니다.</li><li>"공개 안 됨" 표시가 있는 팀의 영상과 사진은 홈페이지에 올리면 안 됩니다.</li></ol><p>신청서와 영상은 임원만 봅니다. 불합격 팀은 홈페이지 어디에도 나오지 않습니다. "아직 회원 아님"으로 들어온 신청자는 "가입 신청"에도 일반회원 신청으로 함께 들어옵니다.</p></details>
+      <div class="split">
+        <div class="s-left">
+          <label for="en-files">받은 신청서 파일 넣기 (.gyedu, 여러 개 가능)</label><input type="file" id="en-files" multiple accept=".gyedu,.json">
+          <p class="msg" id="en-msg" role="status"></p>
+          <label for="en-ev">어느 행사</label><select id="en-ev"></select>
+          <p class="hint" id="en-vhint"></p>
+          <div class="evbox" id="en-pubbox" style="padding-top:14px"><b>예선 결과 발표</b><p id="en-pubst" style="margin:6px 0 10px;color:var(--sub)"></p><button class="btn" type="button" id="en-pub" style="margin-top:0">예선 결과 발표하기</button> <button class="btn sub" type="button" id="en-unpub" style="margin-top:0" hidden>발표 내리기</button></div>
+          <h3 style="margin-top:18px">받은 신청 <small id="en-wait" style="font-size:14px;color:var(--sub);margin-left:6px"></small></h3>
+          <div id="en-list"></div>
+        </div>
+        <div class="s-right"><h3>참가 신청서</h3><div class="pl-paper"><div id="en-doc"></div></div><p><button class="btn" type="button" id="en-print" disabled>인쇄·PDF로 저장</button></p></div>
       </div>
     </div>
 
@@ -715,7 +750,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   function textB64(s){return b64(te.encode(s));}
   /* 최신 내용을 다시 읽어 와서 고친 뒤 저장한다(다른 사람이 방금 올린 것을 덮어쓰지 않도록). */
   /* 예전에 저장된 내용에는 행사(챕터)와 사진첩이 없으므로 채워 준다. */
-  function norm(c){ if(!Array.isArray(c.albums)||!c.albums.length) c.albums=[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}]; if(!Array.isArray(c.photos)) c.photos=[]; var gn=parseInt(String((c.current&&c.current.gen)||'').replace(/[^0-9]/g,''),10)||0; if(gn<10){ c.current={gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]}; if(!Array.isArray(c.past)) c.past=[]; [['제8대','정형기','2025년'],['제9대','문정은','2026년']].forEach(function(p){ if(!c.past.some(function(x){return x.gen===p[0];})) c.past.push({gen:p[0],name:p[1],year:p[2]}); }); } if(!Array.isArray(c.minutes)) c.minutes=[]; if(!Array.isArray(c.laws)||!c.laws.length) c.laws=[{id:'gyedu',name:'광양교육사랑 정관',path:''},{id:'election',name:'선거관리위원회 규정',path:''},{id:'mutual',name:'상조회 정관',path:''},{id:'corp',name:'주식회사 교육사랑 정관',path:''}]; return c; }
+  function norm(c){ if(!Array.isArray(c.albums)||!c.albums.length) c.albums=[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}]; if(!Array.isArray(c.photos)) c.photos=[]; if(!c.progs||typeof c.progs!=='object') c.progs={}; var gn=parseInt(String((c.current&&c.current.gen)||'').replace(/[^0-9]/g,''),10)||0; if(gn<10){ c.current={gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]}; if(!Array.isArray(c.past)) c.past=[]; [['제8대','정형기','2025년'],['제9대','문정은','2026년']].forEach(function(p){ if(!c.past.some(function(x){return x.gen===p[0];})) c.past.push({gen:p[0],name:p[1],year:p[2]}); }); } if(!Array.isArray(c.minutes)) c.minutes=[]; if(!Array.isArray(c.laws)||!c.laws.length) c.laws=[{id:'gyedu',name:'광양교육사랑 정관',path:''},{id:'election',name:'선거관리위원회 규정',path:''},{id:'mutual',name:'상조회 정관',path:''},{id:'corp',name:'주식회사 교육사랑 정관',path:''}]; return c; }
   function save(mutate,message,extra){
     return readJson('data/content.json').then(function(latest){
       norm(latest); var more=mutate(latest)||[]; C=latest;
@@ -746,18 +781,18 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   }
 
   /* ---------- 화면 ---------- */
-  var TABS=[['post','소식·사진 올리기','o'],['photos','사진 여러 장','o'],['file','자료 올리기','o'],['event','일정 넣기','o'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','행사 서류','o'],['plan','사업계획서','o'],['join','가입 신청','o'],['roster','명부·비밀번호','o']];
-  function showTab(id){ if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); if(id==='join'&&window.GyeduJoin) setTimeout(window.GyeduJoin,0); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); if(t[0]===id) $('back-where').textContent=t[1];});
-    $('tabs').hidden=true; document.querySelector('#p-work .hello').hidden=true; $('backbar').hidden=false; document.body.classList.toggle('wide',!!$('t-'+id).querySelector('.split')); window.scrollTo(0,0);}
-  function showHome(){ document.body.classList.remove('wide'); drawBadges(); TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
-  var GROUPS=[['올리기','임원',['post','photos','file','event']],['홈페이지 꾸미기','임원',['banner','info','pres','list']],['서류 자동으로 만들기','임원',['min-m','min-b','plan','ev-fest','ev-dongyo','ev-bomul','ev-etc','award']],['관리','임원',['join','roster']]];
+  var TABS=[['post','소식·사진 올리기','o'],['photos','사진 여러 장','o'],['file','자료 올리기','o'],['event','일정 넣기','o'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','행사 서류','o'],['plan','사업계획서','o'],['prog','주요 사업 글','o'],['join','가입 신청','o'],['entry','참가 신청·예선','o'],['roster','명부·비밀번호','o']];
+  function showTab(id){ if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); if(id==='join'&&window.GyeduJoin) setTimeout(window.GyeduJoin,0); if(id==='entry'&&window.GyeduEntry) setTimeout(window.GyeduEntry,0); if(id==='prog'&&window.GyeduProg) window.GyeduProg(); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); if(t[0]===id) $('back-where').textContent=t[1];});
+    $('tabs').hidden=true; $('mc-box').hidden=true; document.querySelector('#p-work .hello').hidden=true; $('backbar').hidden=false; document.body.classList.toggle('wide',!!$('t-'+id).querySelector('.split')); window.scrollTo(0,0);}
+  function showHome(){ document.body.classList.remove('wide'); drawBadges(); $('mc-box').hidden=false; TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
+  var GROUPS=[['올리기','임원',['post','photos','file','event']],['홈페이지 꾸미기','임원',['banner','info','pres','prog','list']],['서류 자동으로 만들기','임원',['min-m','min-b','plan','ev-fest','ev-dongyo','ev-bomul','ev-etc','award']],['신청 받기','임원',['join','entry']],['관리','임원',['roster']]];
   var VT={'min-m':{tab:'minutes',t:'월례 회의록',i:'📒',d:'달마다 여는 월례회의 기록',pre:function(){$('mi-type').value='monthly'; $('mi-type').dispatchEvent(new Event('change'));}},
     'min-b':{tab:'minutes',t:'이사회 회의록',i:'📔',d:'이사회 회의 기록',pre:function(){$('mi-type').value='board'; $('mi-type').dispatchEvent(new Event('change'));}},
     'ev-fest':{tab:'fest',t:'청소년 페스티벌',i:'🎤',d:'계획서, 교육청 공문, 결과보고서',pre:function(){window.GyeduFest('fest');}},
     'ev-dongyo':{tab:'fest',t:'환경 동요제',i:'🎵',d:'계획서, 결과보고서',pre:function(){window.GyeduFest('dongyo');}},
     'ev-bomul':{tab:'fest',t:'보물섬 나눔장터',i:'♻️',d:'계획서, 결과보고서',pre:function(){window.GyeduFest('bomul');}},
     'ev-etc':{tab:'fest',t:'그 밖의 행사',i:'🗂️',d:'워크숍, 캠페인, 간담회 등',pre:function(){window.GyeduFest('etc');}}};
-  var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산(안)'],join:['🙋','신청서를 보고 승인·통보합니다'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
+  var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산(안)'],prog:['🌱','사업 소개 글과 참가 신청 받기'],join:['🙋','신청서를 보고 승인·통보합니다'],entry:['🎬','행사 참가 신청과 예선 합격·불합격'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
     $('who').textContent='임원으로 들어옴'; $('logout').hidden=false;
@@ -767,7 +802,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       var h=el('h3',null,g[0]); h.appendChild(el('small',null,g[1])); box.appendChild(h); var grid=el('div','grid'); box.appendChild(grid);
       ids.forEach(function(id){ var v=VT[id], tab=v?v.tab:id, t=TABS.filter(function(x){return x[0]===tab;})[0], b=el('button'), title=v?v.t:(id==='plan'?'사업계획서 및 예산서':t[1]); b.type='button';
         b.id=used[tab]?'tile-'+id:'tab-'+tab; used[tab]=true; b.setAttribute('data-tile',id);
-        var ic=el('i',null,v?v.i:TILE[id][0]); ic.setAttribute('aria-hidden','true'); b.appendChild(ic); b.appendChild(el('b',null,title)); b.appendChild(el('span',null,v?v.d:TILE[id][1])); if(/^ev-/.test(id)){var pr=el('em','prog',''); pr.setAttribute('data-prog',id.slice(3)); b.appendChild(pr);} if(id==='join'){var jb=el('em','prog',''); jb.id='join-badge'; b.appendChild(jb);}
+        var ic=el('i',null,v?v.i:TILE[id][0]); ic.setAttribute('aria-hidden','true'); b.appendChild(ic); b.appendChild(el('b',null,title)); b.appendChild(el('span',null,v?v.d:TILE[id][1])); if(/^ev-/.test(id)){var pr=el('em','prog',''); pr.setAttribute('data-prog',id.slice(3)); b.appendChild(pr);} if(id==='join'){var jb=el('em','prog',''); jb.id='join-badge'; b.appendChild(jb);} if(id==='entry'){var eb2=el('em','prog',''); eb2.id='entry-badge'; b.appendChild(eb2);}
         b.addEventListener('click',function(){ if(v&&v.pre) v.pre(); showTab(tab); $('back-where').textContent=title; }); grid.appendChild(b); }); });
     $('po-date').value=today(); $('ev-date').value=today(); $('ph-date').value=today(); if(!$('mi-date').value){$('mi-date').value=today(); $('mi-date').dispatchEvent(new Event('change'));}
     drawAll(); showHome(); drawBadges();
@@ -864,7 +899,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       box.appendChild(f);
     });
   }
-  var INFO=['joinRegular','joinGeneral','greeting','address','phone','email','manager','kakaoUrl','officePhone','fee','sponsorUse','sponsorAccount','joinFormUrl','sheetUrl'];
+  var INFO=['videoUrl','joinRegular','joinGeneral','greeting','address','phone','email','manager','kakaoUrl','officePhone','fee','sponsorUse','sponsorAccount','joinFormUrl','sheetUrl'];
   function fillInfo(){INFO.forEach(function(k){$('in-'+k).value=C.info[k]||'';});}
   function fillPres(){var c=C.current; ['gen','year','president','since','advisers'].forEach(function(k){$('pr-'+k).value=c[k]||'';});
     $('pr-officers').value=(c.officers||[]).map(function(o){return o.role+', '+o.name;}).join('\n');
@@ -965,6 +1000,13 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   /* 놓치기 쉬운 안내를 눈에 띄게: 제목 옆 괄호 글은 노란 딱지로, 조심할 안내는 노란 상자로 */
   Array.prototype.forEach.call(document.querySelectorAll('label'),function(l){ if(l.children.length) return; var m=/^(.*?)\s*\((.+)\)\s*$/.exec(l.textContent); if(!m||m[2].length<=5) return; l.textContent=m[1]+' '; l.appendChild(el('span','note',m[2])); });
   Array.prototype.forEach.call(document.querySelectorAll('.hint'),function(h){ if(/꼭|반드시|마세요|빼 주세요|지워|바뀝니다|없어집니다|되돌릴 수 없|못 엽니다|잊으면|넘으면|까지만/.test(h.textContent)) h.classList.add('warn'); });
+  /* 주요 사업 글 */
+  (function(){ var PG=[['bomul','재활용 나눔장터 광양보물섬',1],['fest','청소년 재능기부 페스티벌',1],['dongyo','환경 동요 부르기 대회',1],['volunteer','4주 4색 자원봉사',0],['meet','초·중·고 학부모 간담회',1],['campaign','유관기관 합동 캠페인',0],['grad','건전한 졸업문화 캠페인',0],['support','소외계층 청소년 체험활동 지원',0],['center','지역아동센터 물품 지원',0]];
+    PG.forEach(function(p){$('pg-id').appendChild(new Option(p[1],p[0]));});
+    function fill(){var id=$('pg-id').value, o=(C&&C.progs&&C.progs[id])||{}, can=PG.some(function(p){return p[0]===id&&p[2];}); $('pg-body').value=o.body||''; $('pg-notice').value=o.notice||''; $('pg-open').checked=o.open!==false; $('pg-applybox').hidden=!can;}
+    $('pg-id').addEventListener('change',fill); window.GyeduProg=fill;
+    $('f-prog').addEventListener('submit',function(ev){ev.preventDefault(); var f=this, id=$('pg-id').value, v={body:$('pg-body').value.trim(),notice:$('pg-notice').value.trim(),open:$('pg-open').checked};
+      run(f,function(){return save(function(c){ if(!c.progs||typeof c.progs!=='object') c.progs={}; c.progs[id]=v; },'주요 사업 글 바꿈');},'저장했습니다. 1~2분 뒤 홈페이지에 나옵니다.');}); })();
   $('go-home').addEventListener('click',showHome);
   $('f-cp').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
     var old=$('cp-old').value, mpw=$('cp-m').value, opw=$('cp-o').value;
@@ -1110,10 +1152,12 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   function workOpen(box){return wkImport().then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(box.iv)},k,unb64(box.ct));}).then(function(pt){return JSON.parse(td.decode(pt));});}
   function workSeal(obj){var iv=crypto.getRandomValues(new Uint8Array(12)); return wkImport().then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,te.encode(JSON.stringify(obj)));}).then(function(ct){return JSON.stringify({v:1,iv:b64(iv),ct:b64(ct)});});}
   function loadWork(){ if(!workKey) return Promise.resolve(WORK); return readJson('data/work.json').then(function(box){return workOpen(box).then(function(w){ if(w&&w.events) WORK=w; return WORK;},function(){return WORK;});},function(e){ if(e&&e.status===404) return WORK; throw e; }); }   /* 파일이 없으면 빈 것으로, 인터넷 오류면 멈춘다(빈 것으로 덮어쓰지 않게) */
-  function saveWork(mut,msg,extra){ if(!workKey) return Promise.reject(userErr('임원으로 다시 들어온 뒤 저장해 주세요.')); return loadWork().then(function(){mut(WORK); return workSeal(WORK);}).then(function(txt){var ch=[{path:'data/work.json',b64:textB64(txt)},{path:'data/progress.json',b64:textB64(JSON.stringify(publicProgress()))}]; if(WORK.join&&WORK.join.pub) ch.push({path:'data/join-key.json',b64:textB64(JSON.stringify({v:1,key:WORK.join.pub}))}); return commit(ch.concat(extra||[]),msg);}); }
+  function saveWork(mut,msg,extra){ if(!workKey) return Promise.reject(userErr('임원으로 다시 들어온 뒤 저장해 주세요.')); return loadWork().then(function(){mut(WORK); return workSeal(WORK);}).then(function(txt){var ch=[{path:'data/work.json',b64:textB64(txt)},{path:'data/progress.json',b64:textB64(JSON.stringify(publicProgress()))}]; if(WORK.join&&WORK.join.pub) ch.push({path:'data/join-key.json',b64:textB64(JSON.stringify({v:1,key:WORK.join.pub}))}); ch.push({path:'data/results.json',b64:textB64(JSON.stringify(publicResults()))}); return commit(ch.concat(extra||[]),msg);}); }
+  /* 누구나 보는 예선 결과: 발표한 행사의 합격 팀 이름과 학교만. 불합격 팀과 사람 이름은 넣지 않는다. */
+  function publicResults(){var out={}; Object.keys(WORK.pubs||{}).forEach(function(ev){out[ev]={d:WORK.pubs[ev],teams:(WORK.entries||[]).filter(function(x){return x.ev===ev&&x.st==='pass';}).map(function(x){return {t:x.team||x.name,s:x.school||''};})};}); return {v:1,ev:out};}
   /* 누구나 보는 진행 상황: 행사 이름, 서류 이름, 단계, 날짜만. 사람 이름·연락처·메일 기록은 넣지 않는다. */
   function publicProgress(){var out=[]; ['fest','dongyo','bomul','etc'].forEach(function(id){var e=WORK.events[id]; if(!e||!Array.isArray(e.docs)||!e.docs.length) return; if(!e.final&&!e.docs.some(function(d){return d.st>0;})) return; out.push({id:id,name:e.name||id,final:e.final?e.final.d:'',docs:e.docs.map(function(d){return {n:d.n,st:d.st||0,d:d.st?d.d||'':''};})});}); return {v:1,updated:today(),events:out};}
-  function drawBadges(){ var jb=$('join-badge'); if(jb){var jw=((WORK.join&&WORK.join.apps)||[]).filter(function(x){return !x.nd;}).length; jb.textContent=jw?'기다리는 신청 '+jw+'건':'';} Array.prototype.forEach.call(document.querySelectorAll('[data-prog]'),function(n){var e=WORK.events[n.getAttribute('data-prog')], t=e&&e.docs; if(!t||!t.length||(!e.final&&!t.some(function(x){return x.st>0;}))){n.textContent=''; return;} var d=t.filter(function(x){return x.st>=5;}).length; n.textContent=e.final?'최종 완료':'서류 '+t.length+'개 중 '+d+'개 완료'; n.className='prog'+(e.final?' all':''); }); }
+  function drawBadges(){ if(window.GyeduCount) window.GyeduCount(); var eb=$('entry-badge'); if(eb){var en=(WORK.entries||[]).length; eb.textContent=en?'받은 신청 '+en+'건':'';} var jb=$('join-badge'); if(jb){var jw=((WORK.join&&WORK.join.apps)||[]).filter(function(x){return !x.nd;}).length; jb.textContent=jw?'기다리는 신청 '+jw+'건':'';} Array.prototype.forEach.call(document.querySelectorAll('[data-prog]'),function(n){var e=WORK.events[n.getAttribute('data-prog')], t=e&&e.docs; if(!t||!t.length||(!e.final&&!t.some(function(x){return x.st>0;}))){n.textContent=''; return;} var d=t.filter(function(x){return x.st>=5;}).length; n.textContent=e.final?'최종 완료':'서류 '+t.length+'개 중 '+d+'개 완료'; n.className='prog'+(e.final?' all':''); }); }
 
   /* ----- 올린 서류에서 글 뽑기: 옛 한글(.hwp) · 새 한글(.hwpx) · 엑셀(.xlsx). 모두 이 컴퓨터 안에서만 읽는다 ----- */
   function hwpText(buf){
@@ -1179,6 +1223,19 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   }
 
   /* ----- 가입 신청: 받은 신청서 파일을 풀어 이사회에 올리고 승인·통보까지 ----- */
+  function entryPaper(a,x){
+    var e=function(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}, td='border:1px solid #333;padding:7px 9px;', th=td+'background:#F1F1F1;text-align:center;font-weight:bold;width:22%;';
+    var img=function(src,st){return /^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(src||'')?'<img src="'+src+'" alt="" style="'+st+'">':'';};
+    var d=String(a.date||'').split('-'), rows=[], R=function(k,v){ if(v!==undefined&&v!==null&&String(v)!=='') rows.push('<tr><th style="'+th+'">'+k+'</th><td style="'+td+'">'+e(v).replace(/\n/g,'<br>')+'</td></tr>'); };
+    R('행사',a.evname); R('신청자',a.name); R('연락처',[a.phone,a.email].filter(Boolean).join(' / ')); R('회원 구분',a.mem==='new'?'아직 회원 아님 → 일반회원 가입 신청':a.mem);
+    R('팀 이름',a.team); R('학교',a.school); R('대표 학생',a.leader); R('인원',a.count); R('참가 부문',a.part); R('곡명 · 작품',a.song); R('지도 선생님',a.teacher); R('단체 · 이름',a.org); R('내놓을 물품',a.items); R('하고 싶은 말',a.say);
+    if(a.video) R('예선 영상',{up:'올렸음',kakao:'카카오톡으로 보냄',later:'나중에 보냄'}[a.video]||'');
+    R('영상·사진 공개',a.pub?'동의함':'동의하지 않음'); if(a.guardian) R('보호자 동의','참가 학생 모두의 보호자에게 동의를 받았음을 확인함');
+    var h='<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;color:#000;font-size:14px;line-height:1.6;min-width:520px"><p style="text-align:center;font-size:22px;font-weight:bold;letter-spacing:6px;margin:0 0 14px">참 가 신 청 서</p><table style="border-collapse:collapse;width:100%">'+rows.join('')+'</table>';
+    h+='<p style="margin:12px 0 4px">위와 같이 참가를 신청하며, 적은 내용이 사실임을 확인합니다.</p><p style="text-align:center;margin:12px 0 4px">'+(d.length===3?d[0]+'년 '+(+d[1])+'월 '+(+d[2])+'일':'')+'</p><p style="text-align:right;margin:0">신청인 &nbsp; '+e(String(a.name||'').replace(/\s+/g,'').split('').join(' '))+' &nbsp; '+img(a.sign,'height:52px;vertical-align:middle')+'</p>';
+    if(x&&(x.st==='pass'||x.st==='fail')) h+='<p style="margin:12px 0 0;font-weight:bold">예선 결과: '+(x.st==='pass'?'합격':'불합격')+'</p>';
+    return h+'<p style="font-size:16px;font-weight:bold;margin:14px 0 0">광양교육사랑 회장 귀하</p></div>';
+  }
   function ensureJoinKey(){ if(!workKey||(WORK.join&&WORK.join.priv)) return Promise.resolve();
     return crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']).then(function(kp){return Promise.all([crypto.subtle.exportKey('pkcs8',kp.privateKey),crypto.subtle.exportKey('spki',kp.publicKey)]);})
       .then(function(r){var priv=b64(r[0]), pub=b64(r[1]); return saveWork(function(w){ if(!(w.join&&w.join.priv)) w.join={priv:priv,pub:pub,apps:[]}; },'가입 신청 열쇠 만듦');}); }
@@ -1221,13 +1278,13 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
         var row=el('div','jbtns'); function B(t,cls,fn){var b=el('button','btn '+cls,t); b.type='button'; b.addEventListener('click',fn); row.appendChild(b);}
         B('신청서 보기','sub',function(){show(x.id);});
         if(!decided){ if(x.st!=='board') B(x.type==='정회원'?'이사회에 올림':'확인함','sub',function(){act(x.id,function(p){p.st='board';},'가입 신청 '+(x.type==='정회원'?'이사회 올림':'확인'));});
-          B('승인','',function(){ if(window.confirm(x.name+' 님을 '+x.type+'으로 승인할까요?')) act(x.id,function(p){p.st='ok'; p.dd=today(); p.by=role();},'가입 승인');});
+          B('승인','',function(){ if(window.confirm(x.name+' 님을 '+x.type+'으로 승인할까요?')) act(x.id,function(p){ if(p.st!=='ok'){var k=p.type==='정회원'?'reg':'gen'; WORK.count=WORK.count||{}; WORK.count[k]=(WORK.count[k]|0)+1;} p.st='ok'; p.dd=today(); p.by=role();},'가입 승인');});
           B('보류','sub',function(){act(x.id,function(p){p.st='hold'; p.dd=today(); p.by=role();},'가입 보류');});
           B('반려','del',function(){ if(window.confirm(x.name+' 님의 신청을 반려할까요?')) act(x.id,function(p){p.st='no'; p.dd=today(); p.by=role();},'가입 반려');}); }
         else { B('통보할 글 복사','',function(){copy(notice(x),'복사했습니다. 문자나 카카오톡에 붙여서 '+x.name+' 님께 보내 주세요.');});
           if(!x.nd) B('통보 완료로 표시','sub',function(){act(x.id,function(p){p.nd=today();},'가입 결과 통보 완료');});
           if(x.st==='ok') B('명부에 넣을 줄 복사','sub',function(){getApp(x.id).then(function(a){copy([a.name,x.type,a.job||'',a.phone||''].join('\t'),'복사했습니다. 회원 명부 엑셀의 빈 줄에 붙여 넣으세요. (이름, 구분, 직장, 연락처)');},function(){say($('jo-msg'),'신청서를 열지 못했습니다.','bad');});});
-          B('결정 되돌리기','sub',function(){ if(window.confirm('결정과 통보 표시를 지우고 처음으로 되돌릴까요?')) act(x.id,function(p){p.st='new'; p.dd=''; p.nd='';},'가입 결정 되돌림');}); }
+          B('결정 되돌리기','sub',function(){ if(window.confirm('결정과 통보 표시를 지우고 처음으로 되돌릴까요?')) act(x.id,function(p){ if(p.st==='ok'){var k=p.type==='정회원'?'reg':'gen'; WORK.count=WORK.count||{}; WORK.count[k]=Math.max(0,(WORK.count[k]|0)-1);} p.st='new'; p.dd=''; p.nd='';},'가입 결정 되돌림');}); }
         B('지우기','del',function(){ if(!window.confirm(x.name+' 님의 신청서를 지울까요? 되돌릴 수 없습니다.')) return; var m=$('jo-msg'); say(m,'지우는 중입니다…');
           saveWork(function(w){w.join.apps=(w.join.apps||[]).filter(function(q){return q.id!==x.id;});},'가입 신청서 지움',[{path:'data/join/'+x.id+'.json',del:true}]).then(function(){delete cache[x.id]; if(cur===x.id){cur=null; $('jo-doc').textContent=''; $('jo-print').disabled=true;} say(m,'지웠습니다.','ok'); draw(); drawBadges();},function(e){say(m,e&&e.user?e.message:why(e),'bad');});});
         card.appendChild(row); if(x.by&&decided) card.appendChild(el('small','jby','결정 기록: '+md(x.dd)+' '+x.by)); box.appendChild(card); });
@@ -1235,17 +1292,66 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     function clean(a){ var o={}, S=function(v,n){return String(v==null?'':v).slice(0,n);}; if(!a||typeof a!=='object'||!a.name) throw new Error('bad');
       o.v=1; o.id=S(a.id,24).replace(/[^a-z0-9]/gi,'')||Date.now().toString(36); o.type=a.type==='일반회원'?'일반회원':'정회원'; o.name=S(a.name,20); o.birth=S(a.birth,10); o.phone=S(a.phone,20); o.email=S(a.email,60); o.addr=S(a.addr,80); o.job=S(a.job,40); o.ref=S(a.ref,20); o.reason=S(a.reason,300); o.promise=S(a.promise,600); o.date=/^\d{4}-\d{2}-\d{2}$/.test(a.date)?a.date:today();
       var IM=/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/; o.photo=(typeof a.photo==='string'&&a.photo.length<400000&&IM.test(a.photo))?a.photo:''; o.sign=(typeof a.sign==='string'&&a.sign.length<400000&&IM.test(a.sign))?a.sign:''; return o; }
-    $('jo-files').addEventListener('change',function(){ var files=Array.prototype.slice.call(this.files), inp=this, m=$('jo-msg'); if(!files.length) return; if(!(WORK.join&&WORK.join.priv)){say(m,'아직 준비가 안 됐습니다. 나갔다가 임원으로 다시 들어와 주세요.','bad'); return;} say(m,'신청서를 여는 중입니다…');
-      crypto.subtle.importKey('pkcs8',unb64(WORK.join.priv),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']).then(function(priv){
-        return Promise.all(files.map(function(f){ return f.text().then(function(t){var j=JSON.parse(t); if(j.app!=='gyedu-join') throw new Error('kind'); return crypto.subtle.decrypt({name:'RSA-OAEP'},priv,unb64(j.ek)).then(function(raw){return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(j.iv)},k,unb64(j.ct));}).then(function(pt){return clean(JSON.parse(td.decode(pt)));});}).then(function(a){return {a:a};},function(){return {bad:f.name};}); }));
-      }).then(function(res){ var good=res.filter(function(r){return r.a;}).map(function(r){return r.a;}), bad=res.filter(function(r){return r.bad;}).map(function(r){return r.bad;}), have={}; apps().forEach(function(p){have[p.id]=1;}); var fresh=good.filter(function(a){ if(have[a.id]) return false; have[a.id]=1; return true; });
-        if(!fresh.length){say(m,bad.length?'열지 못한 파일: '+bad.join(', ')+'. 홈페이지의 회원가입 신청서에서 만든 파일(.gyedu)인지 확인해 주세요.':'이미 받은 신청서입니다.','bad'); return;}
-        return Promise.all(fresh.map(function(a){return workSeal(a).then(function(txt){return {path:'data/join/'+a.id+'.json',b64:textB64(txt)};});})).then(function(extra){
-          return saveWork(function(w){fresh.forEach(function(a){w.join.apps.push({id:a.id,name:a.name,type:a.type,date:a.date,st:'new',dd:'',nd:''});});},'가입 신청서 받음',extra); }).then(function(){ fresh.forEach(function(a){cache[a.id]=a;}); say(m,'신청서 '+fresh.length+'건을 받았습니다.'+(bad.length?' 열지 못한 파일: '+bad.join(', '):''),'ok'); draw(); drawBadges(); show(fresh[0].id); });
-      }).catch(function(e){say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){inp.value='';}); });
+    $('jo-files').addEventListener('change',function(){var inp=this; importFiles(Array.prototype.slice.call(inp.files),$('jo-msg'),function(j){ if(j.length) show(j[0].id); }).then(function(){inp.value='';});});
     $('jo-print').addEventListener('click',function(){var w=window.open('','_blank'); if(!w){say($('jo-msg'),'새 창이 막혔습니다. 주소창 오른쪽의 "팝업 차단"을 풀고 다시 눌러 주세요.','bad'); return;}
       w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>입회원서</title><style>@page{size:A4;margin:18mm}body{margin:0}</style></head><body>'+$('jo-doc').innerHTML+'</body></html>'); w.document.close(); w.focus(); setTimeout(function(){w.print();},300);});
-    window.GyeduJoin=function(){ $('jo-print').disabled=!cur; draw(); };
+    /* ----- 참가 신청: 행사별 접수, 영상 받음, 예선 합격·불합격, 결과 발표 ----- */
+    var EVS=[['fest','청소년 재능기부 페스티벌',true],['dongyo','환경 동요 부르기 대회',true],['meet','초·중·고 학부모 간담회',false],['bomul','재활용 나눔장터 광양보물섬',false]], ecur=null;
+    function ents(){return WORK.entries||[];}
+    function evName(id){var n=id; EVS.forEach(function(e){if(e[0]===id) n=e[1];}); return n;}
+    function evVideo(id){return EVS.some(function(e){return e[0]===id&&e[2];});}
+    function cleanEntry(a){ var S=function(v,n){return String(v==null?'':v).slice(0,n);}, o={v:1,kind:'event'}; if(!a||a.kind!=='event'||!a.name) throw new Error('bad');
+      o.id=S(a.id,24).replace(/[^a-z0-9]/gi,'')||Date.now().toString(36); o.ev=EVS.some(function(e){return e[0]===a.ev;})?a.ev:'fest'; o.evname=evName(o.ev); o.date=/^\d{4}-\d{2}-\d{2}$/.test(a.date)?a.date:today(); o.mem=(a.mem==='정회원'||a.mem==='일반회원')?a.mem:'new';
+      ['name','phone','email','team','school','leader','count','part','song','teacher','org'].forEach(function(k){ if(a[k]) o[k]=S(a[k],60); }); ['say','items','promise'].forEach(function(k){ if(a[k]) o[k]=S(a[k],600); });
+      o.video=({up:1,kakao:1,later:1})[a.video]?a.video:''; o.pub=a.pub===true; o.guardian=a.guardian===true; var IM=/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/; o.sign=(typeof a.sign==='string'&&a.sign.length<400000&&IM.test(a.sign))?a.sign:''; return o; }
+    function eshow(id){ var x=ents().filter(function(p){return p.id===id;})[0]; if(!x) return; ecur=id; $('en-doc').textContent='신청서를 여는 중입니다…';
+      getApp(id).then(function(a){ if(ecur!==id) return; $('en-doc').innerHTML=entryPaper(a,x); $('en-print').disabled=false; },function(){ $('en-doc').textContent='신청서를 열지 못했습니다. 올린 지 1~2분이 안 됐으면 잠시 뒤 다시 눌러 주세요.'; }); edraw(); }
+    function eact(id,fn,text){ var m=$('en-msg'); say(m,'저장하는 중입니다…'); return saveWork(function(w){var p=(w.entries||[]).filter(function(q){return q.id===id;})[0]; if(p) fn(p);},text).then(function(){say(m,'저장했습니다.','ok'); edraw(); if(ecur===id) eshow(id); drawBadges();},function(e){say(m,e&&e.user?e.message:why(e),'bad');}); }
+    function enotice(x){ var who=(x.team||x.name), t='[광양교육사랑] '+who+' 님, '+evName(x.ev)+' '; return x.st==='pass'?t+'예선을 통과하셨습니다. 축하드립니다. 본선 안내는 사무국에서 따로 드리겠습니다.':t+'예선에 참가해 주셔서 고맙습니다. 아쉽게도 이번에는 본선에 함께하지 못하게 되었습니다. 다음에 꼭 다시 만나기를 바랍니다.'; }
+    function ecopy(t,okText){ var m=$('en-msg'); (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){say(m,okText,'ok');},function(){say(m,'복사하지 못했습니다.','bad');}); }
+    function publish(ev,on){ var m=$('en-msg'), teams=ents().filter(function(x){return x.ev===ev&&x.st==='pass';}).map(function(x){return {t:x.team||x.name,s:x.school||''};});
+      if(on&&!teams.length){say(m,'합격으로 표시한 팀이 없습니다.','bad'); return;} if(!window.confirm(on?evName(ev)+' 예선 통과 '+teams.length+'팀을 홈페이지에 발표할까요?\n팀 이름과 학교만 나옵니다.':'홈페이지에서 '+evName(ev)+' 예선 결과를 내릴까요?')) return; say(m,'저장하는 중입니다…');
+      saveWork(function(w){w.pubs=w.pubs||{}; if(on) w.pubs[ev]=today(); else delete w.pubs[ev];},on?'예선 결과 발표':'예선 결과 내림').then(function(){say(m,on?'발표했습니다. 1~2분 뒤 홈페이지 "주요 사업 → '+evName(ev)+'"에 나옵니다.':'내렸습니다.','ok'); edraw();},function(e){say(m,e&&e.user?e.message:why(e),'bad');}); }
+    function edraw(){
+      var ev=$('en-ev').value, box=$('en-list'), list=ents().filter(function(x){return x.ev===ev;}).sort(function(a,b){return a.date<b.date?1:-1;}), vid=evVideo(ev); box.textContent='';
+      var pass=list.filter(function(x){return x.st==='pass';}).length, pub=WORK.pubs&&WORK.pubs[ev];
+      $('en-wait').textContent=list.length?'신청 '+list.length+'건'+(vid?' · 합격 '+pass+' · 불합격 '+list.filter(function(x){return x.st==='fail';}).length+' · 아직 '+list.filter(function(x){return !x.st;}).length:''):'';
+      $('en-pubbox').hidden=!vid; $('en-pubst').textContent=pub?md(pub)+'에 발표했습니다. 합격을 바꿨으면 "다시 발표하기"를 눌러야 홈페이지가 바뀝니다.':'아직 발표하지 않았습니다. 합격·불합격을 다 누른 뒤 발표합니다.'; $('en-pub').textContent=pub?'다시 발표하기':'예선 결과 발표하기'; $('en-unpub').hidden=!pub;
+      if(!list.length) box.appendChild(el('p','none','아직 받은 참가 신청서가 없습니다.'));
+      list.forEach(function(x){ var card=el('div','sdoc'+(ecur===x.id?' cur':'')), head=el('div','sh'); head.appendChild(el('b',null,x.team||x.org||x.name)); if(x.school) head.appendChild(el('span','jpill',x.school)); head.appendChild(el('small',null,md(x.date)+' · '+x.name)); card.appendChild(head);
+        var tags=el('div','jtags'); tags.appendChild(el('span',x.pub?'ok':'no',x.pub?'영상·사진 공개 동의':'공개 안 됨')); tags.appendChild(el('span',x.mem==='new'?'warn':'ok',x.mem==='new'?'일반회원 가입 신청 함께 들어옴':x.mem+' (명부에서 확인 필요)'));
+        if(vid) tags.appendChild(el('span',x.got?'ok':'warn',x.got?'영상 받음':({up:'영상 올렸다고 함 · 확인 필요',kakao:'카카오톡으로 보낸다고 함',later:'영상 나중에 보냄'}[x.video]||'영상 없음'))); if(x.st) tags.appendChild(el('span',x.st==='pass'?'pass':'fail',x.st==='pass'?'합격':'불합격')); if(x.nd) tags.appendChild(el('span','ok',md(x.nd)+' 통보 완료')); card.appendChild(tags);
+        var row=el('div','jbtns'); function B(t,cls,fn){var b=el('button','btn '+cls,t); b.type='button'; b.addEventListener('click',fn); row.appendChild(b);}
+        B('신청서 보기','sub',function(){eshow(x.id);});
+        if(vid){ B(x.got?'영상 받음 취소':'영상 받음으로 표시','sub',function(){eact(x.id,function(p){p.got=!p.got;},'예선 영상 확인');});
+          B('합격',x.st==='pass'?'':'sub',function(){eact(x.id,function(p){p.st='pass'; p.dd=today();},'예선 합격');}); B('불합격',x.st==='fail'?'del':'sub',function(){eact(x.id,function(p){p.st='fail'; p.dd=today();},'예선 불합격');});
+          if(x.st){ B('통보할 글 복사','sub',function(){ecopy(enotice(x),'복사했습니다. 문자나 카카오톡에 붙여서 보내 주세요.');}); if(!x.nd) B('통보 완료로 표시','sub',function(){eact(x.id,function(p){p.nd=today();},'예선 결과 통보 완료');}); } }
+        B('지우기','del',function(){ if(!window.confirm((x.team||x.name)+' 신청서를 지울까요? 되돌릴 수 없습니다.')) return; var m=$('en-msg'); say(m,'지우는 중입니다…');
+          saveWork(function(w){w.entries=(w.entries||[]).filter(function(q){return q.id!==x.id;});},'참가 신청서 지움',[{path:'data/join/'+x.id+'.json',del:true}]).then(function(){delete cache[x.id]; if(ecur===x.id){ecur=null; $('en-doc').textContent=''; $('en-print').disabled=true;} say(m,'지웠습니다.','ok'); edraw(); drawBadges();},function(e){say(m,e&&e.user?e.message:why(e),'bad');});});
+        card.appendChild(row); box.appendChild(card); });
+      var u=(C&&C.info&&C.info.videoUrl)||''; $('en-vhint').textContent=vid?(u?'영상은 드롭박스에 들어옵니다. 드롭박스에서 팀 이름으로 찾아 보세요.':'영상 받는 주소가 아직 없습니다. "기본 정보"에 드롭박스 영상 받는 주소를 넣으면 신청서에 "영상 올리기" 단추가 생깁니다.'):'';
+    }
+    $('en-ev').addEventListener('change',function(){ecur=null; $('en-doc').textContent=''; $('en-print').disabled=true; edraw();});
+    $('en-pub').addEventListener('click',function(){publish($('en-ev').value,true);}); $('en-unpub').addEventListener('click',function(){publish($('en-ev').value,false);});
+    $('en-print').addEventListener('click',function(){var w=window.open('','_blank'); if(!w){say($('en-msg'),'새 창이 막혔습니다. 주소창 오른쪽의 "팝업 차단"을 풀고 다시 눌러 주세요.','bad'); return;}
+      w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>참가 신청서</title><style>@page{size:A4;margin:18mm}body{margin:0}</style></head><body>'+$('en-doc').innerHTML+'</body></html>'); w.document.close(); w.focus(); setTimeout(function(){w.print();},300);});
+    function importFiles(files,m,after){ if(!files.length) return Promise.resolve(); if(!(WORK.join&&WORK.join.priv)){say(m,'아직 준비가 안 됐습니다. 나갔다가 임원으로 다시 들어와 주세요.','bad'); return Promise.resolve();} say(m,'신청서를 여는 중입니다…');
+      return crypto.subtle.importKey('pkcs8',unb64(WORK.join.priv),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']).then(function(priv){
+        return Promise.all(files.map(function(f){ return f.text().then(function(t){var j=JSON.parse(t); if(j.app!=='gyedu-join') throw new Error('kind'); return crypto.subtle.decrypt({name:'RSA-OAEP'},priv,unb64(j.ek)).then(function(raw){return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(j.iv)},k,unb64(j.ct));}).then(function(pt){var o=JSON.parse(td.decode(pt)); return o&&o.kind==='event'?{e:cleanEntry(o)}:{a:clean(o)};});}).then(function(r){return r;},function(){return {bad:f.name};}); }));
+      }).then(function(res){ var have={}; apps().forEach(function(p){have[p.id]=1;}); ents().forEach(function(p){have[p.id]=1;}); var bad=res.filter(function(r){return r.bad;}).map(function(r){return r.bad;}), joins=[], entries=[];
+        res.forEach(function(r){ var o=r.a||r.e; if(!o||have[o.id]) return; have[o.id]=1; if(r.a) joins.push(o); else { entries.push(o); if(o.mem==='new'){ joins.push({v:1,id:'m'+o.id,type:'일반회원',name:o.name,birth:'',phone:o.phone||'',email:o.email||'',addr:'',job:'',ref:'',reason:o.evname+' 참가 신청과 함께 가입',promise:o.promise||'',photo:'',sign:o.sign||'',date:o.date}); } } });
+        if(!joins.length&&!entries.length){say(m,bad.length?'열지 못한 파일: '+bad.join(', ')+'. 홈페이지에서 만든 신청서 파일(.gyedu)인지 확인해 주세요.':'이미 받은 신청서입니다.','bad'); return;}
+        return Promise.all(joins.concat(entries).map(function(a){return workSeal(a).then(function(txt){return {path:'data/join/'+a.id+'.json',b64:textB64(txt)};});})).then(function(extra){
+          return saveWork(function(w){ w.entries=w.entries||[]; joins.forEach(function(a){w.join.apps.push({id:a.id,name:a.name,type:a.type,date:a.date,st:'new',dd:'',nd:''});}); entries.forEach(function(a){w.entries.push({id:a.id,ev:a.ev,team:a.team||'',org:a.org||'',school:a.school||'',name:a.name,date:a.date,video:a.video,pub:a.pub,mem:a.mem,got:false,st:'',dd:'',nd:''});}); },'신청서 받음',extra); })
+          .then(function(){ joins.concat(entries).forEach(function(a){cache[a.id]=a;}); say(m,'받았습니다. 가입 신청 '+joins.length+'건, 참가 신청 '+entries.length+'건.'+(bad.length?' 열지 못한 파일: '+bad.join(', '):''),'ok'); draw(); drawBadges(); if(entries.length) $('en-ev').value=entries[0].ev; edraw(); if(after) after(joins,entries); });
+      }).catch(function(e){say(m,e&&e.user?e.message:why(e),'bad');}); }
+    $('en-files').addEventListener('change',function(){var inp=this; importFiles(Array.prototype.slice.call(inp.files),$('en-msg'),function(j,e){ if(e.length) eshow(e[0].id); }).then(function(){inp.value='';});});
+    /* 회원 수 */
+    function cnt(){var c=WORK.count||{}; return {reg:c.reg|0,gen:c.gen|0};}
+    window.GyeduCount=function(){ var c=cnt(), t='정회원 '+c.reg+'명 · 일반회원 '+c.gen+'명'; if($('mc-text')) $('mc-text').textContent=t; if($('jo-count')) $('jo-count').textContent=t; if($('jc-reg')&&document.activeElement!==$('jc-reg')&&document.activeElement!==$('jc-gen')){$('jc-reg').value=c.reg; $('jc-gen').value=c.gen;} };
+    $('jc-save').addEventListener('click',function(){ var r=parseInt($('jc-reg').value,10)||0, g=parseInt($('jc-gen').value,10)||0, m=$('jc-msg'); say(m,'저장하는 중입니다…'); saveWork(function(w){w.count={reg:Math.max(0,r),gen:Math.max(0,g)};},'회원 수 고침').then(function(){say(m,'저장했습니다.','ok'); window.GyeduCount();},function(e){say(m,e&&e.user?e.message:why(e),'bad');}); });
+    window.GyeduEntry=function(){ if(!$('en-ev').options.length) EVS.forEach(function(e){$('en-ev').appendChild(new Option(e[1],e[0]));}); $('en-print').disabled=!ecur; edraw(); };
+    window.GyeduJoin=function(){ $('jo-print').disabled=!cur; draw(); window.GyeduCount(); };
   })();
 
   /* ----- 청소년 재능 페스티벌 서류: 사업계획서 · 공문 · 결과보고서 ----- */
@@ -1505,7 +1611,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   /* ---------- 사용 설명서 창 ---------- */
   /* 내용은 화면에 숨겨 둔 설명(#t-guide 의 장, 각 화면의 .how)에서 가져와 한 걸음씩 나눠 보여 준다. */
   var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['photos','사진 여러 장 올리기','m','how:t-photos'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],
-    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['award','상장 만들기','o','how:t-award'],['fest','행사 서류 만들기','o','how:t-fest'],['plan','사업계획서 만들기','o','how:t-plan'],['join','가입 신청','o','how:t-join'],['roster','명부·비밀번호','o','how:t-roster']];
+    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['award','상장 만들기','o','how:t-award'],['fest','행사 서류 만들기','o','how:t-fest'],['plan','사업계획서 만들기','o','how:t-plan'],['prog','주요 사업 글','o','how:t-prog'],['join','가입 신청','o','how:t-join'],['entry','참가 신청·예선','o','how:t-entry'],['roster','명부·비밀번호','o','how:t-roster']];
   function stepsOf(src){
     var out=[], kind=src.slice(0,3), id=src.slice(4);
     if(kind==='how'){var box=$(id).querySelector('.how'); Array.prototype.forEach.call(box.querySelectorAll('li'),function(li){out.push(li.innerHTML);}); var p=box.querySelector('p'); if(p) out.push('<b>기억해 주세요</b><br>'+p.innerHTML); return out;}
@@ -1518,7 +1624,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   }
   /* 걸음마다 가리킬 칸(없으면 가리키지 않는다). */
   var SPOT={photos:['ph-album','ph-date','ph-files','ph-cap','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
-    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['cp-old','ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],join:['jo-files','jo-files','jo-list','jo-print','jo-list','jo-list','jo-list'],fest:['fe-role','fe-docs','fe-cons','fe-addcon','fe-savework','fe-up','fe-kind','fe-next','fe-round','fe-print','fe-final'],plan:['pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-kind','aw-round','aw-list','aw-view','aw-print']};
+    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['cp-old','ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],prog:['pg-id','pg-body','pg-open','pg-notice','#f-prog .btn[type=submit]'],join:['jo-files','jo-files','jo-list','jo-print','jo-list','jo-list','jo-list','jc-save'],entry:['en-files','en-ev','en-list','en-list','en-list','en-pub','en-list','en-list'],fest:['fe-role','fe-docs','fe-cons','fe-addcon','fe-savework','fe-up','fe-kind','fe-next','fe-round','fe-print','fe-final'],plan:['pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-kind','aw-round','aw-list','aw-view','aw-print']};
   var gList=[], gChap=0, gStep=0, gSteps=[], gBack=null, gTalk=false, gTimer=null, gSpot=null;
   var synth=window.speechSynthesis||null;
   function koVoice(){ if(!synth) return null; var v=synth.getVoices().filter(function(x){return /^ko/i.test(x.lang);}); return v[0]||null; }
