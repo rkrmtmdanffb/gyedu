@@ -20,13 +20,17 @@ h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-.02em}
 .wrap{max-width:920px;margin:0 auto;padding:24px 20px 80px}
 .card{background:#fff;border-radius:22px;box-shadow:0 6px 24px rgba(28,43,32,.08);padding:26px;margin-top:20px}
 .card h2{font-size:22px;font-weight:800;margin-bottom:6px}
-.card p.d{color:var(--sub);font-size:15px;margin:0 0 16px}
+.card p.d{color:#2F3E33;font-size:16px;margin:0 0 16px}
 label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
 input[type=text],input[type=password],input[type=date],input[type=url],select,textarea{width:100%;min-height:48px;border:1px solid #B9CDB0;border-radius:12px;padding:10px 14px;font:inherit;background:#fff;color:var(--ink)}
 textarea{min-height:130px;resize:vertical}
 input[type=file]{width:100%;font:inherit;padding:10px;border:1px dashed #9DBF8F;border-radius:12px;background:#FAFCF7}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hint{font-size:14px;color:var(--sub);margin-top:4px}
+.hint{font-size:15px;color:#22331F;margin:8px 0 4px;background:#EEF6E6;border-left:5px solid var(--green);border-radius:8px;padding:9px 12px;line-height:1.55}
+.hint::before{content:"💡 "}
+.hint.warn{background:#FFF4CF;border-left-color:#D99A00;color:#4A3500;font-weight:600}
+.hint.warn::before{content:"⚠️ "}
+label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;background:#FFF4CF;border:1px solid #E8C96A;color:#5B4300;font-size:13.5px;font-weight:700;line-height:1.9;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:18px}
 .btn[disabled]{opacity:.5;cursor:default}
 .btn.sub{background:var(--tint);color:var(--deep)}
@@ -871,6 +875,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       c.current.officers=officers; c.past=past; if(u) c.current.photo=u.path; return (u&&mine(old))?[{path:old,del:true}]:[];},'회장단 바꿈',u?[u]:[]);}).then(function(){$('pr-photo').value='';});
   },'저장했습니다. 1~2분 뒤 홈페이지에 나옵니다.');});
   /* 비밀번호만 바꾸기: 자물쇠 속 열쇠를 예전 비밀번호로 꺼내 새 비밀번호로 다시 잠근다. 명부와 자료 파일은 건드리지 않는다. */
+  /* 놓치기 쉬운 안내를 눈에 띄게: 제목 옆 괄호 글은 노란 딱지로, 조심할 안내는 노란 상자로 */
+  Array.prototype.forEach.call(document.querySelectorAll('label'),function(l){ if(l.children.length) return; var m=/^(.*?)\s*\((.+)\)\s*$/.exec(l.textContent); if(!m||m[2].length<=5) return; l.textContent=m[1]+' '; l.appendChild(el('span','note',m[2])); });
+  Array.prototype.forEach.call(document.querySelectorAll('.hint'),function(h){ if(/꼭|반드시|마세요|빼 주세요|지워|바뀝니다|없어집니다|되돌릴 수 없|못 엽니다|잊으면|넘으면|까지만/.test(h.textContent)) h.classList.add('warn'); });
   $('go-home').addEventListener('click',showHome);
   $('f-cp').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
     var old=$('cp-old').value, mpw=$('cp-m').value, opw=$('cp-o').value;
