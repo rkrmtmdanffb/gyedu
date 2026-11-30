@@ -102,6 +102,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @keyframes hand{50%{transform:translateX(-12px)}}
 @media (max-width:640px){.modal{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto!important;height:46vh!important;resize:none}.modal .head{cursor:default;padding-right:140px}.modal .grip{display:none}#g-hand{font-size:30px}}
 @media (prefers-reduced-motion:reduce){.spot,#g-hand,.modal .txt{animation:none}}
+.pl-months{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 14px}
+.pl-months label{margin:0 0 4px}
+.pl-months textarea{min-height:76px;font-size:15px;padding:8px 12px}
+.tblscroll{overflow-x:auto}
+.pl-tbl{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+.pl-tbl th{background:var(--tint);padding:8px 6px;text-align:left;font-size:14px;line-height:1.3}
+.pl-tbl td{padding:4px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pl-tbl input[type=text]{min-height:42px;padding:6px 10px;font-size:15px}
+.pl-tbl td.amt{text-align:right;font-weight:700;white-space:nowrap;padding-right:10px}
+.pl-tbl input[type=checkbox]{width:24px;height:24px}
+.pl-paper{background:#fff;border:1px solid #C9D6C0;border-radius:8px;padding:28px 24px;overflow-x:auto;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -363,6 +374,27 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       </form>
     </div>
 
+
+    <div class="pane card" id="t-plan">
+      <h2>사업계획서 만들기</h2><p class="d">연도, 회원 수, 회비만 바꾸면 "활동계획 및 사업계획예산(안)"이 저절로 만들어집니다. 금액과 합계, 예비비는 자동으로 계산합니다.</p>
+      <details class="how" open><summary>만드는 방법</summary><ol><li>내년 것을 만들려면 <b>다음 해 계획서로 바꾸기</b>를 누릅니다. 연도와 "제○회", "○○학년도" 숫자가 하나씩 올라갑니다.</li><li><b>회원 수</b>와 <b>1인 연회비</b>를 맞게 고칩니다. 수입과 식대가 저절로 다시 계산됩니다.</li><li><b>월별 계획</b>에서 바뀐 행사를 고칩니다.</li><li><b>지출</b>에서 단가와 횟수를 고칩니다. 줄을 더하거나 지울 수 있습니다.</li><li>아래 <b>완성된 계획서</b>를 확인합니다. 예비비가 빨간색이면 지출이 수입보다 많은 것입니다.</li><li><b>인쇄·PDF로 저장</b>을 누르거나, <b>표 복사</b>를 눌러 한글 문서에 붙여 넣습니다.</li></ol><p>고친 내용은 이 컴퓨터에 저장되어 다음에 열어도 그대로 있습니다. 총회에 내기 전에 숫자를 한 번 더 살펴 주세요.</p></details>
+      <div class="row2" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+        <div><label for="pl-year">연도</label><input type="text" id="pl-year" inputmode="numeric"></div>
+        <div><label for="pl-members">회원 수 (명)</label><input type="text" id="pl-members" inputmode="numeric"></div>
+        <div><label for="pl-fee">1인 연회비 (원)</label><input type="text" id="pl-fee" inputmode="numeric"></div>
+      </div>
+      <p style="margin:14px 0 0"><button class="btn" type="button" id="pl-next" style="margin-top:0">다음 해 계획서로 바꾸기</button> <button class="btn sub" type="button" id="pl-reset" style="margin-top:0">처음 값으로 되돌리기</button></p>
+      <h3 style="margin-top:26px">월별 계획 (한 줄에 한 가지씩)</h3>
+      <div id="pl-months" class="pl-months"></div>
+      <h3 style="margin-top:26px">지출</h3>
+      <div class="tblscroll"><table class="pl-tbl" id="pl-exp"><thead><tr><th>구분</th><th>내용</th><th>단가(원)</th><th>횟수</th><th>단위</th><th title="단가에 회원 수를 곱합니다">회원 수<br>곱하기</th><th>금액</th><th></th></tr></thead><tbody></tbody></table></div>
+      <button class="btn sub" type="button" id="pl-add" style="margin-top:12px">+ 지출 줄 더하기</button>
+      <h3 style="margin-top:30px">완성된 계획서</h3>
+      <p class="msg" id="pl-msg" role="status"></p>
+      <div class="pl-paper"><div id="plan-doc"></div></div>
+      <p><button class="btn" type="button" id="pl-print">인쇄·PDF로 저장</button> <button class="btn sub" type="button" id="pl-copy">표 복사 (한글에 붙여넣기)</button></p>
+    </div>
+
     <div class="pane card" id="t-roster">
       <h2>회원 명부 · 임원 자료 · 비밀번호</h2><p class="d">명부와 임원 전용 자료를 새로 잠가서 올립니다. 여기서 정한 비밀번호가 새 정회원·임원 비밀번호가 됩니다. 전에 올린 명부와 임원 자료는 새것으로 바뀝니다.</p>
       <details class="how" open><summary>올리는 방법</summary><ol><li><b>회원 명부 엑셀</b>을 고릅니다. 첫 줄은 "이름, 직책, 업체, 연락처" 같은 제목이어야 합니다.</li><li><b>임원 전용 자료</b>를 고릅니다. 시나리오, 회의록처럼 임원만 볼 것입니다. 없으면 안 골라도 됩니다.</li><li><b>새 정회원 비밀번호</b>와 <b>새 임원 비밀번호</b>를 정합니다. 서로 다르게, 길게 정합니다.</li><li><b>잠가서 올리기</b>를 누릅니다.</li><li>새 비밀번호를 회원과 임원에게 따로 알려 줍니다.</li></ol><p>명부는 잠겨서 올라가므로 비밀번호를 아는 회원만 봅니다. 회원이 탈퇴하면 비밀번호를 바꿔 주세요. 생년월일과 집 주소는 명부에서 빼 주세요.</p></details>
@@ -470,7 +502,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
 
   /* ---------- 화면 ---------- */
-  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['roster','명부·비밀번호','o']];
+  var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
   function showTab(id){TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); var b=$('tab-'+t[0]); if(b) b.setAttribute('aria-selected',t[0]===id?'true':'false');});}
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
@@ -650,10 +682,75 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       .then(function(c){C=norm(c); $('pw').value=''; enter();},function(e){token=''; role=''; say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){busy(f,false);});
   });
 
+
+  /* ---------- 사업계획서 만들기 ---------- */
+  /* 2027년 활동계획 및 사업계획예산(안)을 바탕으로 한다. 금액 = 단가 × 횟수 (× 회원 수), 예비비 = 수입 − 지출. */
+  (function(){
+    var KEY='gyedu-plan';
+    function base(){return {year:2027,members:31,fee:240000,
+      months:['정기총회','월례회의\n신입회원 간담회(임원진 포함)','월례회의\n28학년도 입시강의(광양시 관내)','월례회의\n학교폭력예방캠페인/광교사바자회','광양교육사랑 워크샵','월례회의\n제 16회 [환경의 날] 보물섬 나눔장터','월례회의\n소외계층자녀 체험활동 진행','휴회\n청소년재능페스티벌 추진위원회 구성','월례회의','월례회의\n제9회 청소년 재능페스티벌 및 환경정화활동','월례회의\n수능응원캠페인\n환경동요제','장학금전달식\n감사 및 회장단 이.취임식 및 송년의 밤'],
+      exp:[{n:'월례회의 식대',d:'정기총회/월례회의 식대',u:10000,c:9,cu:'회',per:true},{n:'지원비',d:'분과별 활동지원비',u:200000,c:3,cu:'분과'},{n:'지원비',d:'홈피 AI지원',u:200000,c:1,cu:'회'},{n:'지원비',d:'사무·재무 통신비지원',u:100000,c:2,cu:'명'},{n:'캠페인',d:'현수막, 식대 등',u:200000,c:3,cu:'회'},{n:'워크샵',d:'',u:1000000,c:1,cu:'식'},{n:'이취임식 및 송년회',d:'',u:2000000,c:1,cu:'식'}]};}
+    var P=null;
+    try{P=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+    if(!P||!Array.isArray(P.months)||P.months.length!==12||!Array.isArray(P.exp)) P=base();
+    function keep(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
+    function num(v){var n=parseInt(String(v).replace(/[^0-9]/g,''),10); return isFinite(n)?n:0;}
+    function won(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+    function amt(x){return (x.per?P.members:1)*x.u*x.c;}
+    function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function calc(x){ if(x.per) return '('+P.members+'명×'+won(x.u)+'원)×'+x.c+x.cu; return won(x.u)+'원×'+x.c+x.cu; }
+    function doc(){
+      var income=P.members*P.fee, spent=0, td='border:1px solid #000;padding:6px 8px;', th=td+'background:#E8EEF7;font-weight:bold;text-align:center;';
+      P.exp.forEach(function(x){spent+=amt(x);}); var rest=income-spent;
+      var h='<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;color:#000;font-size:14px;line-height:1.5;min-width:640px">';
+      h+='<p style="font-size:20px;font-weight:bold;text-align:center;margin:0 0 18px">'+P.year+'년 활동계획 및 사업계획예산(안) 건</p>';
+      h+='<p style="font-size:16px;font-weight:bold;margin:0 0 8px">▢ 1호 의안 : '+P.year+'년 활동계획(안)</p>';
+      h+='<table style="border-collapse:collapse;width:100%;margin-bottom:22px"><tr><th style="'+th+'width:12%">월별</th><th style="'+th+'">사업추진계획</th><th style="'+th+'width:18%">비고</th></tr>';
+      P.months.forEach(function(m,i){h+='<tr><td style="'+td+'text-align:center">'+(i+1)+'</td><td style="'+td+'">'+esc(m).replace(/\n/g,'<br>')+'</td><td style="'+td+'"></td></tr>';});
+      h+='</table><p style="font-size:16px;font-weight:bold;margin:0 0 6px">▢ 2호 의안 : '+P.year+'년 사업계획예산(안)</p><p style="margin:0 0 4px">○ 일반회계 <span style="float:right">( 단위: 원 )</span></p>';
+      h+='<table style="border-collapse:collapse;width:100%"><tr><th style="'+th+'" colspan="3">수입예산(안) 내역</th><th style="'+th+'" colspan="3">지출예산(안) 내역</th></tr><tr>'+['구분','금액','산출내역','구분','금액','산출내역'].map(function(x){return '<th style="'+th+'">'+x+'</th>';}).join('')+'</tr>';
+      var rows=P.exp.map(function(x){return [x.n,won(amt(x)),(x.d?esc(x.d)+'<br>':'')+calc(x)];}); rows.push(['예비비',won(rest),'']);
+      rows.forEach(function(r,i){h+='<tr>'+(i===0?'<td style="'+td+'text-align:center" rowspan="'+rows.length+'">회비</td><td style="'+td+'text-align:right" rowspan="'+rows.length+'">'+won(income)+'</td><td style="'+td+'" rowspan="'+rows.length+'">'+P.year+'년 회원회비<br>('+P.members+'명×'+won(P.fee)+'원)</td>':'')+'<td style="'+td+'text-align:center">'+esc(r[0])+'</td><td style="'+td+'text-align:right'+(r[0]==='예비비'&&rest<0?';color:#C00000;font-weight:bold':'')+'">'+r[1]+'</td><td style="'+td+'">'+r[2]+'</td></tr>';});
+      h+='<tr><th style="'+th+'">수입합계</th><td style="'+td+'text-align:right;font-weight:bold" colspan="2">'+won(income)+' 원</td><th style="'+th+'">지출합계</th><td style="'+td+'text-align:right;font-weight:bold" colspan="2">'+won(spent+rest)+' 원</td></tr></table></div>';
+      $('plan-doc').innerHTML=h;
+      var m=$('pl-msg'); if(rest<0) say(m,'지출이 수입보다 '+won(-rest)+'원 많습니다. 지출을 줄이거나 회비를 확인해 주세요.','bad'); else say(m,'수입 '+won(income)+'원 · 지출 '+won(spent)+'원 · 예비비 '+won(rest)+'원','ok');
+      Array.prototype.forEach.call(document.querySelectorAll('#pl-exp tbody tr'),function(tr,i){ if(P.exp[i]) tr.querySelector('.amt').textContent=won(amt(P.exp[i])); });
+      keep();
+    }
+    function form(){
+      $('pl-year').value=P.year; $('pl-members').value=P.members; $('pl-fee').value=won(P.fee);
+      var mb=$('pl-months'); mb.textContent='';
+      P.months.forEach(function(t,i){var d=el('div'), l=el('label',null,(i+1)+'월'), a=el('textarea'); a.id='pl-m'+i; l.htmlFor=a.id; a.value=t; a.addEventListener('input',function(){P.months[i]=a.value.replace(/\s+$/,''); doc();}); d.appendChild(l); d.appendChild(a); mb.appendChild(d);});
+      var tb=document.querySelector('#pl-exp tbody'); tb.textContent='';
+      P.exp.forEach(function(x,i){var tr=el('tr');
+        function cell(key,w,isNum,lab){var td=el('td'), inp=el('input'); inp.type='text'; inp.value=isNum?won(x[key]):x[key]; inp.setAttribute('aria-label',(i+1)+'번째 줄 '+lab); if(w) inp.style.width=w; if(isNum) inp.inputMode='numeric';
+          inp.addEventListener('input',function(){x[key]=isNum?num(inp.value):inp.value; doc();}); if(isNum) inp.addEventListener('blur',function(){inp.value=won(x[key]);}); td.appendChild(inp); tr.appendChild(td);}
+        cell('n','130px',false,'구분'); cell('d','',false,'내용'); cell('u','120px',true,'단가'); cell('c','64px',true,'횟수'); cell('cu','70px',false,'단위');
+        var tc=el('td'), cb=el('input'); cb.type='checkbox'; cb.checked=!!x.per; cb.setAttribute('aria-label',(i+1)+'번째 줄 회원 수 곱하기'); cb.addEventListener('change',function(){x.per=cb.checked; doc();}); tc.style.textAlign='center'; tc.appendChild(cb); tr.appendChild(tc);
+        tr.appendChild(el('td','amt',''));
+        var tdl=el('td'), b=el('button','btn del','지우기'); b.type='button'; b.setAttribute('aria-label',(i+1)+'번째 지출 줄 지우기'); b.addEventListener('click',function(){P.exp.splice(i,1); form();}); tdl.appendChild(b); tr.appendChild(tdl);
+        tb.appendChild(tr);});
+      doc();
+    }
+    $('pl-year').addEventListener('input',function(){P.year=num(this.value); doc();});
+    $('pl-members').addEventListener('input',function(){P.members=num(this.value); doc();});
+    $('pl-fee').addEventListener('input',function(){P.fee=num(this.value); doc();}); $('pl-fee').addEventListener('blur',function(){this.value=won(P.fee);});
+    $('pl-add').addEventListener('click',function(){P.exp.push({n:'',d:'',u:0,c:1,cu:'회'}); form();});
+    $('pl-reset').addEventListener('click',function(){ if(!window.confirm('고친 내용을 버리고 2027년 처음 값으로 되돌릴까요?')) return; P=base(); form(); });
+    /* 다음 해: 연도 +1, "제 16회"→"제 17회", "28학년도"→"29학년도" */
+    $('pl-next').addEventListener('click',function(){ if(!window.confirm(P.year+'년 계획서를 '+(P.year+1)+'년 것으로 바꿀까요?\n"제○회"와 "○○학년도" 숫자도 하나씩 올립니다.')) return;
+      P.year+=1; P.months=P.months.map(function(t){return t.replace(/(제\s*)(\d+)(\s*회)/g,function(_,a,n,b){return a+(parseInt(n,10)+1)+b;}).replace(/(\d{2})(학년도)/g,function(_,n,b){return (parseInt(n,10)+1)+b;});}); form(); });
+    $('pl-print').addEventListener('click',function(){var w=window.open('','_blank'); if(!w){say($('pl-msg'),'새 창이 막혔습니다. 주소창 오른쪽의 "팝업 차단"을 풀고 다시 눌러 주세요.','bad'); return;}
+      w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+P.year+'년 활동계획 및 사업계획예산(안)</title><style>@page{size:A4;margin:18mm}body{margin:0}</style></head><body>'+$('plan-doc').innerHTML+'</body></html>'); w.document.close(); w.focus(); setTimeout(function(){w.print();},300);});
+    $('pl-copy').addEventListener('click',function(){var r=document.createRange(); r.selectNodeContents($('plan-doc')); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ok=document.execCommand('copy');}catch(e){} sel.removeAllRanges();
+      say($('pl-msg'),ok?'복사했습니다. 한글 문서를 열고 Ctrl + V 로 붙여 넣으세요.':'복사하지 못했습니다. 계획서를 마우스로 끌어 고른 뒤 Ctrl + C 를 눌러 주세요.',ok?'ok':'bad');});
+    form();
+  })();
+
   /* ---------- 사용 설명서 창 ---------- */
   /* 내용은 화면에 숨겨 둔 설명(#t-guide 의 장, 각 화면의 .how)에서 가져와 한 걸음씩 나눠 보여 준다. */
   var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['photos','사진 여러 장 올리기','m','how:t-photos'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],
-    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['roster','명부·비밀번호','o','how:t-roster']];
+    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['plan','사업계획서 만들기','o','how:t-plan'],['roster','명부·비밀번호','o','how:t-roster']];
   function stepsOf(src){
     var out=[], kind=src.slice(0,3), id=src.slice(4);
     if(kind==='how'){var box=$(id).querySelector('.how'); Array.prototype.forEach.call(box.querySelectorAll('li'),function(li){out.push(li.innerHTML);}); var p=box.querySelector('p'); if(p) out.push('<b>기억해 주세요</b><br>'+p.innerHTML); return out;}
@@ -666,7 +763,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
   /* 걸음마다 가리킬 칸(없으면 가리키지 않는다). */
   var SPOT={photos:['ph-album','ph-date','ph-files','ph-cap','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
-    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]']};
+    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],plan:['pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print']};
   var gList=[], gChap=0, gStep=0, gSteps=[], gBack=null, gTalk=false, gTimer=null, gSpot=null;
   var synth=window.speechSynthesis||null;
   function koVoice(){ if(!synth) return null; var v=synth.getVoices().filter(function(x){return /^ko/i.test(x.lang);}); return v[0]||null; }

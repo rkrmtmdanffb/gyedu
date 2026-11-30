@@ -424,6 +424,23 @@ footer .ph{color:#5A3B00}
 .bg6 .al-grid button{--ink:#fff}
 
 @media (max-width:1340px){nav.main{flex-wrap:nowrap}nav.main a{font-size:15px!important;padding-left:9px!important;padding-right:9px!important;white-space:nowrap}}
+
+/* 소개 화면 */
+.facts{margin:0;width:100%;max-width:300px;display:grid;gap:0;background:#fff;border-radius:18px;box-shadow:0 6px 20px rgba(28,43,32,.08);padding:8px 20px;--ink:#1C2B20;--sub:#4C5B50;color:#1C2B20}
+.facts div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #E4ECDD}
+.facts div:last-child{border-bottom:0}
+.facts dt{flex:none;width:3em;font-weight:800;color:#0B4F26}
+.facts dd{margin:0}.facts small{color:#4C5B50}
+.hist{list-style:none;margin:0;padding:0;border-left:3px solid var(--green);max-width:640px}
+.hist li{position:relative;padding:0 0 22px 26px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.hist li:last-child{padding-bottom:0}
+.hist li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #fff}
+.hist time{font-weight:800;color:var(--deep);min-width:7.5em}
+.hist span{font-size:18px}
+.done{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 24px}
+.done li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:18px}
+.done li::before{content:"✓";position:absolute;left:4px;top:11px;font-weight:800;color:var(--green)}
+.bg6 .hist li::before{box-shadow:0 0 0 4px #07062E}
 </style>
 </head>
 <body>
@@ -431,7 +448,7 @@ footer .ph{color:#5A3B00}
 <header><div class="wrap">
   <a class="logo" href="#home"><img src="img/logo.png" alt="광양교육사랑"></a>
   <nav class="main" aria-label="주 메뉴">
-    <a href="#about">소개</a><a href="#presidents">역대 회장단</a><a href="#news">소식</a><a href="#gallery">사진첩</a><a href="#programs">주요 사업</a><a href="#schedule">행사 일정</a><a href="#library">자료실</a><a href="#forms">행사 서류</a><a href="#members">회원 명부</a><a href="#join">참여·후원</a><a class="cta-top" href="#join">회원가입</a>
+    <a href="#about">소개</a><a href="#programs">주요 사업</a><a href="#gallery">갤러리</a><a href="#library">자료실</a>
   </nav>
 </div></header>
 <div class="xmas-lights" id="xmas-lights" aria-hidden="true"></div>
@@ -536,12 +553,42 @@ footer .ph{color:#5A3B00}
   <div class="pagehead"><div><h1>광양교육사랑 소개</h1><p>광양의 교육을 사랑하는 학부모와 시민의 모임입니다.</p></div></div>
   <section class="block"><div class="wrap cols">
     <div class="main-col">
-      <h2 class="t">인사말</h2>
+      <h2 class="t">설립 목적</h2>
+      <p style="font-size:19px;max-width:36em">광양의 혁신교육을 실행하기 위하여 현장의 노력을 공감하는 모든 학생, 학부모, 시민의 의견을 모으고, 이를 교육 환경에 적용하는 것을 목적으로 합니다.</p>
+      <h2 class="t" style="margin-top:44px">인사말</h2>
       <p id="c-greeting" style="font-size:18px;max-width:38em;white-space:pre-line"></p>
-      <h2 class="t" style="margin-top:44px">자문위원</h2>
-      <p id="c-advisers" style="font-size:18px"></p>
     </div>
-    <div class="side" style="display:flex;justify-content:center;align-items:flex-start"><img src="img/emblem.png" alt="광양교육사랑 엠블럼" style="width:220px;height:auto"></div>
+    <div class="side" style="display:flex;flex-direction:column;align-items:center;gap:20px"><img src="img/emblem.png" alt="광양교육사랑 엠블럼" style="width:200px;height:auto">
+      <dl class="facts"><div><dt>창립</dt><dd>2010년 10월 26일</dd></div><div><dt>회원</dt><dd>50명 <small>(2024년 기준)</small></dd></div><div><dt>등록</dt><dd>광양시 비영리 민간단체</dd></div></dl>
+    </div>
+  </div></section>
+  <section class="block band"><div class="wrap">
+    <h2 class="t">걸어온 길</h2>
+    <ol class="hist">
+      <li><time>2010. 10. 26</time><span>광양교육사랑 창립</span></li>
+      <li><time>2014. 9. 25</time><span>광양시 비영리 민간단체 등록</span></li>
+      <li><time>2015. 2</time><span>광양 기후환경 네트워크 가입</span></li>
+      <li><time>2023. 2</time><span>광양시 봉사단체 등록</span></li>
+      <li><time>2024. 9</time><span>주식회사 법인 사업자 설립</span></li>
+    </ol>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <h2 class="t">해 온 일</h2>
+    <ul class="done">
+      <li>재활용 나눔장터 ‘보물섬’ 운영</li>
+      <li>청소년 재능기부 페스티벌 운영</li>
+      <li>환경 동요 부르기 대회 주관</li>
+      <li>4주 4색 자원봉사 프로그램(화단 꾸미기)</li>
+      <li>광양시 초·중 학부모 간담회 개최</li>
+      <li>학교폭력 예방 캠페인, 등굣길 캠페인</li>
+      <li>건전한 졸업 문화 정착을 위한 캠페인</li>
+      <li>소외계층 청소년 체험활동 지원</li>
+    </ul>
+    <div class="row" style="margin-top:28px"><a class="btn" href="#programs">주요 사업 자세히 보기</a></div>
+    <h2 class="t" style="margin-top:56px">자문위원</h2>
+    <p id="c-advisers" style="font-size:18px"></p>
+    <h2 class="t" style="margin-top:56px">더 보기</h2>
+    <div class="row"><a class="btn tint" href="#presidents">역대 회장단</a><a class="btn tint" href="#news">소식</a><a class="btn tint" href="#schedule">행사 일정</a><a class="btn tint" href="#members">회원 명부</a><a class="btn tint" href="#join">참여·후원</a><a class="btn tint" href="#forms">행사 서류</a></div>
   </div></section>
 </div>
 
@@ -596,7 +643,7 @@ footer .ph{color:#5A3B00}
 
 <!-- 사진첩: 행사(챕터)별로 사진을 모아 본다 -->
 <div class="view" id="v-gallery">
-  <div class="pagehead"><div><h1>사진첩</h1><p>행사별로 모아 둔 광양교육사랑의 사진입니다.</p></div></div>
+  <div class="pagehead"><div><h1>갤러리</h1><p>행사별로 모아 둔 광양교육사랑의 사진입니다.</p></div></div>
   <section class="block"><div class="wrap">
     <div class="chips" id="al-chips" style="margin-bottom:24px"></div>
     <div class="al-grid" id="al-grid"></div>
@@ -772,10 +819,10 @@ footer .ph{color:#5A3B00}
 
 <nav class="tabbar" aria-label="하단 메뉴">
   <a href="#home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9z"/></svg>홈</a>
-  <a href="#news"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>소식</a>
-  <a href="#schedule"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>일정</a>
+  <a href="#about"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>소개</a>
+  <a href="#programs"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>주요 사업</a>
+  <a href="#gallery"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>갤러리</a>
   <a href="#library"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/></svg>자료실</a>
-  <a href="#presidents"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>회장단</a>
 </nav>
 
 <script src="jszip.min.js"></script>
@@ -793,7 +840,7 @@ footer .ph{color:#5A3B00}
     if(VIEWS.indexOf(h)<0) h='home';
     if(h==='post'&&window.GyeduPost) window.GyeduPost(postId);
     VIEWS.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h);});
-    var top=(h==='news-ceremony'||h==='post')?'news':h==='manage'?'members':h;
+    var top={'presidents':'about','join':'about','members':'about','manage':'about','news':'about','news-ceremony':'about','post':'about','schedule':'programs','forms':'library'}[h]||h;
     document.querySelectorAll('nav.main a, .tabbar a').forEach(function(a){
       if(a.getAttribute('href')==='#'+top) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
