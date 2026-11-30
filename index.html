@@ -1626,7 +1626,7 @@ footer .ph{color:#5A3B00}
     cv.addEventListener('pointermove',function(ev){ if(!down) return; var p=pos(ev); cx.strokeStyle='#111'; cx.lineWidth=4; cx.lineCap='round'; cx.lineJoin='round'; cx.beginPath(); cx.moveTo(last.x,last.y); cx.lineTo(p.x,p.y); cx.stroke(); last=p; drawn=true; ev.preventDefault();});
     ['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(){down=false;});}); byId('pa-sign-x').addEventListener('click',clearSign);
     window.GyeduApply=function(p){ var same=P&&P.id===p.id; P=p; Array.prototype.forEach.call(f.querySelectorAll('[data-k]'),function(n){var k=n.getAttribute('data-k'); n.hidden=!(k===p.kind||(k==='video'&&p.video));});
-      byId('pa-gen').textContent=gen(); mem(); var u=(C.info&&C.info.videoUrl)||''; byId('pa-vbtn').hidden=!u; if(u) byId('pa-vbtn').href=u; byId('pa-vnone').textContent=u?'':'영상은 카카오톡으로 사무국에 보내 주세요.';
+      byId('pa-gen').textContent=gen(); mem(); var u=(C.info&&C.info.videoUrl)||''; if(!/^https:\/\/[^\s"'<>]+$/.test(u)) u=''; byId('pa-vbtn').hidden=!u; if(u) byId('pa-vbtn').href=u; byId('pa-vnone').textContent=u?'':'영상은 카카오톡으로 사무국에 보내 주세요.';
       if(!same){byId('pa-done').hidden=true; byId('pa-paper').hidden=true; tell('');} };
     function collect(){
       var need=[['pa-name','신청자 이름'],['pa-phone','휴대전화']]; if(P.kind==='team') need.push(['pa-team','팀 이름'],['pa-school','학교']);
