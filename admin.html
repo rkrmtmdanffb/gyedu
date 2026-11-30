@@ -39,6 +39,21 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .tabs .sep{flex-basis:100%;height:0}
 .tabs small{align-self:center;color:var(--sub);font-weight:700;margin-right:4px}
 .pane{display:none}.pane.on{display:block}
+.board{margin-top:22px}
+.board h3{display:flex;align-items:baseline;gap:10px;margin:26px 0 10px;font-size:19px;color:var(--ink)}
+.board h3 small{font-size:13px;font-weight:700;color:var(--sub);background:#E7F0E1;border-radius:999px;padding:3px 10px}
+.board .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.board button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:112px;padding:16px 16px 14px;border-radius:16px;border:1px solid #C9D9C1;background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 2px 8px rgba(28,43,32,.06)}
+.board button:hover,.board button:focus-visible{border-color:var(--green);box-shadow:0 6px 18px rgba(14,122,53,.18)}
+.board button i{font-style:normal;font-size:26px;line-height:1}
+.board button b{font-size:17px}
+.board button span{font-size:14px;color:var(--sub);line-height:1.4}
+.backbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 14px}
+.backbar button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #B9CDB0;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.backbar button:hover{border-color:var(--green)}
+.backbar span{color:var(--sub);font-weight:700}
+.backbar[hidden]{display:none}
+@media(max-width:560px){.board .grid{grid-template-columns:1fr 1fr;gap:10px}.board button{min-height:104px;padding:14px 12px}.board button b{font-size:16px}.board button span{font-size:13px}}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 16px}
 .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .item .t{flex:1;min-width:0}
@@ -157,7 +172,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   <!-- 일하는 화면 -->
   <div id="p-work" hidden>
     <div class="hello"><b>함께 가꾸는 광양교육사랑 홈페이지입니다</b><span>회원님이 올린 사진 한 장, 글 한 줄이 아이들의 오늘을 기록합니다. 어렵지 않습니다. 처음이시면 사용 설명서를 먼저 눌러 보세요. 한 장씩 넘기며 따라 할 수 있습니다.</span><button class="btn" type="button" data-guide="start" style="margin-top:12px">📖 사용 설명서 보기</button></div>
-    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="board" id="tabs"></div>
+    <div class="backbar" id="backbar" hidden><button type="button" id="go-home">← 처음 화면으로</button><span id="back-where"></span></div>
 
 
     <div class="man" id="t-guide" hidden>
@@ -634,16 +650,22 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
   /* ---------- 화면 ---------- */
   var TABS=[['post','소식·사진 올리기','m'],['photos','사진 여러 장','m'],['file','자료 올리기','m'],['event','일정 넣기','m'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','페스티벌 서류','o'],['plan','사업계획서','o'],['roster','명부·비밀번호','o']];
-  function showTab(id){ if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); var b=$('tab-'+t[0]); if(b) b.setAttribute('aria-selected',t[0]===id?'true':'false');});}
+  function showTab(id){ if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); if(t[0]===id) $('back-where').textContent=t[1];});
+    $('tabs').hidden=true; document.querySelector('#p-work .hello').hidden=true; $('backbar').hidden=false; window.scrollTo(0,0);}
+  function showHome(){ TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
+  var GROUPS=[['올리기','정회원·임원 모두',['post','photos','file','event']],['홈페이지 꾸미기','임원',['banner','info','pres','list']],['서류 자동으로 만들기','임원',['minutes','award','fest','plan']],['관리','임원',['roster']]];
+  var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
     $('who').textContent=role==='o'?'임원으로 들어옴':'정회원으로 들어옴'; $('logout').hidden=false;
-    var box=$('tabs'); box.textContent=''; var sep=false;
-    TABS.forEach(function(t){ if(t[2]==='o'&&role!=='o') return;
-      if(t[2]==='o'&&!sep){sep=true; box.appendChild(el('span','sep')); box.appendChild(el('small',null,'임원용'));}
-      var b=el('button',null,t[1]); b.type='button'; b.id='tab-'+t[0]; b.setAttribute('role','tab'); b.addEventListener('click',function(){showTab(t[0]);}); box.appendChild(b);});
+    var box=$('tabs'); box.textContent='';
+    GROUPS.forEach(function(g){ var ids=g[2].filter(function(id){return TABS.some(function(t){return t[0]===id&&(t[2]!=='o'||role==='o');});}); if(!ids.length) return;
+      var h=el('h3',null,g[0]); h.appendChild(el('small',null,g[1])); box.appendChild(h); var grid=el('div','grid'); box.appendChild(grid);
+      ids.forEach(function(id){ var t=TABS.filter(function(x){return x[0]===id;})[0], b=el('button'); b.type='button'; b.id='tab-'+id;
+        var ic=el('i',null,TILE[id][0]); ic.setAttribute('aria-hidden','true'); b.appendChild(ic); b.appendChild(el('b',null,t[1])); b.appendChild(el('span',null,TILE[id][1]));
+        b.addEventListener('click',function(){showTab(id);}); grid.appendChild(b); }); });
     $('po-date').value=today(); $('ev-date').value=today(); $('ph-date').value=today(); if(!$('mi-date').value){$('mi-date').value=today(); $('mi-date').dispatchEvent(new Event('change'));}
-    drawAll(); showTab('post');
+    drawAll(); showHome();
   }
   function busy(form,on){Array.prototype.forEach.call(form.querySelectorAll('button'),function(b){b.disabled=on;});}
   function run(form,work,okText){
@@ -806,6 +828,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       c.current.officers=officers; c.past=past; if(u) c.current.photo=u.path; return (u&&mine(old))?[{path:old,del:true}]:[];},'회장단 바꿈',u?[u]:[]);}).then(function(){$('pr-photo').value='';});
   },'저장했습니다. 1~2분 뒤 홈페이지에 나옵니다.');});
   /* 비밀번호만 바꾸기: 자물쇠 속 열쇠를 예전 비밀번호로 꺼내 새 비밀번호로 다시 잠근다. 명부와 자료 파일은 건드리지 않는다. */
+  $('go-home').addEventListener('click',showHome);
   $('f-cp').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
     var old=$('cp-old').value, mpw=$('cp-m').value, opw=$('cp-o').value;
     if(mpw.length<8||opw.length<8) throw userErr('비밀번호는 각각 8자 이상으로 정해 주세요.');
