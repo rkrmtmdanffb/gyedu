@@ -1285,7 +1285,8 @@
    "img": "uploads/202611/mx38wwko-5uwc4.jpg",
    "album": "festival",
    "cap": "26.청소년페스티벌",
-   "date": "2026-10-17"
+   "date": "2026-10-17",
+   "home": true
   },
   {
    "id": "pmx38wwi2-2",
@@ -1390,14 +1391,16 @@
    "img": "uploads/202611/mx38wxsy-9jlp4.jpg",
    "album": "festival",
    "cap": "26.청소년페스티벌",
-   "date": "2026-10-17"
+   "date": "2026-10-17",
+   "home": true
   },
   {
    "id": "pmx38wwi2-20",
    "img": "uploads/202611/mx38wxuu-855hv.jpg",
    "album": "festival",
    "cap": "26.청소년페스티벌",
-   "date": "2026-10-17"
+   "date": "2026-10-17",
+   "home": true
   },
   {
    "id": "pmx38wwi2-21",
