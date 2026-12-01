@@ -190,6 +190,10 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 .pk input{position:absolute;left:8px;top:8px;width:24px;height:24px;margin:0;accent-color:#0E7A35}.pk span{position:absolute;right:6px;top:8px;display:none;background:#0E7A35;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
 .pk small{display:block;padding:4px 6px;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff}
 .pk.on{border-color:#0E7A35;box-shadow:0 4px 12px rgba(14,122,53,.3)}.pk.on span{display:block}.pk:not(.on) img{opacity:.78}
+.pk2{position:relative;border-radius:12px;overflow:hidden;border:2px solid #D5E2CE;background:#fff;display:flex;flex-direction:column}.pk2 img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}.pk2.on{border-color:#0E7A35}
+.pk2 small{display:block;padding:5px 7px 0;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk2tag{position:absolute;left:6px;top:6px;background:#0E7A35;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
+.pk2bt{padding:6px}.pkb{width:100%;min-height:40px;border-radius:10px;border:1px solid #9DBF8F;background:#EEF6E6;color:#0B4F26;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}.pkb.del{border-color:#E3B5B5;background:#FDECEC;color:#A32020}.pkb.add{background:#0E7A35;border-color:#0E7A35;color:#fff}
+.btn.pulse{box-shadow:0 0 0 4px rgba(255,196,84,.7)}
 .pkcount{margin:14px 0;padding:12px 16px;border-radius:12px;background:#FFF6DC;border:1px solid #E6C766;font-weight:800}.pkcount.ok{background:#E8F5E1;border-color:#9DBF8F;color:#0B4F26}.pkcount.bad{background:#FDECEC;border-color:#E3B5B5;color:#A32020}
 .pl-paper{background:#fff;border:1px solid #C9D6C0;border-radius:8px;padding:28px 24px;overflow-x:auto;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .aw-stage{background:#DCE3D8;border-radius:12px;padding:18px;overflow:auto}
@@ -359,7 +363,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
         <li><b>회원 수</b>가 맞는지 "가입 신청"에서 확인하고, 다르면 고칩니다.</li>
         <li><b>네이버·구글 검색 등록 아이디</b>를 넘겨줍니다. 홈페이지가 네이버(서치어드바이저)와 구글(서치 콘솔)에 등록되어 있습니다. 등록한 사람의 네이버·구글 아이디에 묶여 있으므로, 그 아이디를 넘겨받거나 새 임원 아이디를 "사용자 추가"로 넣어 달라고 합니다. 홈페이지 폴더의 <b>naver…html</b>, <b>google…html</b> 두 파일은 지우면 안 됩니다. 지우면 등록이 풀립니다.</li>
         <li><b>배너</b>에서 팝업 알림이 지난 행사 것이 아닌지, 회원 업체 배너와 맨 아래 기관 안내가 지금도 맞는지 봅니다. <b>회원 사업장 홍보</b>도 그만둔 회원의 가게가 남아 있지 않은지 봅니다.</li>
-        <li><b>첫 화면 사진</b>에서 첫 화면에 나오는 사진을 한 번 봅니다. 행사를 치를 때마다 새 사진을 넣고 오래된 사진을 빼 줍니다. 아무도 고르지 않으면 가장 새 사진만 나옵니다.</li>
+        <li><b>첫 화면 사진</b>에서 첫 화면에 나오는 사진을 한 번 봅니다. 보기 좋지 않은 사진은 <b>빼기</b>를 누르고, 꼭 보이고 싶은 사진은 <b>첫 화면에 넣기</b>를 누릅니다. 아무것도 하지 않으면 가장 새 사진이 저절로 나옵니다.</li>
         <li>처음 화면의 <b>📖 사용 설명서 보기</b>를 처음부터 끝까지 한 번 넘겨 봅니다. 화면마다 있는 <b>🌱 하는 방법 보기</b>는 그 화면에서 할 일을 한 걸음씩 알려 줍니다.</li>
       </ol>
       <table>
@@ -367,7 +371,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
         <tr><td>홈페이지 주소(광양교육사랑.kr) 사용료</td><td>해마다 한 번 냅니다. 주소를 산 곳에서 날짜를 확인합니다. 안 내면 홈페이지가 안 열립니다.</td></tr>
         <tr><td>GitHub 열쇠(관리 페이지가 쓰는 열쇠)</td><td>2027년 11월 27일에 끝납니다. 그 전에 홈페이지를 만든 사람에게 새 열쇠를 부탁하고 "처음 설정"을 다시 합니다. 끝나면 올리기가 모두 안 됩니다.</td></tr>
         <tr><td>팝업 알림</td><td>행사 전에 "배너 → 팝업 알림"에서 넣습니다. 마지막 날이 지나면 저절로 안 뜹니다.</td></tr>
-        <tr><td>첫 화면 사진</td><td>행사가 끝나고 사진을 올릴 때 "첫 화면에 보일 사진"을 표시합니다. 10장에서 20장 사이로 맞춥니다.</td></tr>
+        <tr><td>첫 화면 사진</td><td>행사가 끝나고 사진을 올린 뒤 "첫 화면 사진"에 들어가 봅니다. 한 행사 사진만 줄줄이 나오면 몇 장을 빼 줍니다.</td></tr>
         <tr><td>네이버·구글 검색</td><td>한 해에 한 번, 네이버와 구글에서 "광양교육사랑"을 검색해 홈페이지가 나오는지 봅니다.</td></tr>
         <tr><td>겨울 꾸밈, 바탕 그림</td><td>철이 바뀌면 "디자인"에서 고칩니다.</td></tr>
         <tr><td>끝난 가입 신청서, 참가 신청서, 예선 영상</td><td>일이 끝나면 지웁니다. 개인 정보가 들어 있습니다.</td></tr>
@@ -410,7 +414,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
     <div class="pane card" id="t-photos">
       <h2>사진 여러 장 올리기</h2><p class="d">행사 사진을 한꺼번에 올립니다. 고른 행사의 사진첩에 들어가고, 홈 화면 갤러리에도 나옵니다.</p>
-      <details class="how" open><summary>올리는 방법</summary><ol><li><b>어느 행사</b>의 사진인지 고릅니다. 목록에 없으면 "＋ 새 행사 만들기"를 골라 이름을 씁니다.</li><li><b>찍은 날</b>을 고릅니다.</li><li><b>사진</b>을 고릅니다. Ctrl 키를 누른 채로 누르면 여러 장을 한꺼번에 고를 수 있습니다. 한 번에 30장까지입니다.</li><li><b>사진 설명</b>은 안 써도 됩니다. 쓰면 사진 아래에 나옵니다.</li><li>사진을 고르면 아래에 작은 그림이 나옵니다. <b>첫 화면에 보일 사진</b>에 표시합니다. 표시한 사진만 홈페이지 첫 화면 "사진으로 보는 교육사랑 이야기"에 나옵니다. 표시하지 않은 사진은 갤러리에만 들어갑니다.</li><li>초록색 <b>올리기</b>를 누르고 "올렸습니다"가 나올 때까지 기다립니다. 사진이 많으면 1~2분 걸립니다.</li></ol><p>아이 얼굴이 크게 나온 사진은 보호자께 먼저 여쭤봐 주세요. 잘 나온 사진만 골라 올리면 사진첩이 더 보기 좋습니다.</p></details>
+      <details class="how" open><summary>올리는 방법</summary><ol><li><b>어느 행사</b>의 사진인지 고릅니다. 목록에 없으면 "＋ 새 행사 만들기"를 골라 이름을 씁니다.</li><li><b>찍은 날</b>을 고릅니다.</li><li><b>사진</b>을 고릅니다. Ctrl 키를 누른 채로 누르면 여러 장을 한꺼번에 고를 수 있습니다. 한 번에 30장까지입니다.</li><li><b>사진 설명</b>은 안 써도 됩니다. 쓰면 사진 아래에 나옵니다.</li><li>사진을 고르면 아래에 작은 그림이 나옵니다. <b>첫 화면에 보일 사진</b>에 표시합니다. 표시한 사진은 홈페이지 첫 화면 "사진으로 보는 교육사랑 이야기"에 먼저 나옵니다. 표시하지 않아도 새 사진은 저절로 나올 수 있습니다. 나중에 "첫 화면 사진"에서 넣고 뺄 수 있습니다.</li><li>초록색 <b>올리기</b>를 누르고 "올렸습니다"가 나올 때까지 기다립니다. 사진이 많으면 1~2분 걸립니다.</li></ol><p>아이 얼굴이 크게 나온 사진은 보호자께 먼저 여쭤봐 주세요. 잘 나온 사진만 골라 올리면 사진첩이 더 보기 좋습니다.</p></details>
       <form id="f-photos">
         <div class="row2">
           <div><label for="ph-album">어느 행사</label><select id="ph-album" data-albums></select></div>
@@ -813,11 +817,15 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     </div>
 
     <div class="pane card" id="t-pick">
-      <h2>첫 화면 사진 고르기</h2><p class="d">홈페이지 첫 화면 "사진으로 보는 교육사랑 이야기"에 보일 사진을 넣고 뺍니다. 10장에서 20장 사이로 골라 주세요.</p>
-      <details class="how" open><summary>고르는 방법</summary><ol><li>맨 위 <b>지금 몇 장 골랐는지</b>를 봅니다. 10장에서 20장 사이가 알맞습니다.</li><li><b>어느 행사</b>를 고르면 그 행사 사진만 보입니다. "전체"를 고르면 모두 보입니다. "고른 사진만"을 고르면 지금 첫 화면에 나오는 사진만 보입니다.</li><li><b>첫 화면에 보일 사진</b>을 누릅니다. 초록 테두리와 "첫 화면" 표시가 생깁니다. <b>표시한 사진만 첫 화면에 나옵니다.</b> 뺄 사진을 고르는 것이 아니라 보일 사진을 고르는 것입니다.</li><li><b>빼고 싶은 사진</b>은 한 번 더 누릅니다. 표시가 사라집니다.</li><li>20장을 다 고르면 더 고를 수 없습니다. 다른 사진을 먼저 빼고 고릅니다.</li><li>처음부터 다시 고르고 싶으면 <b>표시 모두 풀기</b>를 누릅니다. 표시만 풀리고 사진은 지워지지 않습니다.</li><li>다 골랐으면 초록색 <b>저장하기</b>를 누릅니다.</li><li>1~2분 뒤 홈페이지 첫 화면에서 확인합니다. 새로 고침(Ctrl+F5)을 눌러야 보입니다.</li></ol><p>하나도 고르지 않으면 가장 새로 올린 사진이 저절로 나옵니다. 10장보다 적게 고르면 모자란 만큼 새 사진으로 채워집니다. 사진을 올릴 때도 "첫 화면에 보일 사진"을 바로 표시할 수 있습니다. 행사 사진이 한쪽으로 몰리지 않게 여러 행사에서 골고루 골라 주세요. 얼굴이 크게 나온 사진은 본인이 괜찮은지 한 번 생각해 주세요.</p></details>
+      <h2>첫 화면 사진</h2><p class="d">홈페이지 첫 화면 "사진으로 보는 교육사랑 이야기"에 지금 나오는 사진을 보여 줍니다. 빼고 싶은 사진은 빼고, 넣고 싶은 사진은 넣습니다.</p>
+      <details class="how" open><summary>넣고 빼는 방법</summary><ol><li>맨 위 <b>지금 첫 화면에 나오는 사진</b>을 봅니다. 홈페이지 첫 화면에 지금 나오는 사진 그대로입니다.</li><li>빼고 싶은 사진 아래의 빨간 <b>빼기</b>를 누릅니다. 그 사진이 빠지고, 그다음 새 사진이 저절로 들어옵니다.</li><li>뺀 사진은 아래 <b>뺀 사진</b> 칸에 모입니다. 잘못 뺐으면 <b>다시 넣기</b>를 누릅니다.</li><li>꼭 보이고 싶은 사진이 있으면 맨 아래 <b>지금 안 나오는 다른 사진</b>에서 찾아 <b>첫 화면에 넣기</b>를 누릅니다. <b>어느 행사</b>를 고르면 그 행사 사진만 보입니다.</li><li>직접 넣은 사진에는 "직접 넣음" 표시가 붙습니다. 20장까지 넣을 수 있습니다.</li><li>다 했으면 초록색 <b>저장하기</b>를 꼭 누릅니다. 누르지 않으면 홈페이지에 반영되지 않습니다.</li><li>1~2분 뒤 홈페이지 첫 화면에서 확인합니다. 새로 고침(Ctrl+F5)을 눌러야 보입니다.</li></ol><p>첫 화면에는 직접 넣은 사진이 먼저 나오고, 모자라면 새로 올린 사진으로 16장까지 저절로 채웁니다. 빼기를 해도 사진이 지워지지는 않습니다. 갤러리에는 그대로 있습니다. 사진을 아예 지우려면 "보기·지우기"에서 지웁니다. 사진을 올릴 때 "첫 화면에 보일 사진"을 표시해도 직접 넣은 사진이 됩니다. 얼굴이 크게 나온 사진은 본인이 괜찮은지 한 번 생각해 주세요.</p></details>
       <p class="pkcount" id="pk-count"></p>
-      <div class="row2" style="grid-template-columns:minmax(200px,320px) 1fr;align-items:end"><div><label for="pk-album">어느 행사</label><select id="pk-album"></select></div><p style="margin:0 0 2px"><button class="btn sub" type="button" id="pk-clear" style="margin-top:0">표시 모두 풀기 (처음부터 다시 고르기)</button></p></div>
-      <p class="hint warn" style="margin-top:14px"><b>✔ 표시한 사진이 첫 화면에 나옵니다.</b> 표시하지 않은 사진은 첫 화면에 안 나옵니다. 빼고 싶은 사진은 표시를 풀면 됩니다. 다 고른 뒤 맨 아래 <b>저장하기</b>를 꼭 눌러 주세요.</p>
+      <p style="margin:0 0 6px"><button class="btn" type="button" id="pk-save2" style="margin-top:0" hidden>저장하기 (고친 것이 있습니다)</button></p>
+      <h3 style="margin-top:14px">지금 첫 화면에 나오는 사진</h3>
+      <div class="pkgrid" id="pk-now"></div>
+      <div id="pk-outbox" hidden><h3 style="margin-top:26px">뺀 사진 <small id="pk-outn" style="font-size:14px;color:var(--sub);margin-left:6px"></small></h3><p class="hint" style="margin-top:0">첫 화면에 나오지 않게 뺀 사진입니다. 갤러리에는 그대로 있습니다.</p><div class="pkgrid" id="pk-out"></div></div>
+      <h3 style="margin-top:26px">지금 안 나오는 다른 사진 <small id="pk-restn" style="font-size:14px;color:var(--sub);margin-left:6px"></small></h3>
+      <div class="row2" style="grid-template-columns:minmax(200px,320px) 1fr;align-items:end"><div><label for="pk-album">어느 행사</label><select id="pk-album"></select></div><p class="hint" style="margin:0 0 2px">꼭 보이고 싶은 사진만 "첫 화면에 넣기"를 누르면 됩니다.</p></div>
       <div class="pkgrid" id="pk-grid" style="margin-top:14px"></div>
       <p style="margin:18px 0 0"><button class="btn" type="button" id="pk-save" style="margin-top:0">저장하기</button></p>
       <p class="msg" id="pk-msg" role="status"></p>
@@ -955,7 +963,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     'ev-bomul':{tab:'fest',t:'보물섬 나눔장터',i:'♻️',d:'계획서, 결과보고서',pre:function(){window.GyeduFest('bomul');}},
     'xl-fill':{tab:'plan',t:'엑셀 양식 그대로 채우기',i:'📑',d:'기관 엑셀 양식을 올려 그 모양대로 채웁니다',link:'./?v=1#forms'},
     'ev-etc':{tab:'fest',t:'그 밖의 행사',i:'🗂️',d:'워크숍, 캠페인, 간담회 등',pre:function(){window.GyeduFest('etc');}}};
-  var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],biz:['🏪','회원 사업장의 배너와 홍보 문구를 올립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산(안)'],design:['🎨','바탕 그림, 첫 화면 그림, 겨울 꾸밈'],pick:['⭐','첫 화면에 보일 사진을 넣고 뺍니다'],prog:['🌱','사업 소개 글과 참가 신청 받기'],join:['🙋','신청서를 보고 승인·통보합니다'],entry:['🎬','행사 참가 신청과 예선 합격·불합격'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
+  var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],biz:['🏪','회원 사업장의 배너와 홍보 문구를 올립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산(안)'],design:['🎨','바탕 그림, 첫 화면 그림, 겨울 꾸밈'],pick:['⭐','첫 화면에 나오는 사진을 보고 넣고 뺍니다'],prog:['🌱','사업 소개 글과 참가 신청 받기'],join:['🙋','신청서를 보고 승인·통보합니다'],entry:['🎬','행사 참가 신청과 예선 합격·불합격'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
     $('who').textContent='임원으로 들어옴'; $('logout').hidden=false; $('helpfab').hidden=false;
@@ -1126,7 +1134,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   var phHome={}, phUrls=[];
   function homeCount(){return (C&&C.photos||[]).filter(function(p){return p&&p.home;}).length;}
   function phPicks(){ var files=Array.prototype.slice.call($('ph-files').files,0,30), box=$('ph-picks'); phUrls.forEach(function(u){URL.revokeObjectURL(u);}); phUrls=[]; phHome={}; box.textContent=''; $('ph-homebox').hidden=!files.length; if(!files.length) return;
-    function hint(){var k=Object.keys(phHome).filter(function(i){return phHome[i];}).length, now=homeCount(); $('ph-homehint').textContent='첫 화면 "사진으로 보는 교육사랑 이야기"에 보일 사진에 표시하세요. 지금 첫 화면에 '+now+'장이 골라져 있고, 여기서 '+k+'장을 표시했습니다. 첫 화면에는 새것부터 20장까지 나옵니다. 나중에 "첫 화면 사진"에서 바꿀 수 있습니다.';}
+    function hint(){var k=Object.keys(phHome).filter(function(i){return phHome[i];}).length, now=homeCount(); $('ph-homehint').textContent='첫 화면 "사진으로 보는 교육사랑 이야기"에 보일 사진에 표시하세요. 여기서 '+k+'장을 표시했습니다. (이미 직접 넣은 사진 '+now+'장) 표시하지 않아도 새 사진은 첫 화면에 저절로 나올 수 있습니다. 나중에 "첫 화면 사진"에서 넣고 뺄 수 있습니다.';}
     files.forEach(function(f,i){ var u=URL.createObjectURL(f); phUrls.push(u); var lb=el('label','pk'), im=el('img'), cb=el('input'); im.src=u; im.alt=f.name; cb.type='checkbox'; cb.setAttribute('data-i',i); cb.addEventListener('change',function(){phHome[i]=cb.checked; lb.classList.toggle('on',cb.checked); hint();}); lb.appendChild(im); lb.appendChild(cb); lb.appendChild(el('span',null,'첫 화면')); box.appendChild(lb); });
     hint(); }
   function phAll(on){Array.prototype.forEach.call($('ph-picks').querySelectorAll('input'),function(cb){ if(cb.checked!==on){cb.checked=on; cb.dispatchEvent(new Event('change'));} });}
@@ -1901,24 +1909,37 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
   /* ---------- 사용 설명서 창 ---------- */
   /* 내용은 화면에 숨겨 둔 설명(#t-guide 의 장, 각 화면의 .how)에서 가져와 한 걸음씩 나눠 보여 준다. */
-  /* ----- 첫 화면 사진 고르기 ----- */
-  (function(){ var set={}, dirty=false, MAX=20, MIN=10;
-    function key(p){return p.img;}
-    function n(){return Object.keys(set).filter(function(k){return set[k];}).length;}
-    function count(){ var k=n(), m=$('pk-count'); m.textContent='지금 '+k+'장 골랐습니다. '+(k===0?'하나도 고르지 않으면 가장 새로 올린 사진이 저절로 나옵니다.':k<MIN?'10장이 안 되면 모자란 만큼 새 사진으로 채워집니다. '+(MIN-k)+'장 더 고르면 좋습니다.':k>=MAX?'20장을 다 골랐습니다. 더 넣으려면 다른 사진을 먼저 빼 주세요.':'알맞습니다. (10~20장)'); m.className='pkcount'+(k>=MIN&&k<=MAX?' ok':k>MAX?' bad':''); }
-    function draw(reset){ if(!C||!$('pk-grid')) return; if(reset&&!dirty){set={}; (C.photos||[]).forEach(function(p){ if(p&&p.home) set[key(p)]=true; });}
-      var sel=$('pk-album'), cur=sel.value||'all'; sel.textContent=''; sel.appendChild(new Option('전체','all')); sel.appendChild(new Option('고른 사진만','picked')); (C.albums||[]).forEach(function(a){ if((C.photos||[]).some(function(p){return p.album===a.id;})) sel.appendChild(new Option(a.name,a.id)); }); sel.value=cur; if(!sel.value) sel.value='all'; cur=sel.value;
-      var box=$('pk-grid'); box.textContent=''; var list=(C.photos||[]).filter(function(p){return p&&p.img&&(cur==='all'||(cur==='picked'?set[key(p)]:p.album===cur));}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});
-      if(!list.length) box.appendChild(el('p','hint',cur==='picked'?'아직 고른 사진이 없습니다. "전체"로 바꿔서 골라 주세요.':'올린 사진이 없습니다. "사진 여러 장"에서 먼저 올려 주세요.'));
-      var an={}; (C.albums||[]).forEach(function(a){an[a.id]=a.name;});
-      list.forEach(function(p){ var lb=el('label','pk'+(set[key(p)]?' on':'')), im=el('img'), cb=el('input'); im.src=p.img; im.alt=(p.cap||an[p.album]||'')+' 사진'; im.loading='lazy'; cb.type='checkbox'; cb.checked=!!set[key(p)];
-        cb.addEventListener('change',function(){ if(cb.checked&&n()>=MAX){cb.checked=false; say($('pk-msg'),'20장까지입니다. 다른 사진을 먼저 빼고 골라 주세요.','bad'); return;} set[key(p)]=cb.checked; lb.classList.toggle('on',cb.checked); dirty=true; count(); say($('pk-msg'),'고친 것이 있습니다. "저장하기"를 눌러야 홈페이지에 반영됩니다.'); });
-        lb.appendChild(im); lb.appendChild(cb); lb.appendChild(el('span',null,'첫 화면')); lb.appendChild(el('small',null,(an[p.album]||'')+(p.date?' · '+p.date.slice(2).replace(/-/g,'.'):''))); box.appendChild(lb); });
-      count(); }
+  /* ----- 첫 화면 사진: 지금 나오는 사진을 보여 주고, 빼기·다시 넣기·넣기를 한다 ----- */
+  (function(){ var st={}, dirty=false, MAX=20, FILL=16;
+    function all(){ var an={}; (C.albums||[]).forEach(function(a){an[a.id]=a.name;}); var out=[];
+      (C.photos||[]).forEach(function(p,i){ if(p&&p.img) out.push({img:p.img,d:p.date||'',lab:(an[p.album]||'')+(p.date?' · '+p.date.slice(2).replace(/-/g,'.'):''),album:p.album,kind:'p',k:1,i:i}); });
+      (C.news||[]).forEach(function(x,i){ if(x&&x.img) out.push({img:x.img,d:x.date||'',lab:'소식 글 · '+(x.title||'').slice(0,12),album:'__news',kind:'n',k:0,i:i}); });
+      return out.sort(gcmp); }
+    function gcmp(a,b){return a.d<b.d?1:a.d>b.d?-1:(a.k-b.k)||(a.i-b.i);}   /* 홈페이지와 같은 순서 */
+    function nHome(){return Object.keys(st).filter(function(k){return st[k]==='home';}).length;}
+    /* 홈페이지와 같은 규칙으로 "지금 나오는 사진"을 뽑는다 */
+    function shown(list){ var pick=list.filter(function(x){return st[x.img]==='home'&&x.kind==='p';}).slice(0,MAX), used={}; pick.forEach(function(x){used[x.img]=1;});
+      var news=list.filter(function(x){return x.kind==='n'&&st[x.img]!=='no';}).slice(0,24), ph=list.filter(function(x){return x.kind==='p'&&!st[x.img];}).slice(0,24), pool=news.concat(ph).sort(gcmp);
+      pool.forEach(function(x){ if(pick.length<FILL&&!used[x.img]){used[x.img]=1; pick.push(x);} }); return pick.sort(gcmp); }
+    function card(x,btns){ var c=el('div','pk2'+(st[x.img]==='home'?' on':'')), im=el('img'); im.src=x.img; im.alt=x.lab+' 사진'; im.loading='lazy'; c.appendChild(im); if(st[x.img]==='home') c.appendChild(el('span','pk2tag','직접 넣음')); c.appendChild(el('small',null,x.lab)); var row=el('div','pk2bt');
+      btns.forEach(function(b){var bt=el('button',b[1],b[0]); bt.type='button'; bt.addEventListener('click',b[2]); row.appendChild(bt);}); c.appendChild(row); return c; }
+    function touch(t){ dirty=true; draw(false); var m=$('pk-msg'); say(m,t+' 맨 아래 "저장하기"를 눌러야 홈페이지에 반영됩니다.'); $('pk-save').classList.add('pulse'); $('pk-save2').hidden=false; }
+    function draw(reset){ if(!C||!$('pk-now')) return; if(reset&&!dirty){ st={}; (C.photos||[]).forEach(function(p){ if(p&&p.img){ if(p.nohome) st[p.img]='no'; else if(p.home) st[p.img]='home'; } }); (C.news||[]).forEach(function(x){ if(x&&x.img&&x.nohome) st[x.img]='no'; }); }
+      var list=all(), now=shown(list), inNow={}; now.forEach(function(x){inNow[x.img]=1;});
+      $('pk-count').textContent='지금 첫 화면에 '+now.length+'장이 나옵니다.'+(nHome()?' (직접 넣은 사진 '+nHome()+'장)':'')+' 빼면 그다음 새 사진이 저절로 들어옵니다.'; $('pk-count').className='pkcount ok';
+      var A=$('pk-now'); A.textContent=''; if(!now.length) A.appendChild(el('p','hint','첫 화면에 나올 사진이 없습니다. "사진 여러 장"에서 먼저 올려 주세요.'));
+      now.forEach(function(x){ A.appendChild(card(x,[['빼기','pkb del',function(){st[x.img]='no'; touch('첫 화면에서 뺐습니다.');}]])); });
+      var out=list.filter(function(x){return st[x.img]==='no';}), B=$('pk-out'); B.textContent=''; $('pk-outbox').hidden=!out.length; $('pk-outn').textContent=out.length+'장';
+      out.forEach(function(x){ B.appendChild(card(x,[['다시 넣기','pkb',function(){delete st[x.img]; touch('다시 넣었습니다. 새 사진 순서에 맞으면 첫 화면에 나옵니다.');}]])); });
+      var sel=$('pk-album'), cur=sel.value||'all'; sel.textContent=''; sel.appendChild(new Option('전체','all')); (C.albums||[]).forEach(function(a){ if((C.photos||[]).some(function(p){return p.album===a.id;})) sel.appendChild(new Option(a.name,a.id)); }); sel.value=cur; if(!sel.value) sel.value='all'; cur=sel.value;
+      var rest=list.filter(function(x){return x.kind==='p'&&!inNow[x.img]&&st[x.img]!=='no'&&(cur==='all'||x.album===cur);}), R=$('pk-grid'); R.textContent=''; $('pk-restn').textContent=rest.length+'장';
+      if(!rest.length) R.appendChild(el('p','hint','여기에 보일 사진이 없습니다.'));
+      rest.forEach(function(x){ R.appendChild(card(x,[['첫 화면에 넣기','pkb add',function(){ if(nHome()>=MAX){say($('pk-msg'),'직접 넣는 사진은 20장까지입니다. 먼저 다른 사진을 빼 주세요.','bad'); return;} st[x.img]='home'; touch('첫 화면에 넣었습니다.'); window.scrollTo(0,$('pk-count').getBoundingClientRect().top+window.scrollY-20); }]])); }); }
     $('pk-album').addEventListener('change',function(){draw(false);});
-    $('pk-clear').addEventListener('click',function(){ var k=n(); if(!k){say($('pk-msg'),'표시한 사진이 없습니다. 첫 화면에 보일 사진을 눌러서 표시해 주세요.'); return;} if(!window.confirm('표시한 '+k+'장을 모두 풉니다. 처음부터 다시 고르시겠어요?\n\n(사진이 지워지는 것은 아닙니다. 표시만 풀립니다.)')) return; set={}; dirty=true; draw(false); say($('pk-msg'),'표시를 모두 풀었습니다. 첫 화면에 보일 사진을 다시 눌러 표시한 뒤 "저장하기"를 눌러 주세요.');});
-    $('pk-save').addEventListener('click',function(){ var m=$('pk-msg'), b=this, mine2=JSON.parse(JSON.stringify(set)); b.disabled=true; say(m,'저장하는 중입니다. 창을 닫지 말고 기다려 주세요…');
-      save(function(c){(c.photos||[]).forEach(function(p){ if(mine2[key(p)]) p.home=true; else delete p.home; });},'첫 화면 사진 고름').then(function(){dirty=false; b.disabled=false; draw(true); say(m,'저장했습니다. 1~2분 뒤 홈페이지 첫 화면에 나옵니다.','ok');},function(e){b.disabled=false; say(m,e&&e.user?e.message:why(e),'bad');}); });
+    function doSave(){ var m=$('pk-msg'), snap=JSON.parse(JSON.stringify(st)); $('pk-save').disabled=$('pk-save2').disabled=true; say(m,'저장하는 중입니다. 창을 닫지 말고 기다려 주세요…');
+      save(function(c){ (c.photos||[]).forEach(function(p){ delete p.home; delete p.nohome; if(snap[p.img]==='home') p.home=true; else if(snap[p.img]==='no') p.nohome=true; }); (c.news||[]).forEach(function(x){ delete x.nohome; if(x.img&&snap[x.img]==='no') x.nohome=true; }); },'첫 화면 사진 바꿈')
+        .then(function(){dirty=false; $('pk-save').disabled=$('pk-save2').disabled=false; $('pk-save').classList.remove('pulse'); $('pk-save2').hidden=true; draw(true); say(m,'저장했습니다. 1~2분 뒤 홈페이지 첫 화면에 반영됩니다.','ok');},function(e){$('pk-save').disabled=$('pk-save2').disabled=false; say(m,e&&e.user?e.message:why(e),'bad');}); }
+    $('pk-save').addEventListener('click',doSave); $('pk-save2').addEventListener('click',doSave);
     window.GyeduPick=draw;
   })();
   /* ----- 회원 사업장 홍보: 배너와 한 줄 문구를 올린다. 문구 도우미와 배너 만들기는 인공지능이 아니라 정해 둔 틀로 만든다. ----- */
@@ -2101,7 +2122,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     window.GyeduCd=function(){boxes.forEach(drawBox);}; window.GyeduCdTiles=tiles; window.GyeduCdParse=parse;
   })();
   var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['photos','사진 여러 장 올리기','m','how:t-photos'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],['biz','회원 사업장 홍보','o','how:t-biz'],
-    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['hand','임원이 바뀔 때','o','man:m-hand'],['dbx','영상 창고(드롭박스)','o','man:m-dbx'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['award','상장 만들기','o','how:t-award'],['fest','행사 서류 만들기','o','how:t-fest'],['plan','사업계획서 만들기','o','how:t-plan'],['cdoc','올린 서류로 버튼 만들기','o','how:t-cdoc'],['design','디자인','o','how:t-design'],['pick','첫 화면 사진 고르기','o','how:t-pick'],['prog','주요 사업 글','o','how:t-prog'],['join','가입 신청','o','how:t-join'],['entry','참가 신청·예선','o','how:t-entry'],['roster','명부·비밀번호','o','how:t-roster']];
+    ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['hand','임원이 바뀔 때','o','man:m-hand'],['dbx','영상 창고(드롭박스)','o','man:m-dbx'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['award','상장 만들기','o','how:t-award'],['fest','행사 서류 만들기','o','how:t-fest'],['plan','사업계획서 만들기','o','how:t-plan'],['cdoc','올린 서류로 버튼 만들기','o','how:t-cdoc'],['design','디자인','o','how:t-design'],['pick','첫 화면 사진 넣고 빼기','o','how:t-pick'],['prog','주요 사업 글','o','how:t-prog'],['join','가입 신청','o','how:t-join'],['entry','참가 신청·예선','o','how:t-entry'],['roster','명부·비밀번호','o','how:t-roster']];
   function stepsOf(src){
     var out=[], kind=src.slice(0,3), id=src.slice(4);
     if(kind==='how'){var box=$(id).querySelector('.how'); Array.prototype.forEach.call(box.querySelectorAll('li'),function(li){out.push(li.innerHTML);}); var p=box.querySelector('p'); if(p) out.push('<b>기억해 주세요</b><br>'+p.innerHTML); return out;}
@@ -2114,7 +2135,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   }
   /* 걸음마다 가리킬 칸(없으면 가리키지 않는다). */
   var SPOT={photos:['ph-album','ph-date','ph-files','ph-cap','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
-    list:['l-news','#l-news .del','#l-news .del'],banner:['f-pop','pop-img','pop-save','bn-slots','bn-f0','bn-n0','bn-f0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['cp-old','ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],design:['dg-dayf','dg-nightf','dg-dayx','f-slide','dg-xmas'],prog:['pg-id','pg-body','pg-open','pg-notice','#f-prog .btn[type=submit]'],join:['jo-files','jo-files','jo-list','jo-print','jo-list','jo-list','jo-list','jc-save'],entry:['en-files','en-ev','en-list','en-list','en-list','en-pub','en-list','en-list'],fest:['fe-role','fe-docs','fe-cons','fe-addcon','fe-savework','fe-up','fe-kind','fe-next','fe-round','fe-print','fe-final'],pick:['pk-count','pk-album','pk-grid','pk-grid','pk-count','pk-clear','pk-save','pk-save'],biz:['bz-name','bz-cat','bz-ideas','bz-head','bz-desc','bz-tel','bz-img','bz-make','bz-ok','bz-submit','bz-list','bz-list'],cdoc:['cd-up-fest','cd-nm-fest','cd-go-fest','cd-fields','cd-doc','cd-next','cd-mk','cd-fields','cd-save','cd-print','cd-rename'],plan:['pl-up','pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-up','mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-up','aw-kind','aw-round','aw-list','aw-view','aw-print']};
+    list:['l-news','#l-news .del','#l-news .del'],banner:['f-pop','pop-img','pop-save','bn-slots','bn-f0','bn-n0','bn-f0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['cp-old','ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],design:['dg-dayf','dg-nightf','dg-dayx','f-slide','dg-xmas'],prog:['pg-id','pg-body','pg-open','pg-notice','#f-prog .btn[type=submit]'],join:['jo-files','jo-files','jo-list','jo-print','jo-list','jo-list','jo-list','jc-save'],entry:['en-files','en-ev','en-list','en-list','en-list','en-pub','en-list','en-list'],fest:['fe-role','fe-docs','fe-cons','fe-addcon','fe-savework','fe-up','fe-kind','fe-next','fe-round','fe-print','fe-final'],pick:['pk-now','pk-now','pk-outbox','pk-grid','pk-now','pk-save','pk-save'],biz:['bz-name','bz-cat','bz-ideas','bz-head','bz-desc','bz-tel','bz-img','bz-make','bz-ok','bz-submit','bz-list','bz-list'],cdoc:['cd-up-fest','cd-nm-fest','cd-go-fest','cd-fields','cd-doc','cd-next','cd-mk','cd-fields','cd-save','cd-print','cd-rename'],plan:['pl-up','pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-up','mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-up','aw-kind','aw-round','aw-list','aw-view','aw-print']};
   var gList=[], gChap=0, gStep=0, gSteps=[], gBack=null, gTalk=false, gTimer=null, gSpot=null;
   var synth=window.speechSynthesis||null;
   function koVoice(){ if(!synth) return null; var v=synth.getVoices().filter(function(x){return /^ko/i.test(x.lang);}); return v[0]||null; }

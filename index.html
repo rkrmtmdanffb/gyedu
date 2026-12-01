@@ -1453,14 +1453,15 @@ footer .ph{color:#5A3B00}
   }
   function drawGallery(){
     var tr=byId('gal-track'), dots=byId('gal-dots'); tr.textContent=''; dots.textContent='';
-    var items=sortedNews().filter(function(n){return n.img;}).slice(0,12).map(function(n){return {img:n.img,cap:n.title,href:postHref(n),alt:n.title+' 사진',d:n.date};});
-    C.photos.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,12).forEach(function(p){items.push({img:p.img,cap:p.cap||albumName(p.album),href:'#gallery-'+encodeURIComponent(p.album||''),alt:(p.cap||albumName(p.album)||'행사')+' 사진',d:p.date});});
-    items.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0;}); items=items.slice(0,16);
-    /* 임원이 "첫 화면에 보이기"로 고른 사진이 있으면 그 사진만 보여 준다(새것부터 20장까지). 10장이 안 되면 새 사진으로 채운다. */
-    var picked=C.photos.filter(function(p){return p&&p.home&&p.img;}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;}).slice(0,20);
-    if(picked.length){ var used={}, out=picked.map(function(p){used[p.img]=1; return {img:p.img,cap:p.cap||albumName(p.album),href:'#gallery-'+encodeURIComponent(p.album||''),alt:(p.cap||albumName(p.album)||'행사')+' 사진',d:p.date};});
-      items.forEach(function(x){ if(out.length<10&&!used[x.img]){used[x.img]=1; out.push(x);} }); items=out; }
-    if(!picked.length&&document.body.classList.contains('xmas')) XMAS_PHOTOS.forEach(function(x){items.push({img:x[0],cap:'',href:'',alt:x[1]});});
+    /* 첫 화면 사진: 임원이 "넣기"한 사진을 먼저(20장까지), 모자라면 새 사진으로 16장까지 채운다. "빼기"한 사진은 나오지 않는다. */
+    function gcmp(a,b){return a.d<b.d?1:a.d>b.d?-1:(a.k-b.k)||(a.i-b.i);}   /* 새것부터. 같은 날이면 소식 글 먼저, 그다음 올린 순서 */
+    function gph(p,i){return {img:p.img,cap:p.cap||albumName(p.album),href:'#gallery-'+encodeURIComponent(p.album||''),alt:(p.cap||albumName(p.album)||'행사')+' 사진',d:p.date||'',k:1,i:i,home:!!p.home,no:!!p.nohome};}
+    var gall=C.photos.map(function(p,i){return p&&p.img?gph(p,i):null;}).filter(Boolean);
+    var pool=C.news.map(function(n,i){return (n&&n.img&&!n.nohome)?{img:n.img,cap:n.title,href:postHref(n),alt:n.title+' 사진',d:n.date||'',k:0,i:i}:null;}).filter(Boolean).sort(gcmp).slice(0,24).concat(gall.filter(function(x){return !x.home&&!x.no;}).sort(gcmp).slice(0,24)).sort(gcmp);
+    var items=gall.filter(function(x){return x.home&&!x.no;}).sort(gcmp).slice(0,20);
+    var hadPick=items.length>0, used={}; items.forEach(function(x){used[x.img]=1;}); pool.forEach(function(x){ if(items.length<16&&!used[x.img]){used[x.img]=1; items.push(x);} });
+    items.sort(gcmp);
+    if(!hadPick&&document.body.classList.contains('xmas')) XMAS_PHOTOS.forEach(function(x){items.push({img:x[0],cap:'',href:'',alt:x[1]});});
     items.forEach(function(x){
       var a=el(x.href?'a':'div','gal-item'); if(x.href) a.href=x.href;
       var im=el('img'); im.src=x.img; im.alt=x.alt; im.loading='lazy'; a.appendChild(im);
