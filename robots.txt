@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /secure/
+
+Sitemap: https://xn--hc0bsez82anoj77fvqc.kr/sitemap.xml
