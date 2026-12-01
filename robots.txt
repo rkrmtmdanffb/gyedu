@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /secure/
+Disallow: /uploads/
 
 Sitemap: https://xn--hc0bsez82anoj77fvqc.kr/sitemap.xml

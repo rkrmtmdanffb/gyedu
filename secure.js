@@ -66,7 +66,7 @@
     if (!vault) { box.appendChild(h('p', { class: 'fempty', text: '아직 등록된 명부가 없습니다. 임원이 "명부·임원 자료 관리"에서 명부를 올리면 여기에 표시됩니다.' })); return; }
     if (!state.roster) {
       box.appendChild(lockBox('s-mpw', '회원 비밀번호', '회원 명부는 광양교육사랑 회원만 볼 수 있습니다. 비밀번호는 가입할 때 사무국에서 알려 드립니다.', function (pw) {
-        return unlockMember(pw).catch(function () { return unlockOfficer(pw); }).then(function () { drawMembers(); drawOfficerFiles(); });
+        return unlockMember(pw).catch(function () { return unlockOfficer(pw); }).then(function () { drawMembers(); drawOfficerFiles(); opened(); });
       }));
       return;
     }
@@ -91,7 +91,7 @@
     box.textContent = '';
     if (!vault) { box.appendChild(h('p', { class: 'fempty', text: '아직 등록된 임원 전용 자료가 없습니다.' })); return; }
     if (!state.files) {
-      box.appendChild(lockBox('s-opw', '임원 비밀번호', '시나리오, 감사장 원본처럼 임원진만 보는 자료입니다.', function (pw) { return unlockOfficer(pw).then(function () { drawMembers(); drawOfficerFiles(); }); }));
+      box.appendChild(lockBox('s-opw', '임원 비밀번호', '시나리오, 감사장 원본처럼 임원진만 보는 자료입니다.', function (pw) { return unlockOfficer(pw).then(function () { drawMembers(); drawOfficerFiles(); opened(); }); }));
       return;
     }
     if (!state.files.length) box.appendChild(h('p', { class: 'fempty', text: '등록된 임원 전용 자료가 없습니다.' }));
@@ -170,7 +170,10 @@
     });
   }
 
-  function init() { initManage(); loadVault().then(function () { drawMembers(); drawOfficerFiles(); }); }
-  window.GyeduSecure = { build: build, readRoster: readRoster };
+  function init() { initManage(); loadVault().then(function () { drawMembers(); drawOfficerFiles(); opened(); }); }
+  /* 자료실 잠금: 회원 비밀번호(또는 임원 비밀번호)로 한 번 열면 명부·자료실이 함께 열린다. */
+  function unlockAny(pw) { return loadVault().then(function (v) { if (!v) throw new Error('no vault'); return unlockMember(pw).catch(function () { return unlockOfficer(pw); }); }).then(function () { try { drawMembers(); drawOfficerFiles(); } catch (e) {} opened(); }); }
+  function opened() { if (typeof window.GyeduLibRedraw === 'function') window.GyeduLibRedraw(); }
+  window.GyeduSecure = { build: build, readRoster: readRoster, unlock: unlockAny, isOpen: function () { return !!state.dataKey; }, ready: loadVault };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

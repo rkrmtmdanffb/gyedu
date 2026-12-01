@@ -179,6 +179,11 @@ a.adinfo:hover,a.adinfo:focus-visible{transform:translateY(-2px);box-shadow:0 16
 .pop-box{background:#fff;border-radius:20px;overflow:hidden;width:min(440px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .pop-body{overflow:auto;text-align:center}.pop-body img{display:block;width:100%;height:auto}.pop-body h2{font-size:21px;font-weight:800;margin:16px 18px 4px;word-break:keep-all}.pop-body p{margin:0 18px 14px;color:#4A5A4E;font-size:15.5px;line-height:1.6;word-break:keep-all}.pop-body .btn{margin:0 0 16px}
 .pop-foot{display:flex;border-top:1px solid #E3EBDD;flex:none}.pop-foot button{flex:1;min-height:52px;border:0;background:#fff;font:inherit;font-size:16px;font-weight:800;color:#33443A;cursor:pointer}.pop-foot button+button{border-left:1px solid #E3EBDD;color:var(--green)}.pop-foot button:hover,.pop-foot button:focus-visible{background:var(--tint)}
+.liblock{max-width:520px;margin:0 auto 12px;padding:30px 28px;border-radius:24px;background:#fff;border:1px solid #D5E2CE;box-shadow:0 8px 24px rgba(28,43,32,.08)}.liblock[hidden]{display:none}
+.liblock h2{font-size:23px;font-weight:800;margin:0 0 10px}.liblock p{margin:0 0 16px;color:#4A5A4E;line-height:1.6;word-break:keep-all}.liblock label{display:block;font-weight:800;margin-bottom:6px}
+.liblock-row{display:flex;gap:10px;flex-wrap:wrap}.liblock-row input{flex:1 1 200px;min-width:0;height:52px;border-radius:14px;border:1px solid #B9CDB0;padding:0 16px;font:inherit;font-size:17px}.liblock-row .btn{margin:0;min-height:52px}
+.liblock-msg{min-height:1.5em;margin:10px 0 0!important;font-weight:800;color:var(--green)}.liblock-msg.bad{color:#B3261E}.liblock-hint{margin:8px 0 0!important;font-size:15px}
+.chips[hidden],.files[hidden]{display:none}
 .adstrip{padding:8px 0 0}
 .lock{max-width:460px;background:#fff;border-radius:24px;box-shadow:0 8px 28px rgba(28,43,32,.08);padding:28px;display:flex;flex-direction:column;gap:14px}
 .lock .btn{align-self:flex-start}
@@ -930,6 +935,14 @@ footer .ph{color:#5A3B00}
 <div class="view" id="v-library">
   <div class="pagehead"><div><h1>자료실</h1><p>행사 자료, 영상·음원, 사진, 서식을 모았습니다.</p></div></div>
   <section class="block"><div class="wrap">
+    <form class="liblock" id="lib-lock" hidden>
+      <h2>🔒 정회원·임원만 볼 수 있습니다</h2>
+      <p>자료실의 자료는 광양교육사랑 정회원과 임원만 볼 수 있습니다. 회원 비밀번호를 넣어 주세요. 비밀번호는 사무국에서 알려 드립니다.</p>
+      <label for="lib-pw">회원 비밀번호</label>
+      <div class="liblock-row"><input type="password" id="lib-pw" autocomplete="off"><button class="btn" type="submit" id="lib-open">열기</button></div>
+      <p class="liblock-msg" id="lib-msg" role="status"></p>
+      <p class="liblock-hint">아직 회원이 아니시면 <a href="#join">회원가입</a>을 먼저 해 주세요.</p>
+    </form>
     <div class="chips" id="lib-chips"></div>
     <div class="chips" id="lib-albums" style="margin-top:10px"></div>
     <div class="files" id="lib-list"></div>
@@ -1371,7 +1384,14 @@ footer .ph{color:#5A3B00}
   var curAlbum='';
   function albumName(id){var n=''; C.albums.forEach(function(a){if(a.id===id) n=a.name;}); return n;}
   var cur='전체', chips=byId('lib-chips'), list=byId('lib-list'), player=byId('lib-player');
+  /* 자료실은 회원 비밀번호(또는 임원 비밀번호)를 넣어야 목록이 나온다. 컴퓨터와 휴대전화 모두 같다. */
+  function libOpen(){return !!(window.GyeduSecure&&window.GyeduSecure.isOpen&&window.GyeduSecure.isOpen());}
+  window.GyeduLibRedraw=function(){drawLib();};
+  byId('lib-lock').addEventListener('submit',function(e){ e.preventDefault(); var pw=byId('lib-pw').value, m=byId('lib-msg'), b=byId('lib-open'); if(!pw) return; if(!window.GyeduSecure||!window.GyeduSecure.unlock){m.textContent='잠시 뒤 다시 눌러 주세요.'; return;}
+    b.disabled=true; m.className='liblock-msg'; m.textContent='확인하는 중입니다…';
+    window.GyeduSecure.unlock(pw).then(function(){byId('lib-pw').value=''; m.textContent=''; drawLib();},function(e){m.className='liblock-msg bad'; m.textContent=(e&&e.message==='no vault')?'아직 회원 비밀번호가 정해지지 않았습니다. 임원에게 알려 주세요.':'비밀번호가 맞지 않습니다. 다시 확인해 주세요.';}).then(function(){b.disabled=false;}); });
   function drawLib(){
+    var open=libOpen(); byId('lib-lock').hidden=open; chips.hidden=!open; list.hidden=!open; byId('lib-albums').hidden=!open; if(!open){ chips.textContent=''; list.textContent=''; byId('lib-albums').textContent=''; player.textContent=''; player.classList.remove('on'); return; }
     chips.textContent='';
     ['전체','행사자료','영상·음원','사진','서식'].forEach(function(c){
       var b=el('button','chip',c); b.type='button'; b.setAttribute('aria-pressed',c===cur?'true':'false');
