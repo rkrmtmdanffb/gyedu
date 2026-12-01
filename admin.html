@@ -35,8 +35,8 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
 .btn[disabled]{opacity:.5;cursor:default}
 .btn.sub{background:var(--tint);color:var(--deep)}
 .btn.del{background:#fff;color:var(--red);border:1px solid #E3B6B9;min-height:40px;padding:0 16px;margin:0;font-size:15px}
-.msg{margin-top:14px;font-weight:700;min-height:1.6em}
-.msg.ok{color:var(--green)} .msg.bad{color:var(--red)}
+.msg,.msgx{margin-top:14px;font-weight:700;min-height:1.6em}
+.msg.ok,.msgx.ok{color:var(--green)} .msg.bad,.msgx.bad{color:var(--red)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .tabs button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #B9CDB0;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
@@ -183,6 +183,8 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 .cdpicked{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#FFF3BF;font-weight:700}
 .cdf{background:#FFF3BF;border-radius:4px;padding:0 3px}.cdf.on{background:#FFC83D;outline:2px solid #C98A00}
 .board button.cd-tile{border-style:dashed;background:#FBFDF8}
+.bzideas{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.bzideas .btn{font-size:15px;text-align:left}
+.bzrow{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid #D5E2CE;border-radius:14px;margin:8px 0;background:#fff;flex-wrap:wrap}.bzrow img{width:150px;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;flex:none}.bztx{flex:1 1 220px;display:flex;flex-direction:column;gap:4px;min-width:0}.bztx span{color:var(--sub);font-size:15px}.bzbt{display:flex;gap:6px;flex-wrap:wrap}
 .pl-paper{background:#fff;border:1px solid #C9D6C0;border-radius:8px;padding:28px 24px;overflow-x:auto;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .aw-stage{background:#DCE3D8;border-radius:12px;padding:18px;overflow:auto}
 .aw-scale{width:210mm;transform-origin:top left;margin:0 auto}
@@ -754,6 +756,35 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       </div>
     </div>
 
+    <div class="pane card" id="t-biz">
+      <h2>회원 사업장 홍보</h2><p class="d">회원이 운영하는 가게·사업장을 홈페이지 "회원 사업장"에 올립니다. 배너 그림과 한 줄 문구를 넣습니다.</p>
+      <details class="how" open><summary>올리는 방법</summary><ol><li><b>사업장 이름</b>을 적습니다. 예: 새싹문구.</li><li><b>업종</b>과 <b>자랑거리</b>를 적습니다. 안 적어도 되지만, 적으면 문구를 더 많이 만들어 줍니다.</li><li><b>문구 만들어 보기</b>를 누르면 문구가 여러 개 나옵니다. 마음에 드는 것을 누르면 아래 칸에 들어갑니다.</li><li><b>한 줄 문구</b>를 확인합니다. 직접 써도 되고, 들어간 문구를 고쳐도 됩니다. 마흔 글자까지입니다.</li><li><b>소개 글</b>을 두세 줄 적습니다. 안 적어도 됩니다.</li><li><b>전화, 주소, 누리집 주소</b>를 적습니다. 누리집 주소는 https:// 로 시작해야 합니다. 없으면 비워 둡니다.</li><li>배너 그림이 있으면 <b>배너 그림 고르기</b>에서 고릅니다. 가로로 긴 그림이 좋습니다.</li><li>배너 그림이 없으면 <b>배너 만들기</b>를 누릅니다. 색을 고르고, 원하면 바탕 사진도 넣을 수 있습니다. 문구·이름·전화가 들어간 그림이 만들어집니다.</li><li><b>사업장 주인(회원)의 동의</b>를 받았는지 확인하고 표시합니다. 표시하지 않으면 올라가지 않습니다.</li><li>초록색 <b>홈페이지에 올리기</b>를 누릅니다. 1~2분 뒤 홈페이지에 나옵니다.</li><li>아래 <b>올린 사업장</b>에서 <b>고치기</b>를 누르면 내용이 위 칸에 다시 들어옵니다. 고친 뒤 올리면 됩니다.</li><li><b>위로</b>는 순서를 바꾸고, <b>지우기</b>는 두 번 누르면 지워집니다.</li></ol><p>여기 올린 것은 누구나 봅니다. 회원 본인이 원한 사업장만 올려 주세요. 다른 사람이 찍은 사진이나 상표 그림은 허락 없이 쓰면 안 됩니다. "문구 만들어 보기"와 "배너 만들기"는 인공지능이 아니라 정해 둔 틀로 만듭니다. 돈이 들지 않습니다.</p></details>
+      <form id="f-biz">
+        <p class="hint warn" id="bz-editing" hidden></p>
+        <div class="row2"><div><label for="bz-name">사업장 이름</label><input type="text" id="bz-name" maxlength="30" placeholder="예: 새싹문구"></div><div><label for="bz-cat">업종 (안 적어도 됩니다)</label><input type="text" id="bz-cat" maxlength="20" placeholder="예: 문구점, 한식당, 꽃집"></div></div>
+        <label for="bz-point">자랑거리 한 가지 (안 적어도 됩니다)</label><input type="text" id="bz-point" maxlength="30" placeholder="예: 20년 한자리, 직접 만든 반찬">
+        <p style="margin:12px 0 0"><button class="btn sub" type="button" id="bz-ideas" style="margin-top:0">✏️ 문구 만들어 보기</button></p>
+        <p class="msgx" id="bz-ideamsg" role="status"></p><div class="bzideas" id="bz-idealist"></div>
+        <label for="bz-head">한 줄 문구 (배너 아래 큰 글씨로 나옵니다)</label><input type="text" id="bz-head" maxlength="40" placeholder="예: 20년 한자리, 새싹문구">
+        <label for="bz-desc">소개 글 (안 적어도 됩니다)</label><textarea id="bz-desc" rows="3" maxlength="200" placeholder="예: 학용품, 미술 재료, 선물 포장까지 한곳에서 준비하세요."></textarea>
+        <div class="row2"><div><label for="bz-tel">전화</label><input type="text" id="bz-tel" maxlength="20" inputmode="tel" placeholder="061-000-0000"></div><div><label for="bz-addr">주소</label><input type="text" id="bz-addr" maxlength="60"></div></div>
+        <label for="bz-link">누리집·블로그 주소 (없으면 비워 둡니다)</label><input type="text" id="bz-link" maxlength="200" placeholder="https://">
+        <div class="evbox" style="margin-top:18px"><b>배너 그림</b>
+          <label for="bz-img" style="margin-top:10px">배너 그림 고르기 (가진 그림이 있을 때)</label><input type="file" id="bz-img" accept="image/*">
+          <p class="hint">그림이 없으면 아래에서 만들 수 있습니다. 위에 적은 문구, 이름, 전화가 들어갑니다.</p>
+          <div class="row2"><div><label for="bz-theme">색</label><select id="bz-theme"></select></div><div><label for="bz-bg">바탕 사진 (안 넣어도 됩니다)</label><input type="file" id="bz-bg" accept="image/*"></div></div>
+          <p style="margin:12px 0 0"><button class="btn sub" type="button" id="bz-make" style="margin-top:0">🖼️ 배너 만들기</button></p>
+          <p class="msgx" id="bz-makemsg" role="status"></p>
+          <div id="bz-cvbox" hidden><canvas id="bz-cv" width="1200" height="630" style="width:100%;max-width:600px;height:auto;border-radius:12px;border:1px solid #C9D6C0"></canvas></div>
+        </div>
+        <label class="chk" for="bz-ok" style="display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-weight:700"><input type="checkbox" id="bz-ok" style="width:22px;height:22px;flex:none;margin-top:2px"> <span>사업장 주인(회원)이 홈페이지에 홍보하는 데 동의했습니다. 사진과 그림은 써도 되는 것입니다.</span></label>
+        <button class="btn" type="submit" id="bz-submit">홈페이지에 올리기</button> <button class="btn sub" type="button" id="bz-cancel" hidden>고치기 그만두기</button><p class="msg" role="status"></p>
+      </form>
+      <h3 style="margin-top:28px">올린 사업장</h3>
+      <p class="msg" id="bz-listmsg" role="status"></p>
+      <div id="bz-list"></div>
+    </div>
+
     <div class="pane card" id="t-roster">
       <h2>회원 명부 · 임원 자료 · 비밀번호</h2><p class="d">비밀번호만 바꿀 수도 있고, 명부와 임원 전용 자료를 새로 잠가서 올릴 수도 있습니다. 여기서 정한 비밀번호가 새 정회원·임원 비밀번호가 됩니다.</p>
       <details class="how" open><summary>올리는 방법</summary><ol><li>비밀번호만 바꾸려면 맨 위 <b>비밀번호만 바꾸기</b>에 지금 "임원 전용 자료"를 여는 비밀번호와 새 비밀번호 두 개를 넣고 <b>비밀번호 바꾸기</b>를 누릅니다. 명부와 자료는 그대로 남습니다.</li><li>명부나 임원 자료를 바꾸려면 아래 <b>명부 다시 올리기</b>에서 <b>회원 명부 엑셀</b>을 고릅니다. 첫 줄은 "이름, 직책, 업체, 연락처" 같은 제목이어야 합니다.</li><li><b>임원 전용 자료</b>를 고릅니다. 시나리오, 회의록처럼 임원만 볼 것입니다. 없으면 안 골라도 됩니다.</li><li><b>새 정회원 비밀번호</b>와 <b>새 임원 비밀번호</b>를 정합니다. 서로 다르게, 길게 정합니다.</li><li><b>잠가서 올리기</b>를 누릅니다.</li><li>새 비밀번호를 회원과 임원에게 따로 알려 줍니다.</li></ol><p>임원 비밀번호는 관리 페이지와 임원 전용 자료를 엽니다. 정회원 비밀번호는 홈페이지의 회원 명부를 볼 때만 씁니다. 임원이 바뀌거나 회원이 탈퇴하면 비밀번호를 바꿔 주세요. 생년월일과 집 주소는 명부에서 빼 주세요.</p></details>
@@ -842,7 +873,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   function textB64(s){return b64(te.encode(s));}
   /* 최신 내용을 다시 읽어 와서 고친 뒤 저장한다(다른 사람이 방금 올린 것을 덮어쓰지 않도록). */
   /* 예전에 저장된 내용에는 행사(챕터)와 사진첩이 없으므로 채워 준다. */
-  function norm(c){ if(!Array.isArray(c.albums)||!c.albums.length) c.albums=[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}]; if(!Array.isArray(c.photos)) c.photos=[]; if(!c.progs||typeof c.progs!=='object') c.progs={}; if(!c.design||typeof c.design!=='object') c.design={}; if(!Array.isArray(c.design.slides)) c.design.slides=[]; var gn=parseInt(String((c.current&&c.current.gen)||'').replace(/[^0-9]/g,''),10)||0; if(gn<10){ c.current={gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]}; if(!Array.isArray(c.past)) c.past=[]; [['제8대','정형기','2025년'],['제9대','문정은','2026년']].forEach(function(p){ if(!c.past.some(function(x){return x.gen===p[0];})) c.past.push({gen:p[0],name:p[1],year:p[2]}); }); } if(!Array.isArray(c.minutes)) c.minutes=[]; if(!Array.isArray(c.laws)||!c.laws.length) c.laws=[{id:'gyedu',name:'광양교육사랑 정관',path:''},{id:'election',name:'선거관리위원회 규정',path:''},{id:'mutual',name:'상조회 정관',path:''},{id:'corp',name:'주식회사 교육사랑 정관',path:''}]; return c; }
+  function norm(c){ if(!Array.isArray(c.albums)||!c.albums.length) c.albums=[{id:'festival',name:'청소년 재능기부 페스티벌'},{id:'bomulseom',name:'나눔장터 광양보물섬'},{id:'dongyo',name:'환경 동요 부르기 대회'},{id:'ceremony',name:'이·취임식'},{id:'etc',name:'그 밖의 활동'}]; if(!Array.isArray(c.photos)) c.photos=[]; if(!Array.isArray(c.biz)) c.biz=[]; if(!c.progs||typeof c.progs!=='object') c.progs={}; if(!c.design||typeof c.design!=='object') c.design={}; if(!Array.isArray(c.design.slides)) c.design.slides=[]; var gn=parseInt(String((c.current&&c.current.gen)||'').replace(/[^0-9]/g,''),10)||0; if(gn<10){ c.current={gen:'제10대',year:'2027년',president:'한재성',since:'2026년 12월 23일 취임',photo:'img/pres-10.jpg',advisers:'',officers:[{role:'사무국장',name:'이정미'},{role:'재무국장',name:'김상미'}]}; if(!Array.isArray(c.past)) c.past=[]; [['제8대','정형기','2025년'],['제9대','문정은','2026년']].forEach(function(p){ if(!c.past.some(function(x){return x.gen===p[0];})) c.past.push({gen:p[0],name:p[1],year:p[2]}); }); } if(!Array.isArray(c.minutes)) c.minutes=[]; if(!Array.isArray(c.laws)||!c.laws.length) c.laws=[{id:'gyedu',name:'광양교육사랑 정관',path:''},{id:'election',name:'선거관리위원회 규정',path:''},{id:'mutual',name:'상조회 정관',path:''},{id:'corp',name:'주식회사 교육사랑 정관',path:''}]; return c; }
   function save(mutate,message,extra){
     return readJson('data/content.json').then(function(latest){
       norm(latest); var more=mutate(latest)||[]; C=latest;
@@ -873,12 +904,12 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   }
 
   /* ---------- 화면 ---------- */
-  var TABS=[['post','소식·사진 올리기','o'],['photos','사진 여러 장','o'],['file','자료 올리기','o'],['event','일정 넣기','o'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','행사 서류','o'],['plan','사업계획서','o'],['cdoc','올린 서류','o'],['design','디자인','o'],['prog','주요 사업 글','o'],['join','가입 신청','o'],['entry','참가 신청·예선','o'],['roster','명부·비밀번호','o']];
+  var TABS=[['post','소식·사진 올리기','o'],['photos','사진 여러 장','o'],['file','자료 올리기','o'],['event','일정 넣기','o'],['biz','회원 사업장 홍보','o'],['list','보기·지우기','o'],['banner','배너','o'],['info','기본 정보','o'],['pres','회장단','o'],['minutes','회의록','o'],['award','상장','o'],['fest','행사 서류','o'],['plan','사업계획서','o'],['cdoc','올린 서류','o'],['design','디자인','o'],['prog','주요 사업 글','o'],['join','가입 신청','o'],['entry','참가 신청·예선','o'],['roster','명부·비밀번호','o']];
   function showTab(id){ if(window.GyeduCd) setTimeout(window.GyeduCd,0); if(id==='award'&&window.GyeduAward) setTimeout(window.GyeduAward,0); if(id==='fest'&&window.GyeduFest) setTimeout(window.GyeduFest,0); if(id==='join'&&window.GyeduJoin) setTimeout(window.GyeduJoin,0); if(id==='entry'&&window.GyeduEntry) setTimeout(window.GyeduEntry,0); if(id==='prog'&&window.GyeduProg) window.GyeduProg(); if(id==='design'&&window.GyeduDesign) window.GyeduDesign(); TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('on',t[0]===id); if(t[0]===id) $('back-where').textContent=t[1];});
     curTab=id; $('helpfab').textContent='📖 이 화면 설명서'; $('tabs').hidden=true; $('mc-box').hidden=true; document.querySelector('#p-work .hello').hidden=true; $('backbar').hidden=false; document.body.classList.toggle('wide',!!$('t-'+id).querySelector('.split')); window.scrollTo(0,0);}
   var curTab='';
   function showHome(){ curTab=''; $('helpfab').textContent='📖 사용 설명서'; document.body.classList.remove('wide'); drawBadges(); $('mc-box').hidden=false; TABS.forEach(function(t){$('t-'+t[0]).classList.remove('on');}); $('tabs').hidden=false; document.querySelector('#p-work .hello').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0); }
-  var GROUPS=[['올리기','임원',['post','photos','file','event']],['홈페이지 꾸미기','임원',['design','banner','info','pres','prog','list']],['서류 자동으로 만들기','임원',['min-m','min-b','plan','ev-fest','ev-dongyo','ev-bomul','ev-etc','award','xl-fill']],['신청 받기','임원',['join','entry']],['관리','임원',['roster']]];
+  var GROUPS=[['올리기','임원',['post','photos','file','event','biz']],['홈페이지 꾸미기','임원',['design','banner','info','pres','prog','list']],['서류 자동으로 만들기','임원',['min-m','min-b','plan','ev-fest','ev-dongyo','ev-bomul','ev-etc','award','xl-fill']],['신청 받기','임원',['join','entry']],['관리','임원',['roster']]];
   var VT={'min-m':{tab:'minutes',t:'월례 회의록',i:'📒',d:'달마다 여는 월례회의 기록',pre:function(){$('mi-type').value='monthly'; $('mi-type').dispatchEvent(new Event('change'));}},
     'min-b':{tab:'minutes',t:'이사회 회의록',i:'📔',d:'이사회 회의 기록',pre:function(){$('mi-type').value='board'; $('mi-type').dispatchEvent(new Event('change'));}},
     'ev-fest':{tab:'fest',t:'청소년 페스티벌',i:'🎤',d:'계획서, 교육청 공문, 결과보고서',pre:function(){window.GyeduFest('fest');}},
@@ -886,7 +917,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     'ev-bomul':{tab:'fest',t:'보물섬 나눔장터',i:'♻️',d:'계획서, 결과보고서',pre:function(){window.GyeduFest('bomul');}},
     'xl-fill':{tab:'plan',t:'엑셀 양식 그대로 채우기',i:'📑',d:'기관 엑셀 양식을 올려 그 모양대로 채웁니다',link:'./?v=1#forms'},
     'ev-etc':{tab:'fest',t:'그 밖의 행사',i:'🗂️',d:'워크숍, 캠페인, 간담회 등',pre:function(){window.GyeduFest('etc');}}};
-  var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산(안)'],design:['🎨','바탕 그림, 첫 화면 그림, 겨울 꾸밈'],prog:['🌱','사업 소개 글과 참가 신청 받기'],join:['🙋','신청서를 보고 승인·통보합니다'],entry:['🎬','행사 참가 신청과 예선 합격·불합격'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
+  var TILE={post:['📝','행사 소식과 사진 한 장을 올립니다'],photos:['🖼️','행사 사진을 한꺼번에 올립니다'],file:['📁','서식, 문서, 영상을 올립니다'],event:['📅','행사 날짜를 알립니다'],biz:['🏪','회원 사업장의 배너와 홍보 문구를 올립니다'],banner:['🎏','첫 화면의 큰 그림을 바꿉니다'],info:['🏠','주소, 전화, 인사말, 법규 문서'],pres:['👤','회장, 임원, 역대 회장을 고칩니다'],list:['🗑️','올린 것을 확인하고 지웁니다'],minutes:['📒','월례회의·이사회 회의록'],award:['🏅','페스티벌·동요제 상장'],fest:['🎤','계획서, 공문, 결과보고서'],plan:['📊','한 해 활동계획과 예산(안)'],design:['🎨','바탕 그림, 첫 화면 그림, 겨울 꾸밈'],prog:['🌱','사업 소개 글과 참가 신청 받기'],join:['🙋','신청서를 보고 승인·통보합니다'],entry:['🎬','행사 참가 신청과 예선 합격·불합격'],roster:['🔑','회원 명부와 비밀번호를 바꿉니다']};
   function enter(){
     $('p-login').hidden=true; $('p-setup').hidden=true; $('p-work').hidden=false;
     $('who').textContent='임원으로 들어옴'; $('logout').hidden=false; $('helpfab').hidden=false;
@@ -944,7 +975,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       box.appendChild(f);
     });
   }
-  function drawAll(){ if(!C) return; drawAlbumSelects(); if(role!=='o') return; drawLists(); drawBanners(); fillInfo(); fillPres(); drawLaws(); }
+  function drawAll(){ if(!C) return; drawAlbumSelects(); if(role!=='o') return; if(window.GyeduBiz) window.GyeduBiz(); drawLists(); drawBanners(); fillInfo(); fillPres(); drawLaws(); }
   function delBtn(label,fn){var b=el('button','btn del','지우기'); b.type='button'; b.setAttribute('aria-label',label+' 지우기');
     b.addEventListener('click',function(){ if(!window.confirm('"'+label+'"\n정말 지울까요?')) return; var m=$('m-list'); b.disabled=true; say(m,'지우는 중입니다…');
       fn().then(function(){say(m,'지웠습니다. 1~2분 뒤 홈페이지에서 사라집니다.','ok');},function(e){b.disabled=false; say(m,why(e),'bad');});}); return b;}
@@ -1803,6 +1834,54 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
   /* ---------- 사용 설명서 창 ---------- */
   /* 내용은 화면에 숨겨 둔 설명(#t-guide 의 장, 각 화면의 .how)에서 가져와 한 걸음씩 나눠 보여 준다. */
+  /* ----- 회원 사업장 홍보: 배너와 한 줄 문구를 올린다. 문구 도우미와 배너 만들기는 인공지능이 아니라 정해 둔 틀로 만든다. ----- */
+  (function(){
+    var made=null, editId='', bgImg=null;
+    var THEMES={green:{n:'초록',a:'#0E7A35',b:'#0B4F26',t:'#FFFFFF',s:'#E9CF8B'},cream:{n:'크림',a:'#FBF6E6',b:'#F1E6C4',t:'#0B4F26',s:'#8A5A00'},navy:{n:'남색',a:'#1D3A6B',b:'#0F2244',t:'#FFFFFF',s:'#FFD98A'},coral:{n:'주황',a:'#F08A4B',b:'#D9622B',t:'#FFFFFF',s:'#FFF3BF'}};
+    function v(id){return $(id).value.trim();}
+    function sayx(n,t,kind){n.className='msgx'+(kind?' '+kind:''); n.textContent=t;}
+    Object.keys(THEMES).forEach(function(k){$('bz-theme').appendChild(new Option(THEMES[k].n,k));});
+    /* 문구 도우미 */
+    $('bz-ideas').addEventListener('click',function(){ var n=v('bz-name'), k=v('bz-cat'), p=v('bz-point').replace(/[.!]+$/,''), box=$('bz-idealist'), out=[]; box.textContent='';
+      if(!n){sayx($('bz-ideamsg'),'먼저 사업장 이름을 적어 주세요.','bad'); $('bz-name').focus(); return;}
+      if(p){out.push(p+', '+n); out.push(p+'! '+n+'에서 만나요');}
+      if(k){out.push('광양에서 '+k+' 찾으신다면, '+n); out.push('믿고 찾는 우리 동네 '+k+', '+n);}
+      if(p&&k) out.push(k+'은 역시 '+n+' – '+p);
+      out.push('아이들을 응원하는 가게, '+n); out.push(n+' – 광양교육사랑 회원이 운영합니다');
+      out.slice(0,6).forEach(function(t){var b=el('button','btn sub',t); b.type='button'; b.style.marginTop='0'; b.addEventListener('click',function(){$('bz-head').value=t.slice(0,40); $('bz-head').focus();}); box.appendChild(b);});
+      sayx($('bz-ideamsg'),'마음에 드는 문구를 누르면 아래 "한 줄 문구" 칸에 들어갑니다. 넣은 뒤 고쳐도 됩니다.'+((k&&p)?'':' 업종과 자랑거리를 적으면 문구가 더 나옵니다.'),'ok'); });
+    /* 배너 만들기 */
+    function wrap(x,text,maxW){var words=String(text).split(' '), lines=[], cur=''; words.forEach(function(w){var t=cur?cur+' '+w:w; if(x.measureText(t).width<=maxW){cur=t; return;} if(cur) lines.push(cur); cur=''; var s=''; w.split('').forEach(function(ch){ if(x.measureText(s+ch).width>maxW){lines.push(s); s=ch;} else s+=ch; }); cur=s; }); if(cur) lines.push(cur); return lines;}
+    function paint(){ var cv=$('bz-cv'), x=cv.getContext('2d'), W=1200, H=630, T=THEMES[$('bz-theme').value]||THEMES.green, head=v('bz-head')||v('bz-name'), name=v('bz-name'), tel=v('bz-tel'), ff=getComputedStyle(document.body).fontFamily;
+      cv.width=W; cv.height=H; var g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,T.a); g.addColorStop(1,T.b); x.fillStyle=g; x.fillRect(0,0,W,H); var tc=T.t, sc=T.s;
+      if(bgImg){var k=Math.max(W/bgImg.naturalWidth,H/bgImg.naturalHeight), w=bgImg.naturalWidth*k, h=bgImg.naturalHeight*k; x.drawImage(bgImg,(W-w)/2,(H-h)/2,w,h); x.fillStyle='rgba(0,0,0,.5)'; x.fillRect(0,0,W,H); tc='#FFFFFF'; sc='#FFE7A3';}
+      else {x.globalAlpha=.10; x.fillStyle=tc; x.beginPath(); x.arc(W-120,110,220,0,7); x.fill(); x.beginPath(); x.arc(90,H-40,150,0,7); x.fill(); x.globalAlpha=1;}
+      x.textBaseline='top'; x.fillStyle=sc; x.font='700 30px '+ff; x.fillText('광양교육사랑 회원 사업장',80,70);
+      var size=84, lines; do{ x.font='800 '+size+'px '+ff; lines=wrap(x,head,W-160); size-=6; }while((lines.length>3||lines.length*(size+6)*1.25>300)&&size>40); size+=6; x.font='800 '+size+'px '+ff; x.fillStyle=tc; var y=150; lines.slice(0,3).forEach(function(l){x.fillText(l,80,y); y+=size*1.25;});
+      x.fillStyle=sc; x.fillRect(80,H-170,90,6); x.fillStyle=tc; x.font='800 44px '+ff; x.fillText(name,80,H-145); if(tel){x.font='700 34px '+ff; x.fillStyle=sc; x.fillText('☎ '+tel,80,H-82);} }
+    $('bz-make').addEventListener('click',function(){ if(!v('bz-name')){sayx($('bz-makemsg'),'먼저 사업장 이름을 적어 주세요.','bad'); return;} paint(); made=$('bz-cv').toDataURL('image/jpeg',.9).split(',')[1]; $('bz-img').value=''; $('bz-cvbox').hidden=false; sayx($('bz-makemsg'),'배너를 만들었습니다. 아래 그림이 홈페이지에 올라갑니다. 문구나 색을 바꾼 뒤 다시 누르면 새로 만듭니다.','ok'); });
+    $('bz-bg').addEventListener('change',function(){var f=this.files[0]; bgImg=null; if(!f) return; var im=new Image(), u=URL.createObjectURL(f); im.onload=function(){bgImg=im; sayx($('bz-makemsg'),'바탕 사진을 넣었습니다. "배너 만들기"를 누르세요.','ok');}; im.onerror=function(){sayx($('bz-makemsg'),'사진을 읽지 못했습니다. JPG나 PNG 사진으로 해 주세요.','bad');}; im.src=u;});
+    $('bz-img').addEventListener('change',function(){ if(this.files[0]){made=null; $('bz-cvbox').hidden=true; sayx($('bz-makemsg'),'');} });
+    function reset(){ $('f-biz').reset(); made=null; bgImg=null; editId=''; $('bz-cvbox').hidden=true; $('bz-idealist').textContent=''; sayx($('bz-ideamsg'),''); sayx($('bz-makemsg'),''); $('bz-cancel').hidden=true; $('bz-submit').textContent='홈페이지에 올리기'; $('bz-editing').hidden=true; }
+    $('bz-cancel').addEventListener('click',reset);
+    $('f-biz').addEventListener('submit',function(ev){ev.preventDefault(); var f=this; run(f,function(){
+      var name=v('bz-name'), head=v('bz-head'), link=v('bz-link').replace(/[​-‍﻿\s]/g,''), file=$('bz-img').files[0], id=editId||('z'+Date.now().toString(36));
+      if(!name) throw userErr('사업장 이름을 적어 주세요.'); if(!head) throw userErr('한 줄 문구를 적어 주세요. "문구 만들어 보기"를 눌러 고를 수도 있습니다.');
+      if(link&&!/^https:\/\//i.test(link)) throw userErr('누리집 주소는 https:// 로 시작해야 합니다. 없으면 비워 두세요.');
+      if(!$('bz-ok').checked) throw userErr('사업장 주인(회원)이 홍보에 동의했는지 확인하고 표시해 주세요.');
+      var up=file?photo(file,1600).then(function(p){return {path:newPath(p.ext),b64:p.b64};},function(){throw userErr('사진을 읽지 못했습니다. JPG나 PNG 사진으로 해 주세요.');}):(made?Promise.resolve({path:newPath('jpg'),b64:made}):Promise.resolve(null));
+      return up.then(function(u){ var old=''; return save(function(c){ c.biz=c.biz||[]; var it={id:id,name:name,cat:v('bz-cat'),head:head,desc:v('bz-desc'),tel:v('bz-tel'),addr:v('bz-addr'),link:link,img:u?u.path:'',d:today()}, at=-1; c.biz.forEach(function(q,i){ if(q.id===id) at=i; });
+          if(at>=0){ if(!u) it.img=c.biz[at].img||''; else old=c.biz[at].img||''; c.biz[at]=it; } else c.biz.push(it); return (old&&/^uploads\//.test(old))?[{path:old,del:true}]:[]; },(editId?'회원 사업장 고침: ':'회원 사업장 올림: ')+name,u?[u]:[]); }).then(function(){reset(); draw();}); },'올렸습니다. 1~2분 뒤 홈페이지 "회원 사업장"에 나옵니다.'); });
+    function draw(){ var box=$('bz-list'); if(!box||!C) return; box.textContent=''; var list=C.biz||[]; if(!list.length){box.appendChild(el('p','hint','아직 올린 사업장이 없습니다.')); return;}
+      list.forEach(function(x,i){ var row=el('div','bzrow'); if(x.img){var im=el('img'); im.src=x.img; im.alt=''; im.loading='lazy'; row.appendChild(im);} var tx=el('div','bztx'); tx.appendChild(el('b',null,x.name+(x.cat?' · '+x.cat:''))); tx.appendChild(el('span',null,x.head)); row.appendChild(tx);
+        var bt=el('div','bzbt'); function B(t,cls,fn){var b=el('button','btn '+cls,t); b.type='button'; b.style.marginTop='0'; b.addEventListener('click',fn); bt.appendChild(b); return b;}
+        if(i>0) B('위로','sub',function(){ var m=$('bz-listmsg'); say(m,'순서를 바꾸는 중입니다…'); save(function(c){var a=c.biz||[], k=-1; a.forEach(function(q,j){ if(q.id===x.id) k=j; }); if(k>0){var t=a[k-1]; a[k-1]=a[k]; a[k]=t;}},'회원 사업장 순서 바꿈').then(function(){say(m,'순서를 바꿨습니다.','ok'); draw();},function(e){say(m,why(e),'bad');}); });
+        B('고치기','sub',function(){ reset(); editId=x.id; $('bz-name').value=x.name; $('bz-cat').value=x.cat||''; $('bz-head').value=x.head||''; $('bz-desc').value=x.desc||''; $('bz-tel').value=x.tel||''; $('bz-addr').value=x.addr||''; $('bz-link').value=x.link||''; $('bz-ok').checked=true; $('bz-cancel').hidden=false; $('bz-submit').textContent='고친 내용 올리기'; $('bz-editing').hidden=false; $('bz-editing').textContent='"'+x.name+'"을(를) 고치는 중입니다. 배너를 새로 고르거나 만들지 않으면 지금 배너를 그대로 씁니다.'; $('bz-name').focus(); window.scrollTo(0,0); });
+        var d=B('지우기','sub',function(){ var m=$('bz-listmsg'); if(!d.getAttribute('data-sure')){d.setAttribute('data-sure','1'); d.textContent='한 번 더 누르면 지웁니다'; return;} say(m,'지우는 중입니다…');
+          save(function(c){c.biz=(c.biz||[]).filter(function(q){return q.id!==x.id;}); return (x.img&&/^uploads\//.test(x.img))?[{path:x.img,del:true}]:[];},'회원 사업장 지움: '+x.name).then(function(){say(m,'지웠습니다. 1~2분 뒤 홈페이지에서 사라집니다.','ok'); draw();},function(e){say(m,why(e),'bad');}); }); d.style.color='#A32020';
+        row.appendChild(bt); box.appendChild(row); }); }
+    window.GyeduBiz=draw;
+  })();
   /* ----- 올린 서류로 버튼 만들기: 지난 서류를 올리면 그 이름의 버튼이 생기고, 왼쪽에 쓰는 칸·오른쪽에 서류가 나온다 -----
      서류 글은 임원 비밀번호로 잠가 data/forms/ 에 둔다. 목록(이름·올린 사람·날짜)은 작업 자료(work.json) 안에 둔다. */
   (function(){
@@ -1934,7 +2013,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       saveWork(function(w){w.forms=(w.forms||[]).filter(function(q){return q.id!==id;});},'서류 버튼 지움: '+x.name,ex).then(function(){ delete cache[id]; cur=null; D=null; tiles(); showHome(); },function(e){say(m,e&&e.user?e.message:why(e),'bad');}); });
     window.GyeduCd=function(){boxes.forEach(drawBox);}; window.GyeduCdTiles=tiles; window.GyeduCdParse=parse;
   })();
-  var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['photos','사진 여러 장 올리기','m','how:t-photos'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],
+  var CHAPS=[['start','처음 들어오기','m','man:m-start'],['post','소식·사진 올리기','m','how:t-post'],['photos','사진 여러 장 올리기','m','how:t-photos'],['file','자료 올리기','m','how:t-file'],['video','영상 올리기','m','man:m-video'],['event','일정 넣기','m','how:t-event'],['biz','회원 사업장 홍보','o','how:t-biz'],
     ['care','꼭 지킬 것','m','man:m-care'],['help','안 될 때','m','man:m-help'],['hand','임원이 바뀔 때','o','man:m-hand'],['dbx','영상 창고(드롭박스)','o','man:m-dbx'],['list','지우기','o','how:t-list'],['banner','배너','o','how:t-banner'],['info','기본 정보','o','how:t-info'],['pres','회장단','o','how:t-pres'],['minutes','회의록 만들기','o','how:t-minutes'],['award','상장 만들기','o','how:t-award'],['fest','행사 서류 만들기','o','how:t-fest'],['plan','사업계획서 만들기','o','how:t-plan'],['cdoc','올린 서류로 버튼 만들기','o','how:t-cdoc'],['design','디자인','o','how:t-design'],['prog','주요 사업 글','o','how:t-prog'],['join','가입 신청','o','how:t-join'],['entry','참가 신청·예선','o','how:t-entry'],['roster','명부·비밀번호','o','how:t-roster']];
   function stepsOf(src){
     var out=[], kind=src.slice(0,3), id=src.slice(4);
@@ -1948,7 +2027,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   }
   /* 걸음마다 가리킬 칸(없으면 가리키지 않는다). */
   var SPOT={photos:['ph-album','ph-date','ph-files','ph-cap','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
-    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['cp-old','ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],design:['dg-dayf','dg-nightf','dg-dayx','f-slide','dg-xmas'],prog:['pg-id','pg-body','pg-open','pg-notice','#f-prog .btn[type=submit]'],join:['jo-files','jo-files','jo-list','jo-print','jo-list','jo-list','jo-list','jc-save'],entry:['en-files','en-ev','en-list','en-list','en-list','en-pub','en-list','en-list'],fest:['fe-role','fe-docs','fe-cons','fe-addcon','fe-savework','fe-up','fe-kind','fe-next','fe-round','fe-print','fe-final'],cdoc:['cd-up-fest','cd-nm-fest','cd-go-fest','cd-fields','cd-doc','cd-next','cd-mk','cd-fields','cd-save','cd-print','cd-rename'],plan:['pl-up','pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-up','mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-up','aw-kind','aw-round','aw-list','aw-view','aw-print']};
+    list:['l-news','#l-news .del','#l-news .del'],banner:['bn-slots','bn-f0','bn-n0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['cp-old','ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],design:['dg-dayf','dg-nightf','dg-dayx','f-slide','dg-xmas'],prog:['pg-id','pg-body','pg-open','pg-notice','#f-prog .btn[type=submit]'],join:['jo-files','jo-files','jo-list','jo-print','jo-list','jo-list','jo-list','jc-save'],entry:['en-files','en-ev','en-list','en-list','en-list','en-pub','en-list','en-list'],fest:['fe-role','fe-docs','fe-cons','fe-addcon','fe-savework','fe-up','fe-kind','fe-next','fe-round','fe-print','fe-final'],biz:['bz-name','bz-cat','bz-ideas','bz-head','bz-desc','bz-tel','bz-img','bz-make','bz-ok','bz-submit','bz-list','bz-list'],cdoc:['cd-up-fest','cd-nm-fest','cd-go-fest','cd-fields','cd-doc','cd-next','cd-mk','cd-fields','cd-save','cd-print','cd-rename'],plan:['pl-up','pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-up','mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-up','aw-kind','aw-round','aw-list','aw-view','aw-print']};
   var gList=[], gChap=0, gStep=0, gSteps=[], gBack=null, gTalk=false, gTimer=null, gSpot=null;
   var synth=window.speechSynthesis||null;
   function koVoice(){ if(!synth) return null; var v=synth.getVoices().filter(function(x){return /^ko/i.test(x.lang);}); return v[0]||null; }
