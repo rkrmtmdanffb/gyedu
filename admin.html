@@ -60,6 +60,9 @@ label .note{display:inline;margin-left:6px;padding:2px 8px;border-radius:8px;bac
 .helpfab{position:fixed;right:18px;bottom:18px;z-index:40;min-height:54px;padding:0 22px;border-radius:999px;border:0;background:#0B4F26;color:#E9CF8B;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(11,79,38,.35)}
 .helpfab:hover{background:#0E7A35;color:#fff}.helpfab[hidden]{display:none}
 @media print{.helpfab{display:none}}
+@media (max-width:640px){#ph-picks{grid-template-columns:repeat(3,1fr)}.cambtn{width:100%;min-height:52px;font-size:16px}.helpfab{right:10px;bottom:10px;min-height:46px;padding:0 16px;font-size:15px}body{padding-bottom:76px}#t-pick .row2{grid-template-columns:1fr!important}.pk2bt{padding:5px}.pkb{min-height:44px;font-size:15px}.pkgrid{gap:8px}}
+.cambtn{margin-top:10px}
+.pksticky{position:sticky;top:8px;z-index:6;margin:0 0 6px}.pksticky .btn{box-shadow:0 6px 18px rgba(11,79,38,.35),0 0 0 4px rgba(255,196,84,.7)}
 .board button em.prog{font-style:normal;font-size:13px;font-weight:700;color:#8A5A00;background:#FFF1CC;border-radius:999px;padding:2px 9px;margin-top:4px}
 .board button em.prog:empty{display:none}.board button em.prog.all{color:#0B4F26;background:#DDF0D3}
 .evbox{border:1px solid #C9D9C1;border-radius:16px;padding:6px 18px 18px;margin:18px 0;background:#FBFDF9}
@@ -277,7 +280,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
         <li><b>분류</b>를 고릅니다. 행사 사진은 "활동", 행사 안내는 "행사", 알림은 "공지"입니다.</li>
         <li><b>제목</b>을 씁니다. 예: "환경 동요 부르기 대회 다녀왔습니다"</li>
         <li><b>내용</b>에 언제, 어디서, 누가 함께했는지 두세 줄 적습니다.</li>
-        <li><b>사진</b>을 한 장 고릅니다. 휴대폰 사진 그대로 올려도 알맞게 줄여 줍니다.</li>
+        <li><b>사진</b>을 한 장 고릅니다. 휴대폰 사진 그대로 올려도 알맞게 줄여 줍니다.</li><li><b>휴대전화</b>에서는 그 아래 <b>📷 지금 사진 찍기</b>를 누르면 사진기가 열리고, 찍은 사진이 바로 들어갑니다.</li>
         <li><b>올리기</b>를 누르고 초록색 "올렸습니다"가 나올 때까지 기다립니다.</li>
       </ol>
       <div class="tip">사진은 글 하나에 한 장입니다. 사진이 여러 장이면 글을 나누어 올려 주세요. 갤러리에 한 장씩 차례로 나옵니다.</div>
@@ -395,7 +398,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
     <div class="pane card" id="t-post">
       <h2>소식·사진 올리기</h2><p class="d">행사 사진이나 알리는 글을 올립니다. 올리면 "소식"에 나옵니다.</p>
-      <details class="how" open><summary>올리는 방법</summary><ol><li><b>분류</b>를 고릅니다. 행사 사진은 "활동", 행사 안내는 "행사", 알림은 "공지"입니다.</li><li><b>제목</b>을 씁니다. 예: "환경 동요 부르기 대회 다녀왔습니다"</li><li><b>내용</b>에 언제, 어디서, 누가 함께했는지 두세 줄 적습니다. 짧아도 괜찮습니다.</li><li><b>사진</b>을 한 장 고릅니다. 휴대폰 사진 그대로 올려도 됩니다.</li><li>영상이 있으면 <b>유튜브 주소</b>를 붙여 넣습니다.</li><li>초록색 <b>올리기</b>를 누르고, "올렸습니다"가 나올 때까지 기다립니다.</li></ol><p>1~2분 뒤 홈페이지 "소식"에 나옵니다. 아이 얼굴이 크게 나온 사진은 보호자께 먼저 여쭤봐 주세요. 우리 아이들을 지키는 일입니다.</p></details>
+      <details class="how" open><summary>올리는 방법</summary><ol><li><b>분류</b>를 고릅니다. 행사 사진은 "활동", 행사 안내는 "행사", 알림은 "공지"입니다.</li><li><b>제목</b>을 씁니다. 예: "환경 동요 부르기 대회 다녀왔습니다"</li><li><b>내용</b>에 언제, 어디서, 누가 함께했는지 두세 줄 적습니다. 짧아도 괜찮습니다.</li><li><b>사진</b>을 한 장 고릅니다. 휴대폰 사진 그대로 올려도 됩니다.</li><li><b>휴대전화</b>에서는 그 아래 <b>📷 지금 사진 찍기</b>를 누르면 사진기가 열리고, 찍은 사진이 바로 들어갑니다.</li><li>영상이 있으면 <b>유튜브 주소</b>를 붙여 넣습니다.</li><li>초록색 <b>올리기</b>를 누르고, "올렸습니다"가 나올 때까지 기다립니다.</li></ol><p>1~2분 뒤 홈페이지 "소식"에 나옵니다. 아이 얼굴이 크게 나온 사진은 보호자께 먼저 여쭤봐 주세요. 우리 아이들을 지키는 일입니다.</p></details>
       <form id="f-post">
         <div class="row2">
           <div><label for="po-cat">분류</label><select id="po-cat"><option>활동</option><option>행사</option><option>공지</option></select></div>
@@ -414,7 +417,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
     <div class="pane card" id="t-photos">
       <h2>사진 여러 장 올리기</h2><p class="d">행사 사진을 한꺼번에 올립니다. 고른 행사의 사진첩에 들어가고, 홈 화면 갤러리에도 나옵니다.</p>
-      <details class="how" open><summary>올리는 방법</summary><ol><li><b>어느 행사</b>의 사진인지 고릅니다. 목록에 없으면 "＋ 새 행사 만들기"를 골라 이름을 씁니다.</li><li><b>찍은 날</b>을 고릅니다.</li><li><b>사진</b>을 고릅니다. Ctrl 키를 누른 채로 누르면 여러 장을 한꺼번에 고를 수 있습니다. 한 번에 30장까지입니다.</li><li><b>사진 설명</b>은 안 써도 됩니다. 쓰면 사진 아래에 나옵니다.</li><li>사진을 고르면 아래에 작은 그림이 나옵니다. <b>첫 화면에 보일 사진</b>에 표시합니다. 표시한 사진은 홈페이지 첫 화면 "사진으로 보는 교육사랑 이야기"에 먼저 나옵니다. 표시하지 않아도 새 사진은 저절로 나올 수 있습니다. 나중에 "첫 화면 사진"에서 넣고 뺄 수 있습니다.</li><li>초록색 <b>올리기</b>를 누르고 "올렸습니다"가 나올 때까지 기다립니다. 사진이 많으면 1~2분 걸립니다.</li></ol><p>아이 얼굴이 크게 나온 사진은 보호자께 먼저 여쭤봐 주세요. 잘 나온 사진만 골라 올리면 사진첩이 더 보기 좋습니다.</p></details>
+      <details class="how" open><summary>올리는 방법</summary><ol><li><b>어느 행사</b>의 사진인지 고릅니다. 목록에 없으면 "＋ 새 행사 만들기"를 골라 이름을 씁니다.</li><li><b>찍은 날</b>을 고릅니다.</li><li><b>사진</b>을 고릅니다. Ctrl 키를 누른 채로 누르면 여러 장을 한꺼번에 고를 수 있습니다. 한 번에 30장까지입니다.</li><li><b>휴대전화</b>에서는 사진 칸을 누르면 사진첩에서 여러 장을 고를 수 있습니다. 그 아래 <b>📷 지금 사진 찍어서 더하기</b>를 누르면 사진기가 열리고, 찍은 사진이 바로 들어갑니다. 여러 번 눌러 여러 장을 찍을 수 있습니다.</li><li><b>사진 설명</b>은 안 써도 됩니다. 쓰면 사진 아래에 나옵니다.</li><li>사진을 고르면 아래에 작은 그림이 나옵니다. <b>첫 화면에 보일 사진</b>에 표시합니다. 표시한 사진은 홈페이지 첫 화면 "사진으로 보는 교육사랑 이야기"에 먼저 나옵니다. 표시하지 않아도 새 사진은 저절로 나올 수 있습니다. 나중에 "첫 화면 사진"에서 넣고 뺄 수 있습니다.</li><li>초록색 <b>올리기</b>를 누르고 "올렸습니다"가 나올 때까지 기다립니다. 사진이 많으면 1~2분 걸립니다.</li></ol><p>아이 얼굴이 크게 나온 사진은 보호자께 먼저 여쭤봐 주세요. 잘 나온 사진만 골라 올리면 사진첩이 더 보기 좋습니다.</p></details>
       <form id="f-photos">
         <div class="row2">
           <div><label for="ph-album">어느 행사</label><select id="ph-album" data-albums></select></div>
@@ -434,7 +437,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
     <div class="pane card" id="t-file">
       <h2>자료 올리기</h2><p class="d">문서, 사진, 짧은 영상·음원을 자료실에 올립니다.</p>
-      <details class="how" open><summary>올리는 방법</summary><ol><li><b>분류</b>를 고릅니다. 계획서·리플릿은 "행사자료", 신청서 같은 빈 양식은 "서식"입니다.</li><li><b>어느 행사</b>의 자료인지 고릅니다. 고르면 자료실에서 행사별로 모아 볼 수 있습니다.</li><li><b>제목</b>을 씁니다. 나중에 찾기 쉽게 연도와 행사 이름을 넣어 주세요. 예: "2026 청소년 페스티벌 리플릿"</li><li><b>파일</b>을 고릅니다. 한글(HWP), 엑셀, PDF, 사진 모두 됩니다. Ctrl 키를 누른 채로 누르면 여러 개를 한꺼번에 고를 수 있습니다.</li><li>긴 영상은 파일 대신 <b>유튜브 주소</b>를 넣습니다.</li><li>초록색 <b>올리기</b>를 누릅니다.</li></ol><p>자료실은 누구나 볼 수 있습니다. 이름·전화번호·주소가 적힌 명단은 여기에 올리지 말고 임원에게 전해 주세요.</p></details>
+      <details class="how" open><summary>올리는 방법</summary><ol><li><b>분류</b>를 고릅니다. 계획서·리플릿은 "행사자료", 신청서 같은 빈 양식은 "서식"입니다.</li><li><b>어느 행사</b>의 자료인지 고릅니다. 고르면 자료실에서 행사별로 모아 볼 수 있습니다.</li><li><b>제목</b>을 씁니다. 나중에 찾기 쉽게 연도와 행사 이름을 넣어 주세요. 예: "2026 청소년 페스티벌 리플릿"</li><li><b>파일</b>을 고릅니다. 한글(HWP), 엑셀, PDF, 사진 모두 됩니다. Ctrl 키를 누른 채로 누르면 여러 개를 한꺼번에 고를 수 있습니다.</li><li><b>휴대전화</b>에서는 파일 칸을 눌러 휴대전화에 있는 엑셀·한글·PDF를 고를 수 있습니다. 종이 서류나 엑셀 화면은 <b>📷 서류·화면을 사진 찍어 더하기</b>를 눌러 사진으로 올릴 수 있습니다. 사진은 그림으로 올라갑니다. 사진 속 글자와 숫자를 읽어서 칸에 채워 주지는 못합니다.</li><li>긴 영상은 파일 대신 <b>유튜브 주소</b>를 넣습니다.</li><li>초록색 <b>올리기</b>를 누릅니다.</li></ol><p>자료실은 누구나 볼 수 있습니다. 이름·전화번호·주소가 적힌 명단은 여기에 올리지 말고 임원에게 전해 주세요.</p></details>
       <form id="f-file">
         <label for="fi-cat">분류</label><select id="fi-cat"><option>행사자료</option><option>사진</option><option>영상·음원</option><option>서식</option></select>
         <label for="fi-album">어느 행사 (없으면 "행사와 상관없음")</label><select id="fi-album" data-albums data-none="행사와 상관없음"></select>
@@ -818,9 +821,9 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
     <div class="pane card" id="t-pick">
       <h2>첫 화면 사진</h2><p class="d">홈페이지 첫 화면 "사진으로 보는 교육사랑 이야기"에 지금 나오는 사진을 보여 줍니다. 빼고 싶은 사진은 빼고, 넣고 싶은 사진은 넣습니다.</p>
-      <details class="how" open><summary>넣고 빼는 방법</summary><ol><li>맨 위 <b>지금 첫 화면에 나오는 사진</b>을 봅니다. 홈페이지 첫 화면에 지금 나오는 사진 그대로입니다.</li><li>빼고 싶은 사진 아래의 빨간 <b>빼기</b>를 누릅니다. 그 사진이 빠지고, 그다음 새 사진이 저절로 들어옵니다.</li><li>뺀 사진은 아래 <b>뺀 사진</b> 칸에 모입니다. 잘못 뺐으면 <b>다시 넣기</b>를 누릅니다.</li><li>꼭 보이고 싶은 사진이 있으면 맨 아래 <b>지금 안 나오는 다른 사진</b>에서 찾아 <b>첫 화면에 넣기</b>를 누릅니다. <b>어느 행사</b>를 고르면 그 행사 사진만 보입니다.</li><li>직접 넣은 사진에는 "직접 넣음" 표시가 붙습니다. 20장까지 넣을 수 있습니다.</li><li>다 했으면 초록색 <b>저장하기</b>를 꼭 누릅니다. 누르지 않으면 홈페이지에 반영되지 않습니다.</li><li>1~2분 뒤 홈페이지 첫 화면에서 확인합니다. 새로 고침(Ctrl+F5)을 눌러야 보입니다.</li></ol><p>첫 화면에는 직접 넣은 사진이 먼저 나오고, 모자라면 새로 올린 사진으로 16장까지 저절로 채웁니다. 빼기를 해도 사진이 지워지지는 않습니다. 갤러리에는 그대로 있습니다. 사진을 아예 지우려면 "보기·지우기"에서 지웁니다. 사진을 올릴 때 "첫 화면에 보일 사진"을 표시해도 직접 넣은 사진이 됩니다. 얼굴이 크게 나온 사진은 본인이 괜찮은지 한 번 생각해 주세요.</p></details>
+      <details class="how" open><summary>넣고 빼는 방법</summary><ol><li>맨 위 <b>지금 첫 화면에 나오는 사진</b>을 봅니다. 홈페이지 첫 화면에 지금 나오는 사진 그대로입니다.</li><li>빼고 싶은 사진 아래의 빨간 <b>빼기</b>를 누릅니다. 그 사진이 빠지고, 그다음 새 사진이 저절로 들어옵니다.</li><li>뺀 사진은 아래 <b>뺀 사진</b> 칸에 모입니다. 잘못 뺐으면 <b>다시 넣기</b>를 누릅니다.</li><li>꼭 보이고 싶은 사진이 있으면 맨 아래 <b>지금 안 나오는 다른 사진</b>에서 찾아 <b>첫 화면에 넣기</b>를 누릅니다. <b>어느 행사</b>를 고르면 그 행사 사진만 보입니다.</li><li>직접 넣은 사진에는 "직접 넣음" 표시가 붙습니다. 20장까지 넣을 수 있습니다.</li><li>다 했으면 초록색 <b>저장하기</b>를 꼭 누릅니다. 누르지 않으면 홈페이지에 반영되지 않습니다. 고친 것이 있으면 화면 위쪽에 <b>저장하기 (고친 것이 있습니다)</b> 단추가 따라다닙니다. 휴대전화에서도 똑같이 쓸 수 있습니다.</li><li>1~2분 뒤 홈페이지 첫 화면에서 확인합니다. 새로 고침(Ctrl+F5)을 눌러야 보입니다.</li></ol><p>첫 화면에는 직접 넣은 사진이 먼저 나오고, 모자라면 새로 올린 사진으로 16장까지 저절로 채웁니다. 빼기를 해도 사진이 지워지지는 않습니다. 갤러리에는 그대로 있습니다. 사진을 아예 지우려면 "보기·지우기"에서 지웁니다. 사진을 올릴 때 "첫 화면에 보일 사진"을 표시해도 직접 넣은 사진이 됩니다. 얼굴이 크게 나온 사진은 본인이 괜찮은지 한 번 생각해 주세요.</p></details>
       <p class="pkcount" id="pk-count"></p>
-      <p style="margin:0 0 6px"><button class="btn" type="button" id="pk-save2" style="margin-top:0" hidden>저장하기 (고친 것이 있습니다)</button></p>
+      <p class="pksticky"><button class="btn" type="button" id="pk-save2" style="margin-top:0" hidden>저장하기 (고친 것이 있습니다)</button></p>
       <h3 style="margin-top:14px">지금 첫 화면에 나오는 사진</h3>
       <div class="pkgrid" id="pk-now"></div>
       <div id="pk-outbox" hidden><h3 style="margin-top:26px">뺀 사진 <small id="pk-outn" style="font-size:14px;color:var(--sub);margin-left:6px"></small></h3><p class="hint" style="margin-top:0">첫 화면에 나오지 않게 뺀 사진입니다. 갤러리에는 그대로 있습니다.</p><div class="pkgrid" id="pk-out"></div></div>
@@ -1909,6 +1912,13 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
   /* ---------- 사용 설명서 창 ---------- */
   /* 내용은 화면에 숨겨 둔 설명(#t-guide 의 장, 각 화면의 .how)에서 가져와 한 걸음씩 나눠 보여 준다. */
+  /* ----- 휴대전화: 지금 사진을 찍어서 바로 넣기. 찍은 사진을 그 칸의 고른 파일에 더한다. ----- */
+  (function(){ var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches; if(!touch) return; document.body.classList.add('touch');
+    [['ph-files','📷 지금 사진 찍어서 더하기'],['po-img','📷 지금 사진 찍기'],['fi-file','📷 서류·화면을 사진 찍어 더하기']].forEach(function(d){ var inp=$(d[0]); if(!inp) return; var cam=el('input'), b=el('button','btn sub cambtn',d[1]), m=el('p','msgx'); cam.type='file'; cam.accept='image/*'; cam.setAttribute('capture','environment'); cam.hidden=true; cam.setAttribute('aria-hidden','true'); b.type='button';
+      inp.parentNode.insertBefore(b,inp.nextSibling); inp.parentNode.insertBefore(cam,b.nextSibling); inp.parentNode.insertBefore(m,cam.nextSibling);
+      b.addEventListener('click',function(){cam.click();});
+      cam.addEventListener('change',function(){ var f=cam.files[0]; if(!f) return; try{ var dt=new DataTransfer(); if(inp.multiple) Array.prototype.forEach.call(inp.files,function(x){dt.items.add(x);}); var nf=new File([f],'찍은사진-'+Date.now()+'.'+((f.name.split('.').pop()||'jpg').toLowerCase()),{type:f.type||'image/jpeg'}); dt.items.add(nf); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); m.className='msgx ok'; m.textContent='찍은 사진을 넣었습니다. 지금 '+inp.files.length+'개가 들어 있습니다.'+(inp.multiple?' 더 찍으려면 한 번 더 누르세요.':''); }
+        catch(e){ m.className='msgx bad'; m.textContent='이 휴대전화에서는 찍은 사진을 바로 넣지 못했습니다. 위의 파일 고르기 칸을 눌러 "사진 찍기"나 사진첩에서 골라 주세요.'; } cam.value=''; }); }); })();
   /* ----- 첫 화면 사진: 지금 나오는 사진을 보여 주고, 빼기·다시 넣기·넣기를 한다 ----- */
   (function(){ var st={}, dirty=false, MAX=20, FILL=16;
     function all(){ var an={}; (C.albums||[]).forEach(function(a){an[a.id]=a.name;}); var out=[];
@@ -2134,7 +2144,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     return out;
   }
   /* 걸음마다 가리킬 칸(없으면 가리키지 않는다). */
-  var SPOT={photos:['ph-album','ph-date','ph-files','ph-cap','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
+  var SPOT={photos:['ph-album','ph-date','ph-files','ph-files','ph-cap','ph-homebox','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
     list:['l-news','#l-news .del','#l-news .del'],banner:['f-pop','pop-img','pop-save','bn-slots','bn-f0','bn-n0','bn-f0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]'],roster:['cp-old','ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],design:['dg-dayf','dg-nightf','dg-dayx','f-slide','dg-xmas'],prog:['pg-id','pg-body','pg-open','pg-notice','#f-prog .btn[type=submit]'],join:['jo-files','jo-files','jo-list','jo-print','jo-list','jo-list','jo-list','jc-save'],entry:['en-files','en-ev','en-list','en-list','en-list','en-pub','en-list','en-list'],fest:['fe-role','fe-docs','fe-cons','fe-addcon','fe-savework','fe-up','fe-kind','fe-next','fe-round','fe-print','fe-final'],pick:['pk-now','pk-now','pk-outbox','pk-grid','pk-now','pk-save','pk-save'],biz:['bz-name','bz-cat','bz-ideas','bz-head','bz-desc','bz-tel','bz-img','bz-make','bz-ok','bz-submit','bz-list','bz-list'],cdoc:['cd-up-fest','cd-nm-fest','cd-go-fest','cd-fields','cd-doc','cd-next','cd-mk','cd-fields','cd-save','cd-print','cd-rename'],plan:['pl-up','pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-up','mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-up','aw-kind','aw-round','aw-list','aw-view','aw-print']};
   var gList=[], gChap=0, gStep=0, gSteps=[], gBack=null, gTalk=false, gTimer=null, gSpot=null;
   var synth=window.speechSynthesis||null;
