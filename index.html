@@ -1456,7 +1456,11 @@ footer .ph{color:#5A3B00}
     var items=sortedNews().filter(function(n){return n.img;}).slice(0,12).map(function(n){return {img:n.img,cap:n.title,href:postHref(n),alt:n.title+' 사진',d:n.date};});
     C.photos.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,12).forEach(function(p){items.push({img:p.img,cap:p.cap||albumName(p.album),href:'#gallery-'+encodeURIComponent(p.album||''),alt:(p.cap||albumName(p.album)||'행사')+' 사진',d:p.date});});
     items.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0;}); items=items.slice(0,16);
-    if(document.body.classList.contains('xmas')) XMAS_PHOTOS.forEach(function(x){items.push({img:x[0],cap:'',href:'',alt:x[1]});});
+    /* 임원이 "첫 화면에 보이기"로 고른 사진이 있으면 그 사진만 보여 준다(새것부터 20장까지). 10장이 안 되면 새 사진으로 채운다. */
+    var picked=C.photos.filter(function(p){return p&&p.home&&p.img;}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;}).slice(0,20);
+    if(picked.length){ var used={}, out=picked.map(function(p){used[p.img]=1; return {img:p.img,cap:p.cap||albumName(p.album),href:'#gallery-'+encodeURIComponent(p.album||''),alt:(p.cap||albumName(p.album)||'행사')+' 사진',d:p.date};});
+      items.forEach(function(x){ if(out.length<10&&!used[x.img]){used[x.img]=1; out.push(x);} }); items=out; }
+    if(!picked.length&&document.body.classList.contains('xmas')) XMAS_PHOTOS.forEach(function(x){items.push({img:x[0],cap:'',href:'',alt:x[1]});});
     items.forEach(function(x){
       var a=el(x.href?'a':'div','gal-item'); if(x.href) a.href=x.href;
       var im=el('img'); im.src=x.img; im.alt=x.alt; im.loading='lazy'; a.appendChild(im);
