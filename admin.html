@@ -215,7 +215,9 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     <p class="d">임원 비밀번호를 넣어 주세요. 글·사진·자료는 임원(관리자)만 올릴 수 있습니다.</p>
     <form id="f-login">
       <label for="pw">비밀번호</label>
-      <input type="password" id="pw" autocomplete="current-password" required>
+      <input type="password" id="pw" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      <label for="pw-show" style="display:flex;gap:8px;align-items:center;margin:10px 0 0;font-weight:700"><input type="checkbox" id="pw-show" style="width:22px;height:22px;margin:0"> 비밀번호 보이기</label>
+      <p class="hint" style="margin-top:10px">휴대전화에서 안 들어가지면 <b>비밀번호 보이기</b>를 눌러 친 글자를 확인해 보세요. 자판이 한글로 되어 있어도 됩니다. 첫 글자가 저절로 대문자가 되지 않았는지 봐 주세요.</p>
       <button class="btn" type="submit">들어가기</button>
       <p class="msg" id="m-login" role="status"></p>
     </form>
@@ -1281,9 +1283,14 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   },'올렸습니다. 지금부터 새 비밀번호를 씁니다. 회원들에게 새 비밀번호를 알려 주세요.');});
 
   /* ---------- 들어가기 · 처음 설정 ---------- */
-  $('f-login').addEventListener('submit',function(ev){ev.preventDefault(); var m=$('m-login'), pw=$('pw').value, f=this, K=null; busy(f,true); say(m,'확인하는 중입니다…');
+  /* 한글 자판으로 친 비밀번호를 영어 자판 글쇠로 바꾼다. 휴대전화에서 자판이 한글로 되어 있어도 들어올 수 있게. */
+  function ko2en(s){ var CH=['r','R','s','e','E','f','a','q','Q','t','T','d','w','W','c','z','x','v','g'], JU=['k','o','i','O','j','p','u','P','h','hk','ho','hl','y','n','nj','np','nl','b','m','ml','l'], JO=['','r','R','rt','s','sw','sg','e','f','fr','fa','fq','ft','fx','fv','fg','a','q','qt','t','T','d','w','c','z','x','v','g'],
+      JA={'ㄱ':'r','ㄲ':'R','ㄳ':'rt','ㄴ':'s','ㄵ':'sw','ㄶ':'sg','ㄷ':'e','ㄸ':'E','ㄹ':'f','ㄺ':'fr','ㄻ':'fa','ㄼ':'fq','ㄽ':'ft','ㄾ':'fx','ㄿ':'fv','ㅀ':'fg','ㅁ':'a','ㅂ':'q','ㅃ':'Q','ㅄ':'qt','ㅅ':'t','ㅆ':'T','ㅇ':'d','ㅈ':'w','ㅉ':'W','ㅊ':'c','ㅋ':'z','ㅌ':'x','ㅍ':'v','ㅎ':'g','ㅏ':'k','ㅐ':'o','ㅑ':'i','ㅒ':'O','ㅓ':'j','ㅔ':'p','ㅕ':'u','ㅖ':'P','ㅗ':'h','ㅘ':'hk','ㅙ':'ho','ㅚ':'hl','ㅛ':'y','ㅜ':'n','ㅝ':'nj','ㅞ':'np','ㅟ':'nl','ㅠ':'b','ㅡ':'m','ㅢ':'ml','ㅣ':'l'}, o='';
+    String(s).normalize('NFC').split('').forEach(function(c){ var k=c.charCodeAt(0)-0xAC00; if(k>=0&&k<11172) o+=CH[Math.floor(k/588)]+JU[Math.floor(k%588/28)]+JO[k%28]; else o+=(JA[c]!=null?JA[c]:c); }); return o; }
+  $('pw-show').addEventListener('change',function(){$('pw').type=this.checked?'text':'password';});
+  $('f-login').addEventListener('submit',function(ev){ev.preventDefault(); var m=$('m-login'), pw=$('pw').value.replace(/^\s+|\s+$/g,''), f=this, K=null; busy(f,true); say(m,'확인하는 중입니다…');
     fetch('data/key.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) throw userErr('아직 처음 설정이 안 됐습니다. 대표 관리자가 아래 "처음 설정"을 먼저 해야 합니다.'); return r.json();})
-      .then(function(k){K=k; ITER=k.iter||ITER; return unlock(pw,k.o).then(function(t){role='o'; return t;},function(){ if(!k.m) throw userErr('비밀번호가 맞지 않습니다.'); return unlock(pw,k.m).then(function(){throw userErr('이제 임원(관리자)만 올릴 수 있습니다. 임원 비밀번호로 들어와 주세요.');},function(e){ if(e&&e.user) throw e; throw userErr('비밀번호가 맞지 않습니다.');});});})
+      .then(function(k){K=k; ITER=k.iter||ITER; return unlock(pw,k.o).catch(function(e){ var c2=ko2en(pw); if(c2===pw) throw e; return unlock(c2,k.o).then(function(t){pw=c2; return t;}); }).then(function(t){role='o'; return t;},function(){ if(!k.m) throw userErr('비밀번호가 맞지 않습니다. 대문자·소문자와 숫자를 다시 확인해 주세요. "비밀번호 보이기"를 누르면 친 글자가 보입니다.'); return unlock(pw,k.m).then(function(){throw userErr('이제 임원(관리자)만 올릴 수 있습니다. 임원 비밀번호로 들어와 주세요.');},function(e){ if(e&&e.user) throw e; throw userErr('비밀번호가 맞지 않습니다.');});});})
       .then(function(t){token=t; workKey=''; if(role!=='o') return;
         return (K.w?unlock(pw,K.w).then(function(w){workKey=w;},function(){}):Promise.resolve()).then(function(){ var nk=workKey?'':newWK(), hadM=!!K.m; if(!nk&&!hadM) return loadWork().catch(function(){});   /* 예전 열쇠 파일 손보기: 작업 자료 열쇠를 만들고, 정회원 칸을 없앤다 */
           return (nk?lock(pw,nk).then(function(box){K.w=box;}):Promise.resolve()).then(function(){delete K.m; return commit([{path:'data/key.json',b64:textB64(JSON.stringify(K))}],'열쇠 파일 손봄(임원만 올리기)');}).then(function(){ if(nk) workKey=nk; },function(){ if(hadM&&!nk){} }).then(function(){return loadWork().catch(function(){});}); });})

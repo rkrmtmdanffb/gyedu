@@ -24,10 +24,15 @@
     return vaultTried;
   }
   function openRoster() { return unseal(state.dataKey, vault.roster).then(function (b) { state.roster = json(b); }); }
-  function unlockMember(pw) {
+  function ko2en(s){ var CH=['r','R','s','e','E','f','a','q','Q','t','T','d','w','W','c','z','x','v','g'], JU=['k','o','i','O','j','p','u','P','h','hk','ho','hl','y','n','nj','np','nl','b','m','ml','l'], JO=['','r','R','rt','s','sw','sg','e','f','fr','fa','fq','ft','fx','fv','fg','a','q','qt','t','T','d','w','c','z','x','v','g'],
+      JA={'ㄱ':'r','ㄲ':'R','ㄳ':'rt','ㄴ':'s','ㄵ':'sw','ㄶ':'sg','ㄷ':'e','ㄸ':'E','ㄹ':'f','ㄺ':'fr','ㄻ':'fa','ㄼ':'fq','ㄽ':'ft','ㄾ':'fx','ㄿ':'fv','ㅀ':'fg','ㅁ':'a','ㅂ':'q','ㅃ':'Q','ㅄ':'qt','ㅅ':'t','ㅆ':'T','ㅇ':'d','ㅈ':'w','ㅉ':'W','ㅊ':'c','ㅋ':'z','ㅌ':'x','ㅍ':'v','ㅎ':'g','ㅏ':'k','ㅐ':'o','ㅑ':'i','ㅒ':'O','ㅓ':'j','ㅔ':'p','ㅕ':'u','ㅖ':'P','ㅗ':'h','ㅘ':'hk','ㅙ':'ho','ㅚ':'hl','ㅛ':'y','ㅜ':'n','ㅝ':'nj','ㅞ':'np','ㅟ':'nl','ㅠ':'b','ㅡ':'m','ㅢ':'ml','ㅣ':'l'}, o='';
+    String(s).normalize('NFC').split('').forEach(function(c){ var k=c.charCodeAt(0)-0xAC00; if(k>=0&&k<11172) o+=CH[Math.floor(k/588)]+JU[Math.floor(k%588/28)]+JO[k%28]; else o+=(JA[c]!=null?JA[c]:c); }); return o; }
+  /* 한글 자판으로 친 비밀번호도 받아 준다 */
+  function withKo(fn) { return function (pw) { pw = String(pw).replace(/^\s+|\s+$/g, ''); return fn(pw).catch(function (e) { var c = ko2en(pw); if (c === pw) throw e; return fn(c); }); }; }
+  function unlockMember0(pw) {
     return kdf(pw, unb64(vault.saltM), vault.iter).then(function (k) { return unseal(k, vault.m); }).then(rawKey).then(function (k) { state.dataKey = k; return openRoster(); });
   }
-  function unlockOfficer(pw) {
+  function unlockOfficer0(pw) {
     return kdf(pw, unb64(vault.saltO), vault.iter).then(function (k) { return unseal(k, vault.o); }).then(function (b) {
       var o = json(b);
       return Promise.all([rawKey(unb64(o.dataKey)), rawKey(unb64(o.fileKey))]);
@@ -36,6 +41,8 @@
       return Promise.all([openRoster(), unseal(state.fileKey, vault.files).then(function (b) { state.files = json(b); })]);
     });
   }
+
+  var unlockMember = withKo(unlockMember0), unlockOfficer = withKo(unlockOfficer0);
 
   /* ---------- 화면 도우미 ---------- */
   function h(tag, props, children) {
