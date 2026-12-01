@@ -1288,15 +1288,20 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       JA={'ㄱ':'r','ㄲ':'R','ㄳ':'rt','ㄴ':'s','ㄵ':'sw','ㄶ':'sg','ㄷ':'e','ㄸ':'E','ㄹ':'f','ㄺ':'fr','ㄻ':'fa','ㄼ':'fq','ㄽ':'ft','ㄾ':'fx','ㄿ':'fv','ㅀ':'fg','ㅁ':'a','ㅂ':'q','ㅃ':'Q','ㅄ':'qt','ㅅ':'t','ㅆ':'T','ㅇ':'d','ㅈ':'w','ㅉ':'W','ㅊ':'c','ㅋ':'z','ㅌ':'x','ㅍ':'v','ㅎ':'g','ㅏ':'k','ㅐ':'o','ㅑ':'i','ㅒ':'O','ㅓ':'j','ㅔ':'p','ㅕ':'u','ㅖ':'P','ㅗ':'h','ㅘ':'hk','ㅙ':'ho','ㅚ':'hl','ㅛ':'y','ㅜ':'n','ㅝ':'nj','ㅞ':'np','ㅟ':'nl','ㅠ':'b','ㅡ':'m','ㅢ':'ml','ㅣ':'l'}, o='';
     String(s).normalize('NFC').split('').forEach(function(c){ var k=c.charCodeAt(0)-0xAC00; if(k>=0&&k<11172) o+=CH[Math.floor(k/588)]+JU[Math.floor(k%588/28)]+JO[k%28]; else o+=(JA[c]!=null?JA[c]:c); }); return o; }
   $('pw-show').addEventListener('change',function(){$('pw').type=this.checked?'text':'password';});
-  $('f-login').addEventListener('submit',function(ev){ev.preventDefault(); var m=$('m-login'), pw=$('pw').value.replace(/^\s+|\s+$/g,''), f=this, K=null; busy(f,true); say(m,'확인하는 중입니다…');
+  $('f-login').addEventListener('submit',function(ev){ev.preventDefault(); var m=$('m-login'), pw=$('pw').value.replace(/^\s+|\s+$/g,''), f=this, K=null, st='열쇠 파일 읽기'; busy(f,true); say(m,'확인하는 중입니다…');
     fetch('data/key.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) throw userErr('아직 처음 설정이 안 됐습니다. 대표 관리자가 아래 "처음 설정"을 먼저 해야 합니다.'); return r.json();})
-      .then(function(k){K=k; ITER=k.iter||ITER; return unlock(pw,k.o).catch(function(e){ var c2=ko2en(pw); if(c2===pw) throw e; return unlock(c2,k.o).then(function(t){pw=c2; return t;}); }).then(function(t){role='o'; return t;},function(){ if(!k.m) throw userErr('비밀번호가 맞지 않습니다. 대문자·소문자와 숫자를 다시 확인해 주세요. "비밀번호 보이기"를 누르면 친 글자가 보입니다.'); return unlock(pw,k.m).then(function(){throw userErr('이제 임원(관리자)만 올릴 수 있습니다. 임원 비밀번호로 들어와 주세요.');},function(e){ if(e&&e.user) throw e; throw userErr('비밀번호가 맞지 않습니다.');});});})
-      .then(function(t){token=t; workKey=''; if(role!=='o') return;
+      .then(function(k){K=k; ITER=k.iter||ITER; st='비밀번호 확인'; return unlock(pw,k.o).catch(function(e){ var c2=ko2en(pw); if(c2===pw) throw e; return unlock(c2,k.o).then(function(t){pw=c2; return t;}); }).then(function(t){role='o'; return t;},function(){ if(!k.m) throw userErr('비밀번호가 맞지 않습니다. 대문자·소문자와 숫자를 다시 확인해 주세요. "비밀번호 보이기"를 누르면 친 글자가 보입니다.'); return unlock(pw,k.m).then(function(){throw userErr('이제 임원(관리자)만 올릴 수 있습니다. 임원 비밀번호로 들어와 주세요.');},function(e){ if(e&&e.user) throw e; throw userErr('비밀번호가 맞지 않습니다.');});});})
+      .then(function(t){token=t; workKey=''; st='작업 자료 열기'; if(role!=='o') return;
         return (K.w?unlock(pw,K.w).then(function(w){workKey=w;},function(){}):Promise.resolve()).then(function(){ var nk=workKey?'':newWK(), hadM=!!K.m; if(!nk&&!hadM) return loadWork().catch(function(){});   /* 예전 열쇠 파일 손보기: 작업 자료 열쇠를 만들고, 정회원 칸을 없앤다 */
           return (nk?lock(pw,nk).then(function(box){K.w=box;}):Promise.resolve()).then(function(){delete K.m; return commit([{path:'data/key.json',b64:textB64(JSON.stringify(K))}],'열쇠 파일 손봄(임원만 올리기)');}).then(function(){ if(nk) workKey=nk; },function(){ if(hadM&&!nk){} }).then(function(){return loadWork().catch(function(){});}); });})
-      .then(function(){ if(role==='o') return ensureJoinKey().catch(function(){}); })
-      .then(function(){return readJson('data/content.json');})
-      .then(function(c){C=norm(c); $('pw').value=''; enter();},function(e){token=''; role=''; say(m,e&&e.user?e.message:why(e),'bad');}).then(function(){busy(f,false);});
+      .then(function(){ st='신청 열쇠 확인'; if(role==='o') return Promise.resolve().then(ensureJoinKey).catch(function(){}); })
+      .then(function(){ st='홈페이지 내용 읽기'; return readJson('data/content.json');})
+      .then(function(c){C=norm(c); $('pw').value=''; enter();},function(e){token=''; role=''; if(e&&e.user){say(m,e.message,'bad'); return;}
+        /* 무엇 때문에 막혔는지 알 수 있게, 어느 단계에서 무슨 오류가 났는지 함께 보여 준다 */
+        var det=' [확인용: '+st+' · '+(e&&e.status?('응답 '+e.status):((e&&e.name)||'오류')+(e&&e.message?': '+String(e.message).slice(0,60):''))+']', net=!(e&&e.status)&&e&&/fetch|network|load failed/i.test(String(e.message||''));
+        if(!net){say(m,why(e)+det,'bad'); return;}
+        say(m,'확인하는 중입니다…'); fetch('https://api.github.com/zen',{cache:'no-store'}).then(function(r){return r.ok?'닿음':'응답 '+r.status;},function(){return '못 닿음';}).then(function(z){
+          say(m,(z==='못 닿음'?'이 휴대전화의 인터넷(와이파이)에서 자료 창고(GitHub)에 닿지 못합니다. ① 와이파이를 끄고 데이터로 다시 해 보세요. ② 그래도 안 되면 카카오톡 말고 크롬이나 삼성 인터넷으로 열어 주세요.':'자료 창고(GitHub)에는 닿는데 읽는 데 실패했습니다. 카카오톡 말고 크롬이나 삼성 인터넷으로 열어서 다시 해 보세요.')+det+' [창고: '+z+']','bad'); }); }).then(function(){busy(f,false);});
   });
 
 
