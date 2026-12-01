@@ -639,8 +639,8 @@ footer .ph{color:#5A3B00}
   <section class="block"><div class="wrap">
     <div class="tint-box" style="position:relative;overflow:hidden;background:var(--tint);border-radius:40px;padding:40px;display:flex;flex-wrap:wrap;align-items:center;gap:32px">
       <img src="img/bench.jpg" alt="우산을 들고 벤치에 앉은 두 어린이" style="flex:none;width:170px;height:220px;object-fit:cover;border-radius:24px;box-shadow:0 12px 28px rgba(11,79,38,.2)">
-      <div style="flex:1 1 320px;min-width:0"><h2 style="font-size:30px;font-weight:800">작은 관심이 모여 큰 나무가 됩니다</h2><p style="color:var(--sub);font-size:17px;margin-top:10px">회원 가입과 후원으로 광양 아이들의 배움을 함께 응원해 주세요.</p></div>
-      <a class="btn" href="#join">참여 방법 보기</a>
+      <div style="flex:1 1 320px;min-width:0"><span class="eyebrow">회원가입 · 후원</span><h2 style="font-size:30px;font-weight:800">광양교육사랑 회원이 되어 주세요</h2><p style="color:var(--sub);font-size:17px;margin-top:10px">작은 관심이 모여 큰 나무가 됩니다. 정회원·일반회원 가입 신청을 여기서 바로 할 수 있습니다. 후원 안내도 함께 있습니다.</p></div>
+      <a class="btn" href="#join">회원가입 및 후원하러 가기</a>
     </div>
   </div></section>
   <section class="block" style="padding-top:0"><div class="wrap">
@@ -1563,7 +1563,7 @@ footer .ph{color:#5A3B00}
     ((C.design&&C.design.slides)||[]).forEach(function(s){ if(okImg(s.img)) S.push({img:s.img,small:s.small||'광양교육사랑',big:s.cap||'',href:(/^(https?:\/\/|#)/.test(s.link||'')?s.link:'#news'),go:'자세히 보기',alt:(s.cap||'첫 화면 그림')}); });
     sortedNews().filter(function(n){return n.img;}).slice(0,3).forEach(function(n){S.push({img:n.img,small:(n.cat||'소식')+' · '+dot(n.date),big:n.title,href:postHref(n),go:'자세히 보기',alt:n.title+' 사진'});});
     if(document.body.classList.contains('xmas')) S.push({img:'img/xmas-hero.jpg',small:'메리 크리스마스',big:'광양의 모든 아이들에게\n따뜻한 겨울을',href:'#news',go:'소식 보기',alt:'크리스마스 장식',c1:'#5A1118',c2:'rgba(90,17,24,.7)'});
-    S.push({img:'img/bench.jpg',small:'작은 관심이 모여',big:'큰 나무가 됩니다',href:'#join',go:'참여 방법 보기',alt:'우산을 들고 벤치에 앉은 두 어린이'});
+    S.push({img:'img/bench.jpg',small:'작은 관심이 모여 큰 나무가 됩니다',big:'회원이 되어 주세요',href:'#join',go:'회원가입 및 후원하러 가기',alt:'우산을 들고 벤치에 앉은 두 어린이'});
     S.forEach(function(x,i){
       var d=el('div','sl'+(x.art?' art':'')); if(x.c1){d.style.setProperty('--c1',x.c1); d.style.setProperty('--c2',x.c2);}
       var im=el('img'); im.src=x.img; im.alt=x.alt; d.appendChild(im);
