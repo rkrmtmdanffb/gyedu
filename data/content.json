@@ -18,20 +18,20 @@
   "kakaoUrl": ""
  },
  "current": {
-  "gen": "제7대",
-  "year": "2024년",
-  "president": "전선미",
-  "since": "2023년 12월 23일 취임",
+  "gen": "제5대",
+  "year": "2021년",
+  "president": "오수진",
+  "since": "2020년 12월 23일 취임",
   "photo": "img/pres-10.jpg",
   "advisers": "",
   "officers": [
    {
-    "role": "사무국장 : 한재성",
-    "name": ""
+    "role": "사무국장",
+    "name": "김상미"
    },
    {
-    "role": "재무국장 : 김현정",
-    "name": ""
+    "role": "재무국장",
+    "name": "강준"
    }
   ]
  },
