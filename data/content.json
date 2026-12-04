@@ -18,20 +18,20 @@
   "kakaoUrl": ""
  },
  "current": {
-  "gen": "제5대",
-  "year": "2021년",
-  "president": "오수진",
-  "since": "2020년 12월 23일 취임",
+  "gen": "제9대",
+  "year": "2026년",
+  "president": "문정은",
+  "since": "2025년 12월 23일 취임",
   "photo": "img/pres-10.jpg",
   "advisers": "",
   "officers": [
    {
     "role": "사무국장",
-    "name": "김상미"
+    "name": "박정태"
    },
    {
     "role": "재무국장",
-    "name": "강준"
+    "name": "심희정"
    }
   ]
  },
