@@ -712,21 +712,24 @@
    "img": "uploads/202611/mx36wh7l-srwyt.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "nohome": true
   },
   {
    "id": "pmx36wh53-1",
    "img": "uploads/202611/mx36wh8j-2uq2o.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "nohome": true
   },
   {
    "id": "pmx36wh53-2",
    "img": "uploads/202611/mx36wh9c-a4j8f.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "nohome": true
   },
   {
    "id": "pmx36wh53-3",
@@ -754,7 +757,8 @@
    "img": "uploads/202611/mx36whi7-ff9c1.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "nohome": true
   },
   {
    "id": "pmx36wh53-7",
@@ -831,7 +835,8 @@
    "img": "uploads/202611/mx36wi7c-aszhy.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx36wh53-18",
@@ -845,7 +850,8 @@
    "img": "uploads/202611/mx36wib7-spzsc.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx36wh53-20",
@@ -929,7 +935,8 @@
    "img": "uploads/202611/mx381mia-gqk4f.jpg",
    "album": "bomulseom",
    "cap": "나눔장터",
-   "date": "2016-10-09"
+   "date": "2016-10-09",
+   "home": true
   },
   {
    "id": "pmx381mf2-3",
@@ -1034,7 +1041,8 @@
    "img": "uploads/202611/mx38ano0-wv7n3.jpg",
    "album": "bomulseom",
    "cap": "",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx38anjj-2",
@@ -1055,7 +1063,8 @@
    "img": "uploads/202611/mx38anuu-wbqcu.jpg",
    "album": "bomulseom",
    "cap": "",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx38anjj-5",
@@ -1118,14 +1127,16 @@
    "img": "uploads/202611/mx38aoi4-s612r.jpg",
    "album": "bomulseom",
    "cap": "",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx38anjj-14",
    "img": "uploads/202611/mx38aojz-crir6.jpg",
    "album": "bomulseom",
    "cap": "",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx38anjj-15",
@@ -1329,7 +1340,8 @@
    "img": "uploads/202611/mx38wwyh-thfrp.jpg",
    "album": "festival",
    "cap": "26.청소년페스티벌",
-   "date": "2026-10-17"
+   "date": "2026-10-17",
+   "home": true
   },
   {
    "id": "pmx38wwi2-6",
@@ -1429,7 +1441,8 @@
    "img": "uploads/202611/mx38wxy7-dtqmh.jpg",
    "album": "festival",
    "cap": "26.청소년페스티벌",
-   "date": "2026-10-17"
+   "date": "2026-10-17",
+   "home": true
   }
  ],
  "progs": {},
