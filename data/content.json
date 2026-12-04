@@ -18,19 +18,19 @@
   "kakaoUrl": ""
  },
  "current": {
-  "gen": "제9대",
-  "year": "2026년",
-  "president": "문정은",
-  "since": "2025년 12월 23일 취임",
+  "gen": "제7대",
+  "year": "2024년",
+  "president": "전선미",
+  "since": "2023년 12월 23일 취임",
   "photo": "img/pres-10.jpg",
   "advisers": "",
   "officers": [
    {
-    "role": "사무국장 : 박정태",
+    "role": "사무국장 : 한재성",
     "name": ""
    },
    {
-    "role": "재무국장 : 심미정",
+    "role": "재무국장 : 김현정",
     "name": ""
    }
   ]
