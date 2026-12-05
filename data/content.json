@@ -19,28 +19,20 @@
   "kakaoId": ""
  },
  "current": {
-  "gen": "제5대",
-  "year": "2021년",
-  "president": "오수진",
-  "since": "2021년 1월 1일 취임",
+  "gen": "제6대",
+  "year": "2023년",
+  "president": "안영숙",
+  "since": "2023년 1월 1일 취임",
   "photo": "img/pres-10.jpg",
   "advisers": "",
   "officers": [
    {
     "role": "사무국장",
-    "name": "김상미"
-   },
-   {
-    "role": "사무차장",
-    "name": "한재성"
+    "name": "신은희"
    },
    {
     "role": "재무국장",
-    "name": "강준"
-   },
-   {
-    "role": "재무차장",
-    "name": "윤세력"
+    "name": "김남영"
    }
   ]
  },
