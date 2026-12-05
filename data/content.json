@@ -19,20 +19,20 @@
   "kakaoId": ""
  },
  "current": {
-  "gen": "제6대",
-  "year": "2023년",
-  "president": "안영숙",
-  "since": "2023년 1월 1일 취임",
+  "gen": "제10대",
+  "year": "2027년",
+  "president": "한재성",
+  "since": "2026년 12월 23일 취임",
   "photo": "img/pres-10.jpg",
   "advisers": "",
   "officers": [
    {
     "role": "사무국장",
-    "name": "신은희"
+    "name": "이정미"
    },
    {
     "role": "재무국장",
-    "name": "김남영"
+    "name": "김상미"
    }
   ]
  },
@@ -1667,6 +1667,62 @@
    "cap": "",
    "date": "2024-12-19",
    "home": true
+  },
+  {
+   "id": "pmxa1hb08-0",
+   "img": "uploads/202612/mxa1hbaq-0zy91.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-1",
+   "img": "uploads/202612/mxa1hbvl-i4xkl.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-2",
+   "img": "uploads/202612/mxa1hc52-ykrw9.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-3",
+   "img": "uploads/202612/mxa1hcev-duw0k.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-4",
+   "img": "uploads/202612/mxa1hcmr-qorsm.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-5",
+   "img": "uploads/202612/mxa1hcx9-qnu3t.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-6",
+   "img": "uploads/202612/mxa1hd6q-ak697.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-8",
+   "img": "uploads/202612/mxa1hdg6-y2zro.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
   }
  ],
  "progs": {
