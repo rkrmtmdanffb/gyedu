@@ -1,21 +1,22 @@
 {
  "v": 1,
  "info": {
-  "greeting": "",
-  "address": "",
-  "phone": "",
-  "email": "",
+  "greeting": "광양교육사랑 홈페이지를 찾아주신 여러분, 진심으로 환영합니다.\n광양교육사랑 제10대 회장 한재성입니다.\n우리 아이들의 행복한 미래와 광양 교육의 발전을 위해 함께해 주시는 회원과 시민 여러분께 깊이 감사드립니다.\n제10대 회장의 중책을 맡아, 우리 학생들이 마음껏 꿈을 키울 수 있는 실질적인 교육 지원과 지역 사회가 함께 호흡하는 건강한 교육 공동체를 만들어 가겠습니다. 광양교육사랑이 아이들의 든든한 디딤돌이 될 수 있도록 변함없는 성원을 부탁드립니다.\n여러분의 가정에 늘 건강과 행복이 가득하시길 기원합니다. 감사합니다.\n광양교육사랑 제10대 회장 한재성 배상",
+  "address": "전남광주통합특별시 광양시",
+  "phone": "010-4153-5915",
+  "email": "jm-0304@hanmail.net",
   "fee": "",
   "officePhone": "",
-  "sponsorUse": "",
+  "sponsorUse": "장학사업/돌봄센터지원/청소년페스티벌/환경동요제/보물섬나눔장터/역사문화탐방",
   "sponsorAccount": "",
   "joinFormUrl": "",
   "sheetUrl": "",
   "videoUrl": "https://www.dropbox.com/request/14i2z5hutasv4kcgxzym",
   "joinRegular": "",
   "joinGeneral": "",
-  "manager": "",
-  "kakaoUrl": ""
+  "manager": "사무국장 이정미",
+  "kakaoUrl": "",
+  "kakaoId": ""
  },
  "current": {
   "gen": "제10대",
@@ -26,12 +27,12 @@
   "advisers": "",
   "officers": [
    {
-    "role": "사무국장 : 이정미",
-    "name": ""
+    "role": "사무국장",
+    "name": "이정미"
    },
    {
-    "role": "재무국장 : 김상미",
-    "name": ""
+    "role": "재무국장",
+    "name": "김상미"
    }
   ]
  },
@@ -48,7 +49,7 @@
   },
   {
    "gen": "제3대",
-   "name": "김수미",
+   "name": "김수미 2017년",
    "year": ""
   },
   {
@@ -105,6 +106,24 @@
    "body": "",
    "img": "",
    "yt": "sjhDxMFkho0"
+  },
+  {
+   "id": "nmx9qkq9n",
+   "cat": "활동",
+   "title": "2021교육사랑활동영상",
+   "date": "2026-12-04",
+   "body": "2021~2022활동영상모음",
+   "img": "",
+   "yt": "EZOibO-TV84"
+  },
+  {
+   "id": "nmx9qn81k",
+   "cat": "활동",
+   "title": "2027년 회장단 이취임식",
+   "date": "2026-12-05",
+   "body": "",
+   "img": "uploads/202612/mx9qn8fw-qsg6x.jpg",
+   "yt": ""
   }
  ],
  "events": [
@@ -113,6 +132,26 @@
    "title": "제7·8대 회장단 및 감사 이·취임식",
    "info": "17:30 · 광양교육지원청 햇살동 시청각실",
    "post": "ceremony"
+  },
+  {
+   "date": "2026-12-07",
+   "title": "광양교육지원청장학사미팅",
+   "info": "10:30 광양교육지원청"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "교육사랑 이사회",
+   "info": "11:00 광양읍 새마을금고3층"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "9.10대 회장이취임식",
+   "info": "17:30 광양교육지원청 햇살동"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "교육지원청 성과보고회",
+   "info": "13시 30분 백운아트홀"
   }
  ],
  "files": [
@@ -636,6 +675,26 @@
     "link": ""
    },
    {
+    "img": "uploads/202612/mx8ji003-rtrwg.jpg",
+    "name": "한재성기아자동차",
+    "link": "https://www.kia.com/kr"
+   },
+   {
+    "img": "uploads/202612/mx8jimuv-thbqu.jpg",
+    "name": "수일통닭",
+    "link": ""
+   },
+   {
+    "img": "",
+    "name": "",
+    "link": ""
+   },
+   {
+    "img": "",
+    "name": "",
+    "link": ""
+   },
+   {
     "img": "",
     "name": "",
     "link": ""
@@ -689,6 +748,14 @@
   {
    "id": "amx37vu9q",
    "name": "하계야유회"
+  },
+  {
+   "id": "amx9oatgr",
+   "name": "2024회장단이취임식"
+  },
+  {
+   "id": "amx9qdzit",
+   "name": "2021~2022활동영상"
   }
  ],
  "photos": [
@@ -697,21 +764,24 @@
    "img": "uploads/202611/mx36wh7l-srwyt.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "nohome": true
   },
   {
    "id": "pmx36wh53-1",
    "img": "uploads/202611/mx36wh8j-2uq2o.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "nohome": true
   },
   {
    "id": "pmx36wh53-2",
    "img": "uploads/202611/mx36wh9c-a4j8f.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "nohome": true
   },
   {
    "id": "pmx36wh53-3",
@@ -739,7 +809,8 @@
    "img": "uploads/202611/mx36whi7-ff9c1.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "nohome": true
   },
   {
    "id": "pmx36wh53-7",
@@ -816,7 +887,8 @@
    "img": "uploads/202611/mx36wi7c-aszhy.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx36wh53-18",
@@ -830,7 +902,8 @@
    "img": "uploads/202611/mx36wib7-spzsc.jpg",
    "album": "amx36wh53",
    "cap": "문화탐방활동사진모음",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx36wh53-20",
@@ -914,7 +987,8 @@
    "img": "uploads/202611/mx381mia-gqk4f.jpg",
    "album": "bomulseom",
    "cap": "나눔장터",
-   "date": "2016-10-09"
+   "date": "2016-10-09",
+   "home": true
   },
   {
    "id": "pmx381mf2-3",
@@ -1019,7 +1093,8 @@
    "img": "uploads/202611/mx38ano0-wv7n3.jpg",
    "album": "bomulseom",
    "cap": "",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx38anjj-2",
@@ -1040,7 +1115,8 @@
    "img": "uploads/202611/mx38anuu-wbqcu.jpg",
    "album": "bomulseom",
    "cap": "",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx38anjj-5",
@@ -1103,14 +1179,16 @@
    "img": "uploads/202611/mx38aoi4-s612r.jpg",
    "album": "bomulseom",
    "cap": "",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx38anjj-14",
    "img": "uploads/202611/mx38aojz-crir6.jpg",
    "album": "bomulseom",
    "cap": "",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "home": true
   },
   {
    "id": "pmx38anjj-15",
@@ -1314,7 +1392,8 @@
    "img": "uploads/202611/mx38wwyh-thfrp.jpg",
    "album": "festival",
    "cap": "26.청소년페스티벌",
-   "date": "2026-10-17"
+   "date": "2026-10-17",
+   "home": true
   },
   {
    "id": "pmx38wwi2-6",
@@ -1414,10 +1493,574 @@
    "img": "uploads/202611/mx38wxy7-dtqmh.jpg",
    "album": "festival",
    "cap": "26.청소년페스티벌",
-   "date": "2026-10-17"
+   "date": "2026-10-17",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-0",
+   "img": "uploads/202612/mx9oatr5-men78.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-1",
+   "img": "uploads/202612/mx9oatv9-fnukz.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-2",
+   "img": "uploads/202612/mx9oatz5-3rbrs.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-3",
+   "img": "uploads/202612/mx9oau3g-39553.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-4",
+   "img": "uploads/202612/mx9oau6l-skjae.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-5",
+   "img": "uploads/202612/mx9oauad-t9qr3.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-6",
+   "img": "uploads/202612/mx9oaudx-09flt.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-7",
+   "img": "uploads/202612/mx9oaujh-qss8q.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-8",
+   "img": "uploads/202612/mx9oauov-fv8tr.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-9",
+   "img": "uploads/202612/mx9oaut6-u0env.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-10",
+   "img": "uploads/202612/mx9oauyl-sixz7.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-11",
+   "img": "uploads/202612/mx9oav46-9rmcg.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-12",
+   "img": "uploads/202612/mx9oav86-fdo3w.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-13",
+   "img": "uploads/202612/mx9oavby-3ayt5.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-14",
+   "img": "uploads/202612/mx9oavfl-xoriu.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-15",
+   "img": "uploads/202612/mx9oavk4-pqxms.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-16",
+   "img": "uploads/202612/mx9oavnq-1m17w.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-17",
+   "img": "uploads/202612/mx9oavqn-19y33.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-18",
+   "img": "uploads/202612/mx9oavtt-6s77l.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-19",
+   "img": "uploads/202612/mx9oavx5-m95ll.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19"
+  },
+  {
+   "id": "pmx9oatgs-20",
+   "img": "uploads/202612/mx9oaw25-zxvod.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-21",
+   "img": "uploads/202612/mx9oaw6n-fb588.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmx9oatgs-22",
+   "img": "uploads/202612/mx9oawba-3nulf.jpg",
+   "album": "amx9oatgr",
+   "cap": "",
+   "date": "2024-12-19",
+   "home": true
+  },
+  {
+   "id": "pmxa1hb08-0",
+   "img": "uploads/202612/mxa1hbaq-0zy91.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-1",
+   "img": "uploads/202612/mxa1hbvl-i4xkl.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-2",
+   "img": "uploads/202612/mxa1hc52-ykrw9.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-3",
+   "img": "uploads/202612/mxa1hcev-duw0k.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-4",
+   "img": "uploads/202612/mxa1hcmr-qorsm.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-5",
+   "img": "uploads/202612/mxa1hcx9-qnu3t.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-6",
+   "img": "uploads/202612/mxa1hd6q-ak697.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1hb08-8",
+   "img": "uploads/202612/mxa1hdg6-y2zro.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2024-10-19"
+  },
+  {
+   "id": "pmxa1w0zb-0",
+   "img": "uploads/202612/mxa1w17r-osoq0.jpg",
+   "album": "bomulseom",
+   "cap": "",
+   "date": "2023-06-03"
+  },
+  {
+   "id": "pmxa1w0zb-1",
+   "img": "uploads/202612/mxa1w20w-58l8e.jpg",
+   "album": "bomulseom",
+   "cap": "",
+   "date": "2023-06-03"
+  },
+  {
+   "id": "pmxa1w0zb-2",
+   "img": "uploads/202612/mxa1w2as-pgrzy.jpg",
+   "album": "bomulseom",
+   "cap": "",
+   "date": "2023-06-03"
+  },
+  {
+   "id": "pmxa1w0zb-3",
+   "img": "uploads/202612/mxa1w2k1-7jcc2.jpg",
+   "album": "bomulseom",
+   "cap": "",
+   "date": "2023-06-03"
+  },
+  {
+   "id": "pmxa1w0zb-4",
+   "img": "uploads/202612/mxa1w2tp-cd3bv.jpg",
+   "album": "bomulseom",
+   "cap": "",
+   "date": "2023-06-03"
+  },
+  {
+   "id": "pmxa1w0zb-5",
+   "img": "uploads/202612/mxa1w32r-ka5ww.jpg",
+   "album": "bomulseom",
+   "cap": "",
+   "date": "2023-06-03"
+  },
+  {
+   "id": "pmxa1w0zb-6",
+   "img": "uploads/202612/mxa1w3cy-xefsr.jpg",
+   "album": "bomulseom",
+   "cap": "",
+   "date": "2023-06-03"
+  },
+  {
+   "id": "pmxa1w0zb-7",
+   "img": "uploads/202612/mxa1w3ma-e7dpj.jpg",
+   "album": "bomulseom",
+   "cap": "",
+   "date": "2023-06-03"
+  },
+  {
+   "id": "pmxa1w0zb-8",
+   "img": "uploads/202612/mxa1w3w7-2zloz.jpg",
+   "album": "bomulseom",
+   "cap": "",
+   "date": "2023-06-03"
+  },
+  {
+   "id": "pmxa1yyc9-0",
+   "img": "uploads/202612/mxa1yykq-erw42.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa1yyc9-1",
+   "img": "uploads/202612/mxa1yzdk-rdx9u.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa1yyc9-2",
+   "img": "uploads/202612/mxa1yzmq-bwyba.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa1yyc9-3",
+   "img": "uploads/202612/mxa1yzuv-voj9o.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa1yyc9-4",
+   "img": "uploads/202612/mxa1z02y-xiy0b.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa1yyc9-5",
+   "img": "uploads/202612/mxa1z0bm-cfmmc.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa1yyc9-6",
+   "img": "uploads/202612/mxa1z0l3-wi6xz.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa1yyc9-7",
+   "img": "uploads/202612/mxa1z0te-qdf31.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa1yyc9-8",
+   "img": "uploads/202612/mxa1z11k-jgos9.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa1yyc9-9",
+   "img": "uploads/202612/mxa1z1bh-nxbjm.jpg",
+   "album": "amx37vu9q",
+   "cap": "",
+   "date": "2023-07-22"
+  },
+  {
+   "id": "pmxa22h6x-0",
+   "img": "uploads/202612/mxa22hfm-sslsg.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-1",
+   "img": "uploads/202612/mxa22ihf-82rbj.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-2",
+   "img": "uploads/202612/mxa22iro-hvvl3.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-3",
+   "img": "uploads/202612/mxa22j0x-kjxdb.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-4",
+   "img": "uploads/202612/mxa22j97-6fgnj.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-5",
+   "img": "uploads/202612/mxa22jil-9t37a.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-6",
+   "img": "uploads/202612/mxa22jrp-3rdsj.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-7",
+   "img": "uploads/202612/mxa22jz5-m05n0.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-8",
+   "img": "uploads/202612/mxa22k7i-kcodr.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-9",
+   "img": "uploads/202612/mxa22kf9-eppmt.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-10",
+   "img": "uploads/202612/mxa22kn1-mfw67.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-11",
+   "img": "uploads/202612/mxa22kuz-s8n94.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-12",
+   "img": "uploads/202612/mxa22l5c-nn2xu.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-13",
+   "img": "uploads/202612/mxa22lfq-x8erj.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-14",
+   "img": "uploads/202612/mxa22lpe-7tdm3.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-15",
+   "img": "uploads/202612/mxa22lyw-1zuru.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-16",
+   "img": "uploads/202612/mxa22m7f-s45zf.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-17",
+   "img": "uploads/202612/mxa22mg3-uejno.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-18",
+   "img": "uploads/202612/mxa22mnr-icruj.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-19",
+   "img": "uploads/202612/mxa22mwp-yhxpx.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-20",
+   "img": "uploads/202612/mxa22n5p-0ur2c.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-21",
+   "img": "uploads/202612/mxa22ndg-al804.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-22",
+   "img": "uploads/202612/mxa22nls-4c6zj.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-23",
+   "img": "uploads/202612/mxa22nty-mnvzl.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-24",
+   "img": "uploads/202612/mxa22o3k-lg24n.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-25",
+   "img": "uploads/202612/mxa22o90-ehrxb.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-26",
+   "img": "uploads/202612/mxa22oin-b8u1g.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
+  },
+  {
+   "id": "pmxa22h6x-27",
+   "img": "uploads/202612/mxa22oro-9mltr.jpg",
+   "album": "festival",
+   "cap": "",
+   "date": "2022-10-15"
   }
  ],
- "progs": {},
+ "progs": {
+  "bomul": {
+   "body": "재활용 나눔장터 '광양보물섬'은 광양시에서 자원 절약과 재활용 촉진, 나눔 문화 확산을 위해 추진해 온 재활용·나눔 장터 프로그램입니다.\n주요 활동 및 역할은 다음과 같습니다.\n중고 생활용품 재사용 및 교환·판매: 가정에서 쓰지 않거나 버리기 아깝지만 다른 사람에게 필요한 의류, 도서, 장난감, 소형 생활용품 등을 시민들이 직접 가져와 나누거나 저렴하게 교환·판매할 수 있도록 장터를 운영합니다.\n기증 물품 접수 및 활용: 재사용 가능한 물품을 기증받아 나눔장터에서 활용하거나 필요한 이웃·곳곳에 나누어 자원 순환을 돕습니다.\n지역 행사 및 환경 캠페인 연계 운영: 광양읍 서천변 축제나 '환경의 날' 기념행사 등 지역 주요 행사와 연계해 부스 형태로 운영되며, 시민들이 자원순환과 친환경 생활을 직접 체험할 수 있는 장으로 활용됩니다.\n시민·단체 협력 기반 운영: 아파트 부녀회나 지역 시민·교육 단체 등과 협력해 생활 속 재활용 문화를 확산하는 역할을 합니다.",
+   "notice": "",
+   "open": true
+  }
+ },
  "design": {
   "slides": []
  },
@@ -1446,9 +2089,9 @@
  ],
  "biz": [],
  "popup": {
-  "img": "img/pop-ceremony.jpg",
+  "img": "uploads/202612/mx8ixe9b-atohj.jpg",
   "title": "제9·10대 회장단 이·취임식",
-  "text": "2026년 12월 23일(수) 오후 5시 30분 · 광양교육지원청 대회의실(2층)",
+  "text": "2026년 12월 23일(수) 오후 5시 30분 · 광양교육지원청 햇살동",
   "link": "",
   "from": "2026-12-01",
   "to": "2026-12-23"
