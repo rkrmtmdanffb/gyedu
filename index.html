@@ -490,6 +490,22 @@ footer .ph{color:#5A3B00}
 .org-box small{display:block;color:#4C5B50;font-size:13px;margin-top:2px}
 .org-box.top{background:#0B4F26;color:#fff}.org-box.top b{color:#E9CF8B}
 .org-box.leaf{background:#EEF6E6}
+.ox-title{margin:0 0 18px;font-size:22px}
+.ox{display:grid;grid-template-columns:minmax(150px,190px) 1fr;gap:28px;align-items:start}
+.ox-past{display:grid;gap:10px}
+.ox-card{border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(28,43,32,.12);background:#fff;color:#1C2B20}
+.ox-card b{display:block;background:#6BAA3F;color:#fff;text-align:center;padding:8px 6px;font-size:17px}
+.ox-card span{display:block;background:#F2F2F2;color:#1C2B20;text-align:center;padding:10px 8px;font-weight:800;font-size:18px;line-height:1.7}
+.ox-card.blue b{background:#1778C4;font-size:15px}
+.ox-card.blue span{font-size:17px;padding:8px}
+.ox-main{display:grid;gap:22px;justify-items:center;min-width:0}
+.ox-pres{width:176px;height:176px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;color:#1C2B20;box-shadow:0 0 0 8px #E9CF8B,0 0 0 14px #6BAA3F,0 10px 26px rgba(28,43,32,.18)}
+.ox-pres b{font-size:20px;color:#5B2C9A}.ox-pres span{font-size:24px;font-weight:800}
+.ox-off{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:100%;align-items:start}
+.ox-teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;width:100%;border-top:3px solid var(--green);padding-top:20px}
+.ox-mem{border:2px solid #8CC070;border-radius:12px;background:#fff;color:#1C2B20;padding:10px 8px;text-align:center;line-height:1.75;margin-top:10px;font-weight:700}
+.ox-cnt{margin:8px 0 0;text-align:center;color:#4C5B50;font-size:15px}
+@media(max-width:700px){.ox{grid-template-columns:1fr}.ox-past{grid-template-columns:repeat(2,1fr)}}
 .jf{max-width:720px;background:#fff;border-radius:20px;box-shadow:0 6px 20px rgba(28,43,32,.1);padding:22px 24px;color:#1C2B20;--ink:#1C2B20;--sub:#4C5B50}
 .jf label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}.jf label i{font-style:normal;font-size:12px;font-weight:800;color:#8A5A00;background:#FFF1CC;border-radius:6px;padding:1px 6px;margin-left:4px}
 .jf input[type=text],.jf input[type=tel],.jf input[type=email],.jf input[type=date],.jf textarea{width:100%;box-sizing:border-box;min-height:46px;border:1px solid #B9CDB0;border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:#1C2B20}
@@ -726,12 +742,12 @@ footer .ph{color:#5A3B00}
   <div data-sub="org">
   <section class="block"><div class="wrap">
     <h2 class="t">조직도</h2>
-    <div class="org">
+    <div id="c-org"><div class="org">
       <div class="org-row"><div class="org-box top"><b>회장</b></div><div class="org-box side-r"><b>감사</b></div></div>
       <div class="org-row"><div class="org-box"><b>상임부회장</b></div><div class="org-box"><b>부회장</b></div><div class="org-box"><b>이사</b></div></div>
       <div class="org-row"><div class="org-box"><b>사무국</b><small>사무국장 · 사무차장</small></div><div class="org-box"><b>재무국</b><small>재무국장 · 재무차장</small></div></div>
       <div class="org-row three"><div class="org-box leaf"><b>교육 분과</b></div><div class="org-box leaf"><b>봉사 분과</b></div><div class="org-box leaf"><b>홍보 분과</b></div></div>
-    </div>
+    </div></div>
     <h2 class="t" style="margin-top:56px">하는 일</h2>
     <div class="fn">
       <div><b>회장단</b><p>모임을 대표하고, 한 해의 활동과 사업을 이끕니다.</p></div>
@@ -1653,6 +1669,23 @@ footer .ph{color:#5A3B00}
       if(x.link&&/^https:\/\//i.test(x.link)){var a=el('a','btn light bizgo','누리집 보기'); a.href=x.link; a.target='_blank'; a.rel='noopener noreferrer'; b.appendChild(a);}
       card.appendChild(b); box.appendChild(card); }); }
   /* 팝업 알림: 정한 날짜 동안 홈페이지에 들어오면 한 번 뜬다. "오늘 하루 안 보기"를 누르면 그날은 다시 뜨지 않는다. */
+  /* 조직도: 홈페이지 "소개 > 조직 및 기능". 관리 페이지에서 저장한 것이 있으면 그것을 쓴다. 분과 회원 이름은 공개 코드에 두지 않는다. */
+  var DEF_ORG={};
+  function drawOrg(){ var box=byId('c-org'); if(!box) return; var O=(C.org&&typeof C.org==='object')?C.org:DEF_ORG;
+    function nm(x){ if(Array.isArray(x.names)) return x.names; return String(x.name||'').split(/[,·]/).map(function(t){return t.trim();}).filter(Boolean); }
+    function card(role,names,cls){ var d=el('div','ox-card'+(cls?' '+cls:'')); d.appendChild(el('b',null,role||'')); var s=el('span'); names.forEach(function(n,i){ if(i) s.appendChild(document.createElement('br')); s.appendChild(document.createTextNode(n)); }); d.appendChild(s); return d; }
+    var offs=(O.officers||[]).filter(function(x){return x&&(x.role||nm(x).length);}), past=(O.past||[]).filter(function(x){return x&&(x.role||nm(x).length);}), teams=(O.teams||[]).filter(function(x){return x&&(x.role||x.name);});
+    if(!O.president&&!offs.length&&!teams.length) return;   /* 비어 있으면 처음의 간단한 그림을 그대로 둔다 */
+    box.textContent=''; if(O.title) box.appendChild(el('h3','ox-title',O.title));
+    var wrap=el('div','ox'), pa=el('div','ox-past'), main=el('div','ox-main');
+    past.forEach(function(x){ pa.appendChild(card(x.role,nm(x),'blue')); }); if(past.length) wrap.appendChild(pa); else wrap.style.gridTemplateColumns='1fr';
+    if(O.president){ var pr=el('div','ox-pres'); pr.appendChild(el('b',null,'회장')); pr.appendChild(el('span',null,O.president)); main.appendChild(pr); }
+    if(offs.length){ var og=el('div','ox-off'); offs.forEach(function(x){ og.appendChild(card(x.role,nm(x))); }); main.appendChild(og); }
+    if(teams.length){ var tg=el('div','ox-teams'); teams.forEach(function(t){ var col=el('div'); col.appendChild(card(t.role,t.name?[t.name]:[]));
+        var mem=Array.isArray(t.members)?t.members:[]; if(O.showMembers&&mem.length){ var mb=el('div','ox-mem'); mem.forEach(function(n,i){ if(i) mb.appendChild(document.createElement('br')); mb.appendChild(document.createTextNode(n)); }); col.appendChild(mb); }
+        else if(t.count) col.appendChild(el('p','ox-cnt','회원 '+t.count+'명'));
+        tg.appendChild(col); }); main.appendChild(tg); }
+    wrap.appendChild(main); box.appendChild(wrap); }
   var DEF_POP={img:'img/pop-ceremony.jpg',title:'제9·10대 회장단 이·취임식',text:'2026년 12월 23일(수) 오후 5시 30분 · 광양교육지원청 대회의실(2층)',link:'',from:'2026-12-01',to:'2026-12-23'}, popShown=false;
   function ymd(){var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
   function drawPop(){ var P=C.popup; if(!P||(!P.off&&!P.img&&!P.title)) P=DEF_POP; var box=byId('pop'); if(!box||popShown) return; if(P.off||(!P.img&&!P.title)) return;
@@ -1666,7 +1699,7 @@ footer .ph{color:#5A3B00}
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) shut(); });
     box.hidden=false; document.body.style.overflow='hidden'; byId('pop-x').focus(); }
   var popReady=false;
-  function drawAll(){applyDesign(); if(popReady) drawPop(); drawBiz(); drawProgs(); drawExtra(); drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs(); if(byId('v-gallery').classList.contains('on')) window.GyeduAlbum();}
+  function drawAll(){applyDesign(); drawOrg(); if(popReady) drawPop(); drawBiz(); drawProgs(); drawExtra(); drawInfo(); drawPres(); drawNews(); drawBanners(); drawLib(); drawEvents(); drawGallery(); drawHero2(); drawNewsTabs(); if(byId('v-gallery').classList.contains('on')) window.GyeduAlbum();}
   drawAll();
   /* 스크롤 효과: 각 구역의 덩어리가 화면에 들어오면 한 번 떠오른다. */
   (function(){
@@ -1839,7 +1872,7 @@ footer .ph{color:#5A3B00}
       if(d[k]&&typeof d[k]==='object'){for(var p in d[k]) C[k][p]=d[k][p];}});
     ['past','news','events','files','albums','photos','minutes','laws','biz'].forEach(function(k){if(Array.isArray(d[k])) C[k]=d[k];}); if(d.progs&&typeof d.progs==='object') C.progs=d.progs; if(d.design&&typeof d.design==='object'){for(var dk in d.design) C.design[dk]=d.design[dk];}
     if(d.monthly&&Array.isArray(d.monthly.months)&&d.monthly.months.length===12) C.monthly=d.monthly;
-    if(d.popup&&typeof d.popup==='object') C.popup=d.popup;
+    if(d.popup&&typeof d.popup==='object') C.popup=d.popup; if(d.org&&typeof d.org==='object') C.org=d.org;
     drawAll();
   }).catch(function(){}).then(function(){ popReady=true; drawPop(); });   /* 저장된 내용을 읽은 뒤에 팝업을 띄운다 */
 })();
