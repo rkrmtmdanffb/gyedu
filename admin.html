@@ -181,6 +181,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 .cdbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.cdnone{flex:1 1 100%;margin:0;color:var(--sub);font-size:14px}
 .cdlg-top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0 6px}.cdlg-top>div{flex:1 1 220px}.cdlg-top select{width:100%}
 .cdlg-row{border:1px solid #D5E2CE;border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}.cdlg-row b{font-size:17px}.cdlg-row .cdlg-sub{display:block;margin-top:4px;color:var(--sub);font-size:14px;line-height:1.5}.cdlg-row .cdlg-bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cdlg-row .cdlg-bt .btn{margin-top:0}
+.jm-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:9px 0;border-bottom:1px solid #E3ECDD}.jm-row b{min-width:64px}.jm-row .jm-i{flex:1 1 180px;color:var(--sub);font-size:14px}.jm-row .btn{margin-top:0;padding:6px 12px;font-size:14px}.jm-sum{margin:10px 0 0;font-weight:700}
 .cdlg-ppl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.cdlg-ppl span{background:#EEF6E8;border:1px solid #C9D9C1;border-radius:999px;padding:4px 12px;font-size:14px}
 .cdlg-log{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;line-height:1.5}.cdlg-log .a{font-weight:700}.cdlg-log .a.del{color:#A32020}.cdlg-log .d{color:var(--sub);white-space:nowrap}
 .cd-whorow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0 0}.cd-whorow label{flex:1 1 100%;margin:0}.cd-whorow input{flex:1 1 220px;max-width:360px}
@@ -371,7 +372,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
         <li><b>드롭박스 계정</b>(영상 창고)의 메일과 비밀번호를 넘겨줍니다. 넘겨받은 사람은 드롭박스 비밀번호를 바꿉니다. 개인 메일로 만든 계정이면 새 계정으로 "파일 요청"을 다시 만들고 그 주소를 "기본 정보"에 넣습니다.</li>
         <li>행사 화면(청소년 페스티벌 등)에서 처음 한 번 <b>내 직책</b>을 고릅니다. 누가 눌렀는지가 직책으로 남습니다.</li>
         <li><b>올린 서류 목록</b>에서 지난 임원이 올려 둔 서류를 봅니다. 올해도 쓸 서류는 두고, 안 쓰는 것은 그 서류를 열어 <b>이 서류 버튼 지우기</b>를 누릅니다. 새 임원이 서류를 올릴 때는 자기 이름을 적습니다.</li>
-        <li><b>회원 수</b>가 맞는지 "가입 신청"에서 확인하고, 다르면 고칩니다.</li>
+        <li><b>회원 수</b>가 맞는지 "가입 신청"에서 확인하고, 다르면 고칩니다. 같은 화면의 <b>기존 회원 한 번에 등록</b> 명단도 탈퇴한 분은 빼고 새 회원은 더해 맞춥니다.</li>
         <li><b>네이버·구글 검색 등록 아이디</b>를 넘겨줍니다. 홈페이지가 네이버(서치어드바이저)와 구글(서치 콘솔)에 등록되어 있습니다. 등록한 사람의 네이버·구글 아이디에 묶여 있으므로, 그 아이디를 넘겨받거나 새 임원 아이디를 "사용자 추가"로 넣어 달라고 합니다. 홈페이지 폴더의 <b>naver…html</b>, <b>google…html</b> 두 파일은 지우면 안 됩니다. 지우면 등록이 풀립니다.</li>
         <li><b>배너</b>에서 팝업 알림이 지난 행사 것이 아닌지, 회원 업체 배너와 맨 아래 기관 안내가 지금도 맞는지 봅니다. <b>회원 사업장 홍보</b>도 그만둔 회원의 가게가 남아 있지 않은지 봅니다.</li>
         <li><b>첫 화면 사진</b>에서 첫 화면에 나오는 사진을 한 번 봅니다. 보기 좋지 않은 사진은 <b>빼기</b>를 누르고, 꼭 보이고 싶은 사진은 <b>첫 화면에 넣기</b>를 누릅니다. 아무것도 하지 않으면 가장 새 사진이 저절로 나옵니다.</li>
@@ -382,6 +383,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
         <tr><td>홈페이지 주소(광양교육사랑.kr) 사용료</td><td>해마다 한 번 냅니다. 주소를 산 곳에서 날짜를 확인합니다. 안 내면 홈페이지가 안 열립니다.</td></tr>
         <tr><td>GitHub 열쇠(관리 페이지가 쓰는 열쇠)</td><td>2027년 11월 27일에 끝납니다. 그 전에 홈페이지를 만든 사람에게 새 열쇠를 부탁하고 "처음 설정"을 다시 합니다. 끝나면 올리기가 모두 안 됩니다.</td></tr>
         <tr><td>팝업 알림</td><td>행사 전에 "배너 → 팝업 알림"에서 넣습니다. 마지막 날이 지나면 저절로 안 뜹니다.</td></tr>
+        <tr><td>기존 회원 명단</td><td>정기총회 뒤 한 번, "가입 신청"의 기존 회원 명단을 현재 회원에 맞게 고칩니다. 탈퇴한 분은 빼고, 연락처가 바뀐 분은 고칩니다.</td></tr>
         <tr><td>조직도</td><td>임원이 바뀌면 "회장단" 화면 아래 조직도를 새 임원과 분과로 고칩니다. 회장 소개의 회장과 따로 저장되므로 두 곳을 모두 맞춥니다.</td></tr>
         <tr><td>올린 서류 목록</td><td>새 임원이 들어오면 한 번 봅니다. 올해 안 쓰는 지난 서류 버튼은 지웁니다.</td></tr>
         <tr><td>첫 화면 사진</td><td>행사가 끝나고 사진을 올린 뒤 "첫 화면 사진"에 들어가 봅니다. 한 행사 사진만 줄줄이 나오면 몇 장을 빼 줍니다.</td></tr>
@@ -751,7 +753,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
 
     <div class="pane card" id="t-join">
       <h2>가입 신청</h2><p class="d">신청자가 보낸 신청서 파일을 넣으면 입회원서가 나옵니다. 이사회에 올리고, 승인하고, 결과를 알릴 때까지 여기서 챙깁니다.</p>
-      <details class="how" open><summary>하는 방법</summary><ol><li>신청자가 카카오톡이나 메일로 보낸 <b>신청서 파일(.gyedu)</b>을 컴퓨터에 받아 둡니다.</li><li><b>받은 신청서 파일 넣기</b>에서 그 파일을 고릅니다. 여러 개를 한꺼번에 골라도 됩니다.</li><li>목록에서 <b>신청서 보기</b>를 누르면 오른쪽에 입회원서가 나옵니다. 사진과 서명도 보입니다.</li><li>이사회에 가져가려면 <b>인쇄·PDF로 저장</b>을 누릅니다. 가져간 뒤 <b>이사회에 올림</b>을 누릅니다.</li><li>이사회가 정하면 <b>승인</b>, <b>보류</b>, <b>반려</b> 가운데 하나를 누릅니다. 일반회원은 사무국에서 확인하고 바로 누릅니다.</li><li><b>통보할 글 복사</b>를 눌러 문자나 카카오톡으로 신청자에게 알립니다. 알렸으면 <b>통보 완료로 표시</b>를 누릅니다.</li><li>승인한 분은 <b>명부에 넣을 줄 복사</b>를 눌러 회원 명부 엑셀에 붙입니다.</li><li>위쪽 <b>회원 수</b>는 승인할 때마다 저절로 늘어납니다. 처음 한 번은 지금 회원 수를 넣고 <b>회원 수 고치기</b>를 누릅니다.</li></ol><p>신청서에는 생년월일, 전화, 주소, 사진, 서명이 들어 있습니다. 임원 비밀번호로 잠가서 보관하고, 홈페이지에는 나오지 않습니다. 일이 끝난 신청서는 지워 주세요.</p></details>
+      <details class="how" open><summary>하는 방법</summary><ol><li><b>이미 회원인 분은</b> 신청서를 받지 않습니다. <b>👥 기존 회원 한 번에 등록</b>에서 회원 명부 엑셀(이름, 직책, 분과, 구분, 연락처)을 고르고 <b>정회원으로 등록하기</b>를 누릅니다. 연락처는 비워 둬도 됩니다. 나중에 채운 엑셀을 다시 올리면 연락처만 채워집니다. 엑셀에 없는 분을 명단에서 빼려면 <b>엑셀에 없는 분은 등록된 명단에서 뺍니다</b>를 켭니다. 새 신청자가 이미 등록된 분이면 목록에 "이미 정회원"이라고 나오고 승인해도 회원 수가 늘지 않습니다.</li><li>신청자가 카카오톡이나 메일로 보낸 <b>신청서 파일(.gyedu)</b>을 컴퓨터에 받아 둡니다.</li><li><b>받은 신청서 파일 넣기</b>에서 그 파일을 고릅니다. 여러 개를 한꺼번에 골라도 됩니다.</li><li>목록에서 <b>신청서 보기</b>를 누르면 오른쪽에 입회원서가 나옵니다. 사진과 서명도 보입니다.</li><li>이사회에 가져가려면 <b>인쇄·PDF로 저장</b>을 누릅니다. 가져간 뒤 <b>이사회에 올림</b>을 누릅니다.</li><li>이사회가 정하면 <b>승인</b>, <b>보류</b>, <b>반려</b> 가운데 하나를 누릅니다. 일반회원은 사무국에서 확인하고 바로 누릅니다.</li><li><b>통보할 글 복사</b>를 눌러 문자나 카카오톡으로 신청자에게 알립니다. 알렸으면 <b>통보 완료로 표시</b>를 누릅니다.</li><li>승인한 분은 <b>명부에 넣을 줄 복사</b>를 눌러 회원 명부 엑셀에 붙입니다.</li><li>위쪽 <b>회원 수</b>는 승인할 때마다 저절로 늘어납니다. 처음 한 번은 지금 회원 수를 넣고 <b>회원 수 고치기</b>를 누릅니다.</li></ol><p>신청서에는 생년월일, 전화, 주소, 사진, 서명이 들어 있습니다. 임원 비밀번호로 잠가서 보관하고, 홈페이지에는 나오지 않습니다. 일이 끝난 신청서는 지워 주세요.</p></details>
       <div class="split">
         <div class="s-left">
           <label for="jo-files">받은 신청서 파일 넣기 (.gyedu, 여러 개 가능)</label><input type="file" id="jo-files" multiple accept=".gyedu,.json">
@@ -760,6 +762,19 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
           <div class="evbox" style="padding-top:14px"><b>회원 수</b> <span id="jo-count" style="font-weight:800;color:var(--green);margin-left:8px"></span>
             <div class="row2" style="grid-template-columns:1fr 1fr auto;align-items:end;margin-top:6px"><div><label for="jc-reg">정회원 (명)</label><input type="text" id="jc-reg" inputmode="numeric"></div><div><label for="jc-gen">일반회원 (명)</label><input type="text" id="jc-gen" inputmode="numeric"></div><button class="btn sub" type="button" id="jc-save">회원 수 고치기</button></div>
             <p class="hint">가입을 승인하면 저절로 한 명씩 늘어납니다. 처음 한 번은 지금 회원 수를 직접 넣어 주세요. 탈퇴한 회원이 있으면 여기서 고칩니다.</p><p class="msg" id="jc-msg" role="status"></p></div>
+          <div class="evbox" id="jm-box" style="padding-top:14px"><b>👥 기존 회원 한 번에 등록</b>
+            <p class="hint" style="margin-top:6px">이미 회원인 분은 신청서를 받지 않고 여기서 한꺼번에 <b>정회원으로 등록</b>합니다. 회원 명부 엑셀(이름, 직책, 분과, 구분, 연락처)을 고릅니다. 연락처는 비워 두었다가, 나중에 채운 엑셀을 다시 올리면 이름이 같은 사람의 연락처만 채워집니다.</p>
+            <label for="jm-file">회원 명부 엑셀 (.xlsx)</label><input type="file" id="jm-file" accept=".xlsx">
+            <p style="margin:10px 0 0"><label style="display:inline-flex;gap:10px;align-items:center;margin:0;font-weight:700"><input type="checkbox" id="jm-sync" style="width:auto;margin:0"> 엑셀에 없는 분은 등록된 명단에서 뺍니다</label></p>
+            <p class="hint" style="margin-top:4px">켜면 명단이 이 엑셀과 똑같아집니다. 연락처만 몇 명 채울 때는 켜지 마세요. 빠지는 분 이름은 등록하기 전에 알려 드립니다.</p>
+            <p class="msg" id="jm-msg" role="status"></p>
+            <p id="jm-go-row" hidden style="margin:8px 0 0"><button class="btn" type="button" id="jm-go" style="margin-top:0">정회원으로 등록하기</button></p>
+            <p class="jm-sum" id="jm-sum"></p>
+            <details id="jm-det" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">등록된 회원 보기·고치기</summary>
+              <label for="jm-q">이름으로 찾기</label><input type="search" id="jm-q" placeholder="이름">
+              <div id="jm-list"></div>
+              <p style="margin:12px 0 0"><button class="btn sub" type="button" id="jm-cnt" style="margin-top:0">회원 수(정회원)를 등록된 명단 수로 맞추기</button></p><p class="msg" id="jm-cmsg" role="status"></p></details>
+            <p class="hint" style="margin-bottom:0">이 명단은 임원 비밀번호로 잠겨 있어 임원만 볼 수 있습니다. 회원이 홈페이지 "회원 명부"에서 보는 명부는 "명부·비밀번호"에서 같은 엑셀을 따로 올려야 바뀝니다.</p></div>
           <h3 style="margin-top:18px">받은 신청 <small id="jo-wait" style="font-size:14px;color:var(--sub);margin-left:6px"></small></h3>
           <div id="jo-list"></div>
         </div>
@@ -1624,19 +1639,19 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
       var box=$('jo-list'), list=apps().slice().sort(function(a,b){return a.date<b.date?1:-1;}), wait=list.filter(function(x){return !x.nd;}).length; box.textContent='';
       $('jo-wait').textContent=list.length?'기다리는 신청 '+wait+'건 · 모두 '+list.length+'건':'';
       if(!list.length) box.appendChild(el('p','none','아직 받은 신청서가 없습니다. 신청자가 보낸 파일을 위 칸에 넣어 주세요.'));
-      list.forEach(function(x){ var card=el('div','sdoc'+(cur===x.id?' cur':'')), head=el('div','sh'); head.appendChild(el('b',null,x.name)); head.appendChild(el('span','jpill',x.type)); head.appendChild(el('small',null,md(x.date)+' 신청')); card.appendChild(head);
+      list.forEach(function(x){ var card=el('div','sdoc'+(cur===x.id?' cur':'')), head=el('div','sh'); head.appendChild(el('b',null,x.name)); head.appendChild(el('span','jpill',x.type)); var mm=memFind(x.name,''); if(mm) head.appendChild(el('span','jpill','이미 정회원')); head.appendChild(el('small',null,md(x.date)+' 신청')); card.appendChild(head); if(mm&&x.st!=='ok') card.appendChild(el('small','jby','등록된 회원 명단에 있는 분입니다. 승인해도 회원 수는 늘지 않습니다.'));
         var decided=x.st==='ok'||x.st==='hold'||x.st==='no', step=x.nd?4:decided?3:x.st==='board'?2:1, names=['신청 받음',x.type==='정회원'?'이사회 올림':'사무국 확인',decided?{ok:'승인',hold:'보류',no:'반려'}[x.st]+(x.dd?' '+md(x.dd):''):'결정','통보 완료'+(x.nd?' '+md(x.nd):'')], st=el('div','jsteps');
         names.forEach(function(n,k){st.appendChild(el('span',k+1<step||(step===4)?'done':k+1===step?'now':'',n));}); card.appendChild(st);
         var row=el('div','jbtns'); function B(t,cls,fn){var b=el('button','btn '+cls,t); b.type='button'; b.addEventListener('click',fn); row.appendChild(b);}
         B('신청서 보기','sub',function(){show(x.id);});
         if(!decided){ if(x.st!=='board') B(x.type==='정회원'?'이사회에 올림':'확인함','sub',function(){act(x.id,function(p){p.st='board';},'가입 신청 '+(x.type==='정회원'?'이사회 올림':'확인'));});
-          B('승인','',function(){ if(window.confirm(x.name+' 님을 '+x.type+'으로 승인할까요?')) act(x.id,function(p){ if(p.st!=='ok'){var k=p.type==='정회원'?'reg':'gen'; WORK.count=WORK.count||{}; WORK.count[k]=(WORK.count[k]|0)+1;} p.st='ok'; p.dd=today(); p.by=role();},'가입 승인');});
+          B('승인','',function(){ if(window.confirm(x.name+' 님을 '+x.type+'으로 승인할까요?')) act(x.id,function(p){ if(p.st!=='ok'){ if(memFind(p.name,'')){p.nc=1;} else {var k=p.type==='정회원'?'reg':'gen'; WORK.count=WORK.count||{}; WORK.count[k]=(WORK.count[k]|0)+1; p.nc=0;} } p.st='ok'; p.dd=today(); p.by=role();},'가입 승인');});
           B('보류','sub',function(){act(x.id,function(p){p.st='hold'; p.dd=today(); p.by=role();},'가입 보류');});
           B('반려','del',function(){ if(window.confirm(x.name+' 님의 신청을 반려할까요?')) act(x.id,function(p){p.st='no'; p.dd=today(); p.by=role();},'가입 반려');}); }
         else { B('통보할 글 복사','',function(){copy(notice(x),'복사했습니다. 문자나 카카오톡에 붙여서 '+x.name+' 님께 보내 주세요.');});
           if(!x.nd) B('통보 완료로 표시','sub',function(){act(x.id,function(p){p.nd=today();},'가입 결과 통보 완료');});
           if(x.st==='ok') B('명부에 넣을 줄 복사','sub',function(){getApp(x.id).then(function(a){copy([a.name,x.type,a.job||'',a.phone||''].join('\t'),'복사했습니다. 회원 명부 엑셀의 빈 줄에 붙여 넣으세요. (이름, 구분, 직장, 연락처)');},function(){say($('jo-msg'),'신청서를 열지 못했습니다.','bad');});});
-          B('결정 되돌리기','sub',function(){ if(window.confirm('결정과 통보 표시를 지우고 처음으로 되돌릴까요?')) act(x.id,function(p){ if(p.st==='ok'){var k=p.type==='정회원'?'reg':'gen'; WORK.count=WORK.count||{}; WORK.count[k]=Math.max(0,(WORK.count[k]|0)-1);} p.st='new'; p.dd=''; p.nd='';},'가입 결정 되돌림');}); }
+          B('결정 되돌리기','sub',function(){ if(window.confirm('결정과 통보 표시를 지우고 처음으로 되돌릴까요?')) act(x.id,function(p){ if(p.st==='ok'&&!p.nc){var k=p.type==='정회원'?'reg':'gen'; WORK.count=WORK.count||{}; WORK.count[k]=Math.max(0,(WORK.count[k]|0)-1);} p.nc=0; p.st='new'; p.dd=''; p.nd='';},'가입 결정 되돌림');}); }
         B('지우기','del',function(){ if(!window.confirm(x.name+' 님의 신청서를 지울까요? 되돌릴 수 없습니다.')) return; var m=$('jo-msg'); say(m,'지우는 중입니다…');
           saveWork(function(w){w.join.apps=(w.join.apps||[]).filter(function(q){return q.id!==x.id;});},'가입 신청서 지움',[{path:'data/join/'+x.id+'.json',del:true}]).then(function(){delete cache[x.id]; if(cur===x.id){cur=null; $('jo-doc').textContent=''; $('jo-print').disabled=true;} say(m,'지웠습니다.','ok'); draw(); drawBadges();},function(e){say(m,e&&e.user?e.message:why(e),'bad');});});
         card.appendChild(row); if(x.by&&decided) card.appendChild(el('small','jby','결정 기록: '+md(x.dd)+' '+x.by)); box.appendChild(card); });
@@ -1708,7 +1723,52 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
     window.GyeduCount=function(){ var c=cnt(), t='정회원 '+c.reg+'명 · 일반회원 '+c.gen+'명'; if($('mc-text')) $('mc-text').textContent=t; if($('jo-count')) $('jo-count').textContent=t; if($('jc-reg')&&document.activeElement!==$('jc-reg')&&document.activeElement!==$('jc-gen')){$('jc-reg').value=c.reg; $('jc-gen').value=c.gen;} };
     $('jc-save').addEventListener('click',function(){ var r=parseInt($('jc-reg').value,10)||0, g=parseInt($('jc-gen').value,10)||0, m=$('jc-msg'); say(m,'저장하는 중입니다…'); saveWork(function(w){w.count={reg:Math.max(0,r),gen:Math.max(0,g)};},'회원 수 고침').then(function(){say(m,'저장했습니다.','ok'); window.GyeduCount();},function(e){say(m,e&&e.user?e.message:why(e),'bad');}); });
     window.GyeduEntry=function(){ if(!$('en-ev').options.length) EVS.forEach(function(e){$('en-ev').appendChild(new Option(e[1],e[0]));}); $('en-print').disabled=!ecur; edraw(); };
-    window.GyeduJoin=function(){ $('jo-print').disabled=!cur; draw(); window.GyeduCount(); };
+    /* ----- 기존 회원 한 번에 등록: 임원 비밀번호로 잠근 작업 자료(work.json)에만 둔다. 공개 파일에는 나가지 않는다. ----- */
+    function mems(){return WORK.members||[];}
+    function dg(t){return String(t||'').replace(/\D/g,'');}
+    function nn(t){return String(t||'').replace(/\s+/g,'');}
+    function same(m,name,phone){ var d=dg(phone); return nn(m.name)===nn(name)&&(!m.phone||!d||dg(m.phone)===d); }
+    function memFind(name,phone){ return mems().filter(function(m){return same(m,name,phone);})[0]||null; }
+    var mRows=null;
+    function colOf(h,keys){ for(var i=0;i<h.length;i++){ var t=String(h[i]).replace(/\s/g,''); for(var k=0;k<keys.length;k++) if(t.indexOf(keys[k])>=0) return i; } return -1; }
+    function parseRows(r){ var h=r.headers, ci={name:colOf(h,['이름','성명']),role:colOf(h,['직책']),team:colOf(h,['분과']),type:colOf(h,['구분']),phone:colOf(h,['연락처','전화','휴대']),note:colOf(h,['비고'])};
+      if(ci.name<0) throw userErr('"이름" 칸을 찾지 못했습니다. 첫 줄에 "이름" 제목이 있어야 합니다.');
+      var out=[]; r.rows.forEach(function(row){ function g(k){return ci[k]>=0?String(row[ci[k]]==null?'':row[ci[k]]).trim():'';} var name=g('name').slice(0,20); if(!name) return;
+        out.push({name:name,role:g('role').slice(0,20),team:g('team').slice(0,20),type:g('type')==='일반회원'?'일반회원':'정회원',phone:g('phone').slice(0,20),note:g('note').slice(0,40)}); });
+      if(out.length>500) throw userErr('한 번에 500명까지 올릴 수 있습니다.'); return out; }
+    function plan(rows,sync){ var work=mems().map(function(m){return JSON.parse(JSON.stringify(m));}), add=0, upd=0, ok=0, fill=0, seq=0, hit={}, rem=[];
+      rows.forEach(function(r){ var m=work.filter(function(x){return same(x,r.name,r.phone);})[0];
+        if(!m){ var nm2={id:'m'+Date.now().toString(36)+(seq++).toString(36)+Math.random().toString(36).slice(2,5),name:r.name,role:r.role,team:r.team,type:r.type,phone:r.phone,note:r.note,date:today()}; work.push(nm2); hit[nm2.id]=1; add++; return; }
+        hit[m.id]=1;
+        var ch=false; ['role','team','note','type'].forEach(function(k){ if(r[k]&&r[k]!==m[k]){m[k]=r[k]; ch=true;} }); if(r.phone&&!m.phone){m.phone=r.phone; ch=true; fill++;}
+        if(ch) upd++; else ok++; });
+      if(sync) work=work.filter(function(x){ if(hit[x.id]) return true; rem.push(x.name); return false; });
+      return {list:work,add:add,upd:upd,ok:ok,fill:fill,rem:rem}; }
+    function mSave(fn,text,m,done){ say(m,'저장하는 중입니다…'); return saveWork(fn,text).then(function(){ if(done) done(); drawMem(); draw(); window.GyeduCount(); drawBadges(); },function(e){say(m,e&&e.user?e.message:why(e),'bad');}); }
+    function drawMem(){ var L=mems(), reg=L.filter(function(m){return m.type!=='일반회원';}).length, gen=L.length-reg, ph=L.filter(function(m){return m.phone;}).length;
+      $('jm-sum').textContent=L.length?'등록된 회원 '+L.length+'명 (정회원 '+reg+' · 일반회원 '+gen+') · 연락처 있는 분 '+ph+'명':'아직 등록한 기존 회원이 없습니다.';
+      var q=nn($('jm-q').value), box=$('jm-list'); box.textContent='';
+      L.filter(function(m){return !q||nn(m.name).indexOf(q)>=0;}).sort(function(a,b){return String(a.name).localeCompare(String(b.name),'ko');}).forEach(function(m){
+        var row=el('div','jm-row'); row.appendChild(el('b',null,m.name)); row.appendChild(el('span','jm-i',[m.type==='일반회원'?'일반회원':'정회원',m.role,m.team,m.phone?'☎ '+m.phone:'연락처 없음',m.note].filter(Boolean).join(' · ')));
+        var e=el('button','btn sub','연락처 고치기'); e.type='button'; e.addEventListener('click',function(){ var v=window.prompt(m.name+' 님의 연락처를 적어 주세요. (지우려면 비워 두세요)',m.phone||''); if(v===null) return; v=v.trim().slice(0,20);
+          mSave(function(w){(w.members||[]).forEach(function(x){if(x.id===m.id) x.phone=v;});},'기존 회원 연락처 고침',$('jm-msg'),function(){say($('jm-msg'),'저장했습니다.','ok');}); }); row.appendChild(e);
+        var d=el('button','btn del','빼기'); d.type='button'; d.addEventListener('click',function(){ if(!window.confirm(m.name+' 님을 등록된 회원 명단에서 뺄까요?')) return;
+          mSave(function(w){w.members=(w.members||[]).filter(function(x){return x.id!==m.id;});},'기존 회원 뺌',$('jm-msg'),function(){say($('jm-msg'),'뺐습니다.','ok');}); }); row.appendChild(d); box.appendChild(row); }); }
+    $('jm-q').addEventListener('input',drawMem);
+    $('jm-file').addEventListener('change',function(){ var inp=this, f=inp.files[0], m=$('jm-msg'); mRows=null; $('jm-go-row').hidden=true; if(!f) return; say(m,'엑셀을 읽는 중입니다…');
+      if(!window.GyeduSecure||!window.GyeduSecure.readRoster){ say(m,'아직 준비가 안 됐습니다. 새로 고침한 뒤 다시 해 주세요.','bad'); return; }
+      window.GyeduSecure.readRoster(f).then(parseRows,function(){throw userErr('엑셀을 읽지 못했습니다. 첫 줄에 제목이 있는 .xlsx 파일인지 확인해 주세요.');}).then(function(rows){ if(!rows.length) throw userErr('등록할 이름이 없습니다.'); mRows=rows; mPrev(); },
+        function(e){say(m,e&&e.user?e.message:'엑셀을 읽지 못했습니다.','bad');}); });
+    function mPrev(){ if(!mRows) return; var m=$('jm-msg'), p=plan(mRows,$('jm-sync').checked);
+      say(m,'엑셀에서 '+mRows.length+'명을 읽었습니다. 새로 등록 '+p.add+'명 · 이미 있는 분 '+(p.upd+p.ok)+'명'+(p.fill?' (연락처 채움 '+p.fill+'명)':'')+(p.rem.length?' · 명단에서 빼는 분 '+p.rem.length+'명('+p.rem.join(', ')+')':'')+'. 맞으면 아래 "정회원으로 등록하기"를 눌러 주세요.','ok'); $('jm-go-row').hidden=false; }
+    $('jm-sync').addEventListener('change',mPrev);
+    $('jm-go').addEventListener('click',function(){ if(!mRows) return; var rows=mRows, m=$('jm-msg'), added=0, removed=0, sync=$('jm-sync').checked, pre=plan(rows,sync);
+      if(pre.rem.length&&!window.confirm('엑셀에 없는 '+pre.rem.length+'명('+pre.rem.join(', ')+')을 등록된 명단에서 뺍니다. 계속할까요?')) return;
+      mSave(function(w){ var p=plan(rows,sync); w.members=p.list; added=p.add; removed=p.rem.length; },'기존 회원 등록 (엑셀)',m,function(){ mRows=null; $('jm-go-row').hidden=true; $('jm-file').value=''; $('jm-sync').checked=false; say(m,'등록했습니다. 새로 '+added+'명'+(removed?', 뺀 분 '+removed+'명':'')+'. 위쪽 "회원 수"는 따로 고치므로, 맞추려면 아래 "회원 수를 등록된 명단 수로 맞추기"를 누르세요.','ok'); $('jm-det').open=true; }); });
+    $('jm-cnt').addEventListener('click',function(){ var L=mems(), reg=L.filter(function(m){return m.type!=='일반회원';}).length, c=$('jm-cmsg'); if(!L.length){say(c,'등록된 회원이 없습니다.','bad'); return;}
+      if(!window.confirm('정회원 수를 '+cnt().reg+'명에서 '+reg+'명으로 바꿀까요?')) return; say(c,'저장하는 중입니다…');
+      saveWork(function(w){ w.count=w.count||{}; w.count.reg=reg; },'회원 수를 등록된 명단에 맞춤').then(function(){say(c,'정회원을 '+reg+'명으로 맞췄습니다.','ok'); window.GyeduCount();},function(e){say(c,e&&e.user?e.message:why(e),'bad');}); });
+    window.GyeduJoin=function(){ $('jo-print').disabled=!cur; draw(); drawMem(); window.GyeduCount(); };
   })();
 
   /* ----- 청소년 재능 페스티벌 서류: 사업계획서 · 공문 · 결과보고서 ----- */
@@ -2236,7 +2296,7 @@ details.fold .evbox{border:0;padding:0;margin:0;background:none}
   }
   /* 걸음마다 가리킬 칸(없으면 가리키지 않는다). */
   var SPOT={photos:['ph-album','ph-date','ph-files','ph-files','ph-cap','ph-homebox','#f-photos .btn[type=submit]'],post:['po-cat','po-title','po-body','po-img','po-img','po-yt','#f-post .btn[type=submit]'],file:['fi-cat','fi-album','fi-title','fi-file','fi-file','fi-yt','#f-file .btn[type=submit]'],event:['ev-date','ev-title','ev-info','#f-event .btn[type=submit]'],
-    list:['l-news','#l-news .del','#l-news .del'],banner:['f-pop','pop-img','pop-save','bn-slots','bn-f0','bn-n0','bn-f0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]','og-title','og-officers','og-teams','og-show','#f-org .btn[type=submit]'],roster:['cp-old','ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],design:['dg-dayf','dg-nightf','dg-dayx','f-slide','dg-xmas'],prog:['pg-id','pg-body','pg-open','pg-notice','#f-prog .btn[type=submit]'],join:['jo-files','jo-files','jo-list','jo-print','jo-list','jo-list','jo-list','jc-save'],entry:['en-files','en-ev','en-list','en-list','en-list','en-pub','en-list','en-list'],fest:['fe-role','fe-docs','fe-cons','fe-addcon','fe-savework','fe-up','fe-kind','fe-next','fe-round','fe-print','fe-final'],pick:['pk-now','pk-now','pk-outbox','pk-grid','pk-now','pk-save','pk-save'],biz:['bz-name','bz-cat','bz-ideas','bz-head','bz-desc','bz-tel','bz-img','bz-make','bz-ok','bz-submit','bz-list','bz-list'],cdlog:['cl-who','cl-now','cl-now','cl-now','cl-log'],cdoc:['cd-up-fest','cd-who-fest','cd-nm-fest','cd-go-fest','cd-fields','cd-doc','cd-next','cd-mk','cd-fields','cd-save','cd-print','cd-rename'],plan:['pl-up','pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-up','mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-up','aw-kind','aw-round','aw-list','aw-view','aw-print']};
+    list:['l-news','#l-news .del','#l-news .del'],banner:['f-pop','pop-img','pop-save','bn-slots','bn-f0','bn-n0','bn-f0','#bn-slots .btn[type=submit]'],info:['in-greeting','in-address','#f-info .btn[type=submit]'],pres:['pr-gen','pr-officers','pr-past','#f-pres .btn[type=submit]','og-title','og-officers','og-teams','og-show','#f-org .btn[type=submit]'],roster:['cp-old','ro-roster','ro-files','ro-m','#f-roster .btn[type=submit]'],design:['dg-dayf','dg-nightf','dg-dayx','f-slide','dg-xmas'],prog:['pg-id','pg-body','pg-open','pg-notice','#f-prog .btn[type=submit]'],join:['jm-file','jo-files','jo-files','jo-list','jo-print','jo-list','jo-list','jo-list','jc-save'],entry:['en-files','en-ev','en-list','en-list','en-list','en-pub','en-list','en-list'],fest:['fe-role','fe-docs','fe-cons','fe-addcon','fe-savework','fe-up','fe-kind','fe-next','fe-round','fe-print','fe-final'],pick:['pk-now','pk-now','pk-outbox','pk-grid','pk-now','pk-save','pk-save'],biz:['bz-name','bz-cat','bz-ideas','bz-head','bz-desc','bz-tel','bz-img','bz-make','bz-ok','bz-submit','bz-list','bz-list'],cdlog:['cl-who','cl-now','cl-now','cl-now','cl-log'],cdoc:['cd-up-fest','cd-who-fest','cd-nm-fest','cd-go-fest','cd-fields','cd-doc','cd-next','cd-mk','cd-fields','cd-save','cd-print','cd-rename'],plan:['pl-up','pl-next','pl-members','pl-months','pl-exp','plan-doc','pl-print'],minutes:['mi-up','mi-type','mi-auto','mi-body','mi-doc','#f-min .btn[type=submit]'],award:['aw-up','aw-kind','aw-round','aw-list','aw-view','aw-print']};
   var gList=[], gChap=0, gStep=0, gSteps=[], gBack=null, gTalk=false, gTimer=null, gSpot=null;
   var synth=window.speechSynthesis||null;
   function koVoice(){ if(!synth) return null; var v=synth.getVoices().filter(function(x){return /^ko/i.test(x.lang);}); return v[0]||null; }
